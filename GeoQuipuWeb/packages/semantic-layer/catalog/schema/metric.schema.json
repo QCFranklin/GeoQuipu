@@ -1,0 +1,468 @@
+{
+  "$defs": {
+    "AnalysisUnit": {
+      "description": "Unidad de análisis de la métrica (corresponde a tabla plana).",
+      "enum": [
+        "vivienda",
+        "hogar",
+        "persona"
+      ],
+      "title": "AnalysisUnit",
+      "type": "string"
+    },
+    "GeoLevel": {
+      "description": "Niveles geográficos oficiales de GeoQuipu (CONV-00 §3.2).",
+      "enum": [
+        "pais",
+        "departamento",
+        "provincia",
+        "distrito",
+        "centro_poblado",
+        "zona",
+        "manzana",
+        "h3_r6",
+        "h3_r7",
+        "h3_r8",
+        "h3_r9",
+        "armonizada"
+      ],
+      "title": "GeoLevel",
+      "type": "string"
+    },
+    "MetricDatasetAvailability": {
+      "additionalProperties": false,
+      "description": "Disponibilidad y definición de una métrica en un operativo específico.",
+      "properties": {
+        "disponible": {
+          "default": true,
+          "title": "Disponible",
+          "type": "boolean"
+        },
+        "motivo_no_disponible": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Motivo No Disponible"
+        },
+        "universo_descripcion": {
+          "minLength": 3,
+          "title": "Universo Descripcion",
+          "type": "string"
+        },
+        "definicion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SqlFractionExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "definicion_encuesta": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SurveyMetricExpr"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "niveles_habilitados": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/GeoLevel"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Niveles Habilitados"
+        }
+      },
+      "required": [
+        "universo_descripcion"
+      ],
+      "title": "MetricDatasetAvailability",
+      "type": "object"
+    },
+    "MetricDomain": {
+      "description": "Bloque temático del catálogo.",
+      "enum": [
+        "vivienda",
+        "hogar",
+        "nbi",
+        "demografia",
+        "salud",
+        "educacion",
+        "poblacion",
+        "pobreza",
+        "economia_ingresos",
+        "empleo",
+        "proteccion_social"
+      ],
+      "title": "MetricDomain",
+      "type": "string"
+    },
+    "MetricPolarity": {
+      "description": "Orientación normativa para lectura e interpretación visual.",
+      "enum": [
+        "higher_is_better",
+        "lower_is_better",
+        "neutral"
+      ],
+      "title": "MetricPolarity",
+      "type": "string"
+    },
+    "MetricSpec": {
+      "additionalProperties": false,
+      "description": "Especificación canónica de una métrica certificada [SPEC-03 §1.1].",
+      "properties": {
+        "metric_id": {
+          "title": "Metric Id",
+          "type": "string"
+        },
+        "version": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "nombre": {
+          "minLength": 3,
+          "title": "Nombre",
+          "type": "string"
+        },
+        "nombre_corto": {
+          "minLength": 2,
+          "title": "Nombre Corto",
+          "type": "string"
+        },
+        "descripcion": {
+          "minLength": 10,
+          "title": "Descripcion",
+          "type": "string"
+        },
+        "domain": {
+          "$ref": "#/$defs/MetricDomain"
+        },
+        "entity": {
+          "$ref": "#/$defs/AnalysisUnit"
+        },
+        "type": {
+          "$ref": "#/$defs/MetricType"
+        },
+        "unit": {
+          "$ref": "#/$defs/MetricUnit"
+        },
+        "display_multiplier": {
+          "default": 100.0,
+          "exclusiveMinimum": 0.0,
+          "title": "Display Multiplier",
+          "type": "number"
+        },
+        "polarity": {
+          "$ref": "#/$defs/MetricPolarity"
+        },
+        "secreto_min_cell": {
+          "default": 10,
+          "minimum": 1,
+          "title": "Secreto Min Cell",
+          "type": "integer"
+        },
+        "min_denominator_reliable": {
+          "default": 30,
+          "minimum": 1,
+          "title": "Min Denominator Reliable",
+          "type": "integer"
+        },
+        "nota_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Nota Ids",
+          "type": "array"
+        },
+        "sinonimos": {
+          "description": "Sinónimos y términos cotidianos en español peruano para búsqueda ciudadana",
+          "items": {
+            "type": "string"
+          },
+          "title": "Sinonimos",
+          "type": "array"
+        },
+        "plain_explanation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Explicación en lenguaje ciudadano sin jerga estadística",
+          "title": "Plain Explanation"
+        },
+        "decision_use_cases": {
+          "description": "Ejemplos concretos de uso para toma de decisiones públicas o privadas",
+          "items": {
+            "type": "string"
+          },
+          "title": "Decision Use Cases",
+          "type": "array"
+        },
+        "interpretation_warnings": {
+          "description": "Cautelas prácticas de interpretación en lenguaje claro",
+          "items": {
+            "type": "string"
+          },
+          "title": "Interpretation Warnings",
+          "type": "array"
+        },
+        "fuente_oficial": {
+          "default": "INEI — Censos Nacionales",
+          "title": "Fuente Oficial",
+          "type": "string"
+        },
+        "datasets": {
+          "additionalProperties": {
+            "$ref": "#/$defs/MetricDatasetAvailability"
+          },
+          "minProperties": 1,
+          "title": "Datasets",
+          "type": "object"
+        }
+      },
+      "required": [
+        "metric_id",
+        "nombre",
+        "nombre_corto",
+        "descripcion",
+        "domain",
+        "entity",
+        "type",
+        "unit",
+        "polarity",
+        "datasets"
+      ],
+      "title": "MetricSpec",
+      "type": "object"
+    },
+    "MetricType": {
+      "description": "Tipo matemático de la métrica censal o de encuesta.",
+      "enum": [
+        "proportion",
+        "ratio",
+        "count",
+        "rate",
+        "weighted_proportion",
+        "weighted_mean",
+        "weighted_median",
+        "weighted_ratio",
+        "weighted_total"
+      ],
+      "title": "MetricType",
+      "type": "string"
+    },
+    "MetricUnit": {
+      "description": "Unidad de presentación del indicador.",
+      "enum": [
+        "percent",
+        "per_100",
+        "ratio",
+        "count",
+        "years",
+        "monetary_pen"
+      ],
+      "title": "MetricUnit",
+      "type": "string"
+    },
+    "SqlFractionExpr": {
+      "additionalProperties": false,
+      "description": "Definición declarativa AST-compatible para el numerador y denominador.",
+      "properties": {
+        "universe": {
+          "description": "Predicado SQL del universo base",
+          "minLength": 1,
+          "title": "Universe",
+          "type": "string"
+        },
+        "numerator": {
+          "description": "Predicado SQL del numerador",
+          "minLength": 1,
+          "title": "Numerator",
+          "type": "string"
+        },
+        "denominator": {
+          "description": "Predicado SQL del denominador",
+          "minLength": 1,
+          "title": "Denominator",
+          "type": "string"
+        },
+        "source_table": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tabla plana de microdatos (se infiere desde entity si se omite)",
+          "title": "Source Table"
+        },
+        "vars_required": {
+          "description": "Variables censales INEI requeridas en el diccionario de este operativo",
+          "items": {
+            "type": "string"
+          },
+          "title": "Vars Required",
+          "type": "array"
+        },
+        "inherited_vars": {
+          "description": "Variables heredadas desde tabla padre en ETL (ej. c2p13 en hogares_flat)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Inherited Vars",
+          "type": "array"
+        }
+      },
+      "required": [
+        "universe",
+        "numerator",
+        "denominator"
+      ],
+      "title": "SqlFractionExpr",
+      "type": "object"
+    },
+    "SurveyMetricExpr": {
+      "additionalProperties": false,
+      "description": "Definición declarativa de una métrica ponderada sobre módulos de encuesta.",
+      "properties": {
+        "module": {
+          "description": "Módulo INEI (ej. sumaria, enaho_500)",
+          "minLength": 1,
+          "title": "Module",
+          "type": "string"
+        },
+        "estimator": {
+          "enum": [
+            "proportion",
+            "mean",
+            "median",
+            "ratio",
+            "total"
+          ],
+          "title": "Estimator",
+          "type": "string"
+        },
+        "universe": {
+          "default": "1 = 1",
+          "minLength": 1,
+          "title": "Universe",
+          "type": "string"
+        },
+        "value_expr": {
+          "minLength": 1,
+          "title": "Value Expr",
+          "type": "string"
+        },
+        "denominator_expr": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Denominator Expr"
+        },
+        "positive_value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "default": 1,
+          "title": "Positive Value"
+        },
+        "weight_col": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weight Col"
+        },
+        "vars_required": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Vars Required",
+          "type": "array"
+        }
+      },
+      "required": [
+        "module",
+        "estimator",
+        "value_expr"
+      ],
+      "title": "SurveyMetricExpr",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Archivo YAML de métricas por dominio bajo catalog/metrics/.",
+  "properties": {
+    "domain": {
+      "$ref": "#/$defs/MetricDomain"
+    },
+    "version": {
+      "default": "1.0.0",
+      "title": "Version",
+      "type": "string"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/MetricSpec"
+      },
+      "minItems": 1,
+      "title": "Metrics",
+      "type": "array"
+    }
+  },
+  "required": [
+    "domain",
+    "metrics"
+  ],
+  "title": "MetricCatalogFile",
+  "type": "object"
+}

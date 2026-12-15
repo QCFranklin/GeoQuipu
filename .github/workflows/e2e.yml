@@ -1,0 +1,47 @@
+name: E2E & Accessibility
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "GeoQuipuWeb/apps/web/**"
+      - "GeoQuipuWeb/apps/api/**"
+      - "GeoQuipuWeb/scripts/verify_e2e.py"
+  workflow_dispatch:
+
+jobs:
+  playwright-e2e:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: GeoQuipuWeb
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "9.9.0"
+
+      - name: Instalar dependencias Python y Web
+        run: |
+          uv sync --frozen --all-packages
+          pnpm install --frozen-lockfile
+
+      - name: Instalar Chromium para Playwright E2E
+        run: uvx --with playwright playwright install chromium --with-deps
+
+      - name: Compilar aplicación SvelteKit y ejecutar verificación E2E + WCAG
+        env:
+          API_ENABLE_CLICKHOUSE: "false"
+          API_ENABLE_VALKEY: "false"
+        run: |
+          pnpm --filter @geoquipu/web build
+          uvx --with playwright --with httpx python scripts/verify_e2e.py

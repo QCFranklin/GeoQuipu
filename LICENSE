@@ -1,0 +1,25 @@
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Software and Source Code (`GeoQuipuWeb/`, scripts, ETL, API, statistical engines,
+   and SvelteKit frontend):
+   Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+   this software except in compliance with the License. Unless required by applicable
+   law or agreed to in writing, software distributed under the License is distributed
+   on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
+   or implied. See http://www.apache.org/licenses/LICENSE-2.0 for the full text of the
+   Apache License 2.0.
+
+2. Semantic Catalog, Methodological Documentation, and Benchmarks
+   (`GeoQuipuWeb/packages/semantic-layer/catalog/`, `GeoQuipuWeb/evals/datasets/`,
+   `SDD/`, `docs/`):
+   Licensed under Creative Commons Attribution 4.0 International (CC-BY-4.0).
+   See https://creativecommons.org/licenses/by/4.0/ for details.
+
+3. Official INEI Statistical Data:
+   Derived indicators and public census/ENAHO aggregates remain subject to INEI
+   (Instituto Nacional de Estadística e Informática, Perú) public-domain attribution
+   and statistical secrecy policies. No individual microdata records are redistributed.

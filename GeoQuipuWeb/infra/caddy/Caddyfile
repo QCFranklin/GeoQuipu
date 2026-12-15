@@ -1,0 +1,69 @@
+{
+	admin off
+	email {$GEOQUIPU_ACME_EMAIL:ops@geoquipu.pe}
+}
+
+{$GEOQUIPU_DOMAIN::80} {
+	# Bloquea scraping externo de /metrics; permite scraping desde redes internas y loopback
+	@external_metrics {
+		path /metrics /api/v1/metrics
+		not remote_ip 127.0.0.1/8 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 ::1/128
+	}
+	respond @external_metrics 403
+
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		Permissions-Policy "geolocation=(), microphone=(), camera=()"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; worker-src 'self' blob:; child-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		-Server
+	}
+
+	# Streaming SSE de QuipuBot sin buffering ni truncado prematuro [SPEC-03, OPS-01]
+	handle /api/v1/chat/stream {
+		request_body {
+			max_size 2MB
+		}
+		reverse_proxy api:8000 {
+			flush_interval -1
+			transport http {
+				response_header_timeout 120s
+			}
+		}
+	}
+
+	# Activos binarios PMTiles y GeoParquet: preserva cabeceras Range sin recompresión
+	handle /api/v1/assets/* {
+		reverse_proxy api:8000 {
+			header_up Accept-Encoding identity
+		}
+	}
+
+	# API REST, catálogo semántico y estado
+	handle /api/* {
+		request_body {
+			max_size 2MB
+		}
+		reverse_proxy api:8000
+	}
+
+	# Servidor MCP Streamable HTTP
+	handle /mcp* {
+		request_body {
+			max_size 2MB
+		}
+		reverse_proxy api:8000
+	}
+
+	handle /health {
+		reverse_proxy api:8000
+	}
+
+	# Frontend SvelteKit (sin credenciales ni claves LLM)
+	handle {
+		encode zstd gzip
+		reverse_proxy web:3000
+	}
+}

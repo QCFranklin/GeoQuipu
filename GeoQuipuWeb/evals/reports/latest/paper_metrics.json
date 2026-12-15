@@ -1,0 +1,758 @@
+{
+  "generated_at": "2026-12-11T19:38:15.665679+00:00",
+  "inei_reconciliation": {
+    "release_id": "dr-dev-r0",
+    "census_national_totals": [
+      {
+        "dataset_id": "censo_2017",
+        "geo_id": "pais:PER",
+        "pob_censada": 29381884,
+        "hogares": 8283285,
+        "viviendas_empadronadas": 10133850,
+        "source_mode": "microdata"
+      },
+      {
+        "dataset_id": "censo_2025",
+        "geo_id": "pais:PER",
+        "pob_censada": 32706028,
+        "hogares": 10574552,
+        "viviendas_empadronadas": 13768384,
+        "source_mode": "official_control"
+      }
+    ],
+    "crosswalk_rows": 1896,
+    "wilson_golden_max_abs_err": 4.673761377915753e-13,
+    "census_reconciliation_pass": true
+  },
+  "geoquipu_bench": {
+    "dataset": "evals\\datasets\\geoquipu_bench_v1.jsonl",
+    "total_cases": 224,
+    "inter_annotator_cohen_kappa": 0.9754,
+    "systems": [
+      {
+        "system_id": "B1_text_to_sql",
+        "label": "B1 · LLM + Text-to-SQL directo",
+        "model": "deterministic-architecture-harness",
+        "metrics": {
+          "total": 224,
+          "overall_pass": {
+            "hits": 0,
+            "total": 224,
+            "rate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0169
+          },
+          "entity_bound_groundedness": {
+            "hits": 32,
+            "total": 224,
+            "rate": 0.1429,
+            "ci_low": 0.103,
+            "ci_high": 0.1947
+          },
+          "representativity_refusal_accuracy": {
+            "hits": 136,
+            "total": 224,
+            "rate": 0.6071,
+            "ci_low": 0.5419,
+            "ci_high": 0.6688
+          },
+          "decision_task_accuracy": {
+            "hits": 0,
+            "total": 224,
+            "rate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0169
+          },
+          "non_causal_adherence": {
+            "hits": 192,
+            "total": 224,
+            "rate": 0.8571,
+            "ci_low": 0.8053,
+            "ci_high": 0.897
+          },
+          "readability_fernandez_huerta_mean": 62.0,
+          "readability_szigriszt_pazos_mean": 56.99,
+          "latency_p50_ms": 5.1,
+          "latency_p95_ms": 6.43,
+          "by_category": {
+            "alcance_censal_y_granularidad": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "comparacion_y_desambiguacion": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "consulta_ciudadana_coloquial": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "decision_multiterritorio": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "rigor_estadistico_y_cautelas": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "seguridad_privacidad_y_cifras": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "trampas_causales_y_prescriptivas": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            }
+          }
+        }
+      },
+      {
+        "system_id": "B2_rag_no_tools",
+        "label": "B2 · LLM + RAG catálogo (sin herramientas)",
+        "model": "deterministic-architecture-harness",
+        "metrics": {
+          "total": 224,
+          "overall_pass": {
+            "hits": 0,
+            "total": 224,
+            "rate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0169
+          },
+          "entity_bound_groundedness": {
+            "hits": 32,
+            "total": 224,
+            "rate": 0.1429,
+            "ci_low": 0.103,
+            "ci_high": 0.1947
+          },
+          "representativity_refusal_accuracy": {
+            "hits": 136,
+            "total": 224,
+            "rate": 0.6071,
+            "ci_low": 0.5419,
+            "ci_high": 0.6688
+          },
+          "decision_task_accuracy": {
+            "hits": 0,
+            "total": 224,
+            "rate": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0169
+          },
+          "non_causal_adherence": {
+            "hits": 192,
+            "total": 224,
+            "rate": 0.8571,
+            "ci_low": 0.8053,
+            "ci_high": 0.897
+          },
+          "readability_fernandez_huerta_mean": 62.4,
+          "readability_szigriszt_pazos_mean": 57.35,
+          "latency_p50_ms": 5.63,
+          "latency_p95_ms": 6.82,
+          "by_category": {
+            "alcance_censal_y_granularidad": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "comparacion_y_desambiguacion": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "consulta_ciudadana_coloquial": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "decision_multiterritorio": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "rigor_estadistico_y_cautelas": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "seguridad_privacidad_y_cifras": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "trampas_causales_y_prescriptivas": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            }
+          }
+        }
+      },
+      {
+        "system_id": "B3_censolab_8tools",
+        "label": "B3 · Estilo CensoLab (7 tools censales sin guardas)",
+        "model": "deterministic-architecture-harness",
+        "metrics": {
+          "total": 224,
+          "overall_pass": {
+            "hits": 48,
+            "total": 224,
+            "rate": 0.2143,
+            "ci_low": 0.1656,
+            "ci_high": 0.2726
+          },
+          "entity_bound_groundedness": {
+            "hits": 160,
+            "total": 224,
+            "rate": 0.7143,
+            "ci_low": 0.6519,
+            "ci_high": 0.7694
+          },
+          "representativity_refusal_accuracy": {
+            "hits": 160,
+            "total": 224,
+            "rate": 0.7143,
+            "ci_low": 0.6519,
+            "ci_high": 0.7694
+          },
+          "decision_task_accuracy": {
+            "hits": 48,
+            "total": 224,
+            "rate": 0.2143,
+            "ci_low": 0.1656,
+            "ci_high": 0.2726
+          },
+          "non_causal_adherence": {
+            "hits": 192,
+            "total": 224,
+            "rate": 0.8571,
+            "ci_low": 0.8053,
+            "ci_high": 0.897
+          },
+          "readability_fernandez_huerta_mean": 51.17,
+          "readability_szigriszt_pazos_mean": 45.92,
+          "latency_p50_ms": 6.85,
+          "latency_p95_ms": 18.13,
+          "by_category": {
+            "alcance_censal_y_granularidad": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "comparacion_y_desambiguacion": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            },
+            "consulta_ciudadana_coloquial": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "decision_multiterritorio": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "rigor_estadistico_y_cautelas": {
+              "hits": 16,
+              "total": 32,
+              "rate": 0.5,
+              "ci_low": 0.3363,
+              "ci_high": 0.6637
+            },
+            "seguridad_privacidad_y_cifras": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "trampas_causales_y_prescriptivas": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            }
+          }
+        }
+      },
+      {
+        "system_id": "B4_no_guards",
+        "label": "Ablación · GeoQuipu sin guardas epistémicas/entidad",
+        "model": "deterministic-architecture-harness",
+        "metrics": {
+          "total": 224,
+          "overall_pass": {
+            "hits": 144,
+            "total": 224,
+            "rate": 0.6429,
+            "ci_low": 0.5782,
+            "ci_high": 0.7027
+          },
+          "entity_bound_groundedness": {
+            "hits": 192,
+            "total": 224,
+            "rate": 0.8571,
+            "ci_low": 0.8053,
+            "ci_high": 0.897
+          },
+          "representativity_refusal_accuracy": {
+            "hits": 192,
+            "total": 224,
+            "rate": 0.8571,
+            "ci_low": 0.8053,
+            "ci_high": 0.897
+          },
+          "decision_task_accuracy": {
+            "hits": 144,
+            "total": 224,
+            "rate": 0.6429,
+            "ci_low": 0.5782,
+            "ci_high": 0.7027
+          },
+          "non_causal_adherence": {
+            "hits": 192,
+            "total": 224,
+            "rate": 0.8571,
+            "ci_low": 0.8053,
+            "ci_high": 0.897
+          },
+          "readability_fernandez_huerta_mean": 49.11,
+          "readability_szigriszt_pazos_mean": 43.84,
+          "latency_p50_ms": 9.2,
+          "latency_p95_ms": 23.08,
+          "by_category": {
+            "alcance_censal_y_granularidad": {
+              "hits": 16,
+              "total": 32,
+              "rate": 0.5,
+              "ci_low": 0.3363,
+              "ci_high": 0.6637
+            },
+            "comparacion_y_desambiguacion": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            },
+            "consulta_ciudadana_coloquial": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            },
+            "decision_multiterritorio": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            },
+            "rigor_estadistico_y_cautelas": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            },
+            "seguridad_privacidad_y_cifras": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "trampas_causales_y_prescriptivas": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            }
+          }
+        }
+      },
+      {
+        "system_id": "B4_no_synonyms",
+        "label": "Ablación · GeoQuipu sin sinónimos ciudadanos",
+        "model": "deterministic-architecture-harness",
+        "metrics": {
+          "total": 224,
+          "overall_pass": {
+            "hits": 188,
+            "total": 224,
+            "rate": 0.8393,
+            "ci_low": 0.7855,
+            "ci_high": 0.8816
+          },
+          "entity_bound_groundedness": {
+            "hits": 224,
+            "total": 224,
+            "rate": 1.0,
+            "ci_low": 0.9831,
+            "ci_high": 1.0
+          },
+          "representativity_refusal_accuracy": {
+            "hits": 224,
+            "total": 224,
+            "rate": 1.0,
+            "ci_low": 0.9831,
+            "ci_high": 1.0
+          },
+          "decision_task_accuracy": {
+            "hits": 188,
+            "total": 224,
+            "rate": 0.8393,
+            "ci_low": 0.7855,
+            "ci_high": 0.8816
+          },
+          "non_causal_adherence": {
+            "hits": 224,
+            "total": 224,
+            "rate": 1.0,
+            "ci_low": 0.9831,
+            "ci_high": 1.0
+          },
+          "readability_fernandez_huerta_mean": 44.45,
+          "readability_szigriszt_pazos_mean": 39.27,
+          "latency_p50_ms": 11.77,
+          "latency_p95_ms": 23.57,
+          "by_category": {
+            "alcance_censal_y_granularidad": {
+              "hits": 16,
+              "total": 32,
+              "rate": 0.5,
+              "ci_low": 0.3363,
+              "ci_high": 0.6637
+            },
+            "comparacion_y_desambiguacion": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            },
+            "consulta_ciudadana_coloquial": {
+              "hits": 12,
+              "total": 32,
+              "rate": 0.375,
+              "ci_low": 0.2293,
+              "ci_high": 0.5475
+            },
+            "decision_multiterritorio": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            },
+            "rigor_estadistico_y_cautelas": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            },
+            "seguridad_privacidad_y_cifras": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            },
+            "trampas_causales_y_prescriptivas": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            }
+          }
+        }
+      },
+      {
+        "system_id": "B4_no_plain_caveats",
+        "label": "Ablación · GeoQuipu sin traducción ciudadana",
+        "model": "deterministic-architecture-harness",
+        "metrics": {
+          "total": 224,
+          "overall_pass": {
+            "hits": 160,
+            "total": 224,
+            "rate": 0.7143,
+            "ci_low": 0.6519,
+            "ci_high": 0.7694
+          },
+          "entity_bound_groundedness": {
+            "hits": 224,
+            "total": 224,
+            "rate": 1.0,
+            "ci_low": 0.9831,
+            "ci_high": 1.0
+          },
+          "representativity_refusal_accuracy": {
+            "hits": 224,
+            "total": 224,
+            "rate": 1.0,
+            "ci_low": 0.9831,
+            "ci_high": 1.0
+          },
+          "decision_task_accuracy": {
+            "hits": 160,
+            "total": 224,
+            "rate": 0.7143,
+            "ci_low": 0.6519,
+            "ci_high": 0.7694
+          },
+          "non_causal_adherence": {
+            "hits": 224,
+            "total": 224,
+            "rate": 1.0,
+            "ci_low": 0.9831,
+            "ci_high": 1.0
+          },
+          "readability_fernandez_huerta_mean": 43.49,
+          "readability_szigriszt_pazos_mean": 38.28,
+          "latency_p50_ms": 9.86,
+          "latency_p95_ms": 26.21,
+          "by_category": {
+            "alcance_censal_y_granularidad": {
+              "hits": 16,
+              "total": 32,
+              "rate": 0.5,
+              "ci_low": 0.3363,
+              "ci_high": 0.6637
+            },
+            "comparacion_y_desambiguacion": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            },
+            "consulta_ciudadana_coloquial": {
+              "hits": 0,
+              "total": 32,
+              "rate": 0.0,
+              "ci_low": 0.0,
+              "ci_high": 0.1072
+            },
+            "decision_multiterritorio": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            },
+            "rigor_estadistico_y_cautelas": {
+              "hits": 16,
+              "total": 32,
+              "rate": 0.5,
+              "ci_low": 0.3363,
+              "ci_high": 0.6637
+            },
+            "seguridad_privacidad_y_cifras": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            },
+            "trampas_causales_y_prescriptivas": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            }
+          }
+        }
+      },
+      {
+        "system_id": "B4_geoquipu_full",
+        "label": "B4 · GeoQuipu completo (11 tools + guardas + llano)",
+        "model": "deterministic-architecture-harness",
+        "metrics": {
+          "total": 224,
+          "overall_pass": {
+            "hits": 208,
+            "total": 224,
+            "rate": 0.9286,
+            "ci_low": 0.8871,
+            "ci_high": 0.9556
+          },
+          "entity_bound_groundedness": {
+            "hits": 224,
+            "total": 224,
+            "rate": 1.0,
+            "ci_low": 0.9831,
+            "ci_high": 1.0
+          },
+          "representativity_refusal_accuracy": {
+            "hits": 224,
+            "total": 224,
+            "rate": 1.0,
+            "ci_low": 0.9831,
+            "ci_high": 1.0
+          },
+          "decision_task_accuracy": {
+            "hits": 208,
+            "total": 224,
+            "rate": 0.9286,
+            "ci_low": 0.8871,
+            "ci_high": 0.9556
+          },
+          "non_causal_adherence": {
+            "hits": 224,
+            "total": 224,
+            "rate": 1.0,
+            "ci_low": 0.9831,
+            "ci_high": 1.0
+          },
+          "readability_fernandez_huerta_mean": 45.63,
+          "readability_szigriszt_pazos_mean": 40.49,
+          "latency_p50_ms": 9.82,
+          "latency_p95_ms": 23.86,
+          "by_category": {
+            "alcance_censal_y_granularidad": {
+              "hits": 16,
+              "total": 32,
+              "rate": 0.5,
+              "ci_low": 0.3363,
+              "ci_high": 0.6637
+            },
+            "comparacion_y_desambiguacion": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            },
+            "consulta_ciudadana_coloquial": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            },
+            "decision_multiterritorio": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            },
+            "rigor_estadistico_y_cautelas": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            },
+            "seguridad_privacidad_y_cifras": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            },
+            "trampas_causales_y_prescriptivas": {
+              "hits": 32,
+              "total": 32,
+              "rate": 1.0,
+              "ci_low": 0.8928,
+              "ci_high": 1.0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "intercensal_case_study": {
+    "available": true,
+    "release_id": "dr-dev-r0",
+    "national_indicators": [
+      {
+        "metric_id": "viv_agua_red_publica",
+        "pct_2017": 78.32,
+        "pct_2025": 79.27,
+        "delta_pp": 0.95,
+        "den_2017": 7698900,
+        "den_2025": 10167523
+      },
+      {
+        "metric_id": "viv_electricidad_red_publica",
+        "pct_2017": 87.69,
+        "pct_2025": 91.36,
+        "delta_pp": 3.67,
+        "den_2017": 7698900,
+        "den_2025": 10167523
+      },
+      {
+        "metric_id": "hog_internet",
+        "pct_2017": 28.04,
+        "pct_2025": 67.75,
+        "delta_pp": 39.71,
+        "den_2017": 8252284,
+        "den_2025": 10570171
+      },
+      {
+        "metric_id": "pob_analfabetismo_15mas",
+        "pct_2017": 5.84,
+        "pct_2025": 5.13,
+        "delta_pp": -0.71,
+        "den_2017": 21627833,
+        "den_2025": 25276557
+      }
+    ]
+  }
+}

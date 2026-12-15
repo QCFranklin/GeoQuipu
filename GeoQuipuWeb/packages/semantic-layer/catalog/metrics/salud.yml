@@ -1,0 +1,137 @@
+domain: salud
+version: "1.0.0"
+metrics:
+  - metric_id: pob_sin_seguro_salud
+    version: 1
+    nombre: Población sin ningún seguro de salud
+    nombre_corto: Sin seguro de salud
+    descripcion: Porcentaje de población censada que declara no estar afiliada a ningún seguro de salud (público o privado).
+    domain: salud
+    entity: persona
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: lower_is_better
+    nota_ids:
+      - nota_valores_perdidos
+      - nota_secreto_estadistico
+    sinonimos:
+      - sin seguro médico
+      - sin cobertura de salud
+      - desprotegidos en salud
+      - no tiene sis ni essalud
+    plain_explanation: "Mide qué porcentaje de la población no cuenta con ningún seguro de salud, ni público (SIS, EsSalud) ni privado."
+    decision_use_cases:
+      - "Priorizar campañas de afiliación al Seguro Integral de Salud (SIS) y cobertura universal."
+      - "Estimar vulnerabilidad financiera de familias ante emergencias médicas."
+    interpretation_warnings:
+      - "Tener seguro no implica automáticamente cercanía física de una posta u hospital con personal suficiente."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Población censada con indicador binario C5P86 válido (0 o 1).
+        definicion:
+          universe: "c5p86 IS NOT NULL"
+          numerator: "c5p86 = 1"
+          denominator: "c5p86 IN (0, 1)"
+          vars_required: ["c5p86"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Población censada con indicador binario S5_P7_6 válido (0 o 1).
+        definicion:
+          universe: "s5_p7_6 IS NOT NULL"
+          numerator: "s5_p7_6 = 1"
+          denominator: "s5_p7_6 IN (0, 1)"
+          vars_required: ["s5_p7_6"]
+
+  - metric_id: pob_afiliada_sis
+    version: 1
+    nombre: Población afiliada al Seguro Integral de Salud (SIS)
+    nombre_corto: Afiliada al SIS
+    descripcion: Porcentaje de población censada afiliada al Seguro Integral de Salud (incluye afiliación simultánea con otro seguro).
+    domain: salud
+    entity: persona
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: higher_is_better
+    nota_ids:
+      - nota_valores_perdidos
+      - nota_secreto_estadistico
+    sinonimos:
+      - seguro integral de salud
+      - sis
+      - seguro público gratuito
+      - cobertura sis
+    plain_explanation: "Mide qué porcentaje de la población está afiliada al Seguro Integral de Salud (SIS)."
+    decision_use_cases:
+      - "Dimensionar demanda de establecimientos del MINSA y gobiernos regionales financiados por el SIS."
+      - "Monitorear alcance del aseguramiento público territorial."
+    interpretation_warnings:
+      - "Una persona puede declarar más de un seguro; este indicador cuenta a todos los afiliados al SIS."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Población censada con indicador binario C5P81 válido (0 o 1).
+        definicion:
+          universe: "c5p81 IS NOT NULL"
+          numerator: "c5p81 = 1"
+          denominator: "c5p81 IN (0, 1)"
+          vars_required: ["c5p81"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Población censada con indicador binario S5_P7_1 válido (0 o 1).
+        definicion:
+          universe: "s5_p7_1 IS NOT NULL"
+          numerator: "s5_p7_1 = 1"
+          denominator: "s5_p7_1 IN (0, 1)"
+          vars_required: ["s5_p7_1"]
+
+  - metric_id: pob_con_discapacidad
+    version: 1
+    nombre: Población con discapacidad o dificultad funcional severa/total
+    nombre_corto: Con discapacidad
+    descripcion: Porcentaje de población censada con al menos una limitación permanente declarada (2017) o con mucha dificultad/incapacidad en al menos un dominio funcional WG (2025).
+    domain: salud
+    entity: persona
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: neutral
+    nota_ids:
+      - nota_valores_perdidos
+      - nota_censo_2025_rupturas
+    sinonimos:
+      - personas con discapacidad
+      - limitaciones permanentes
+      - accesibilidad
+      - conadis
+    plain_explanation: "Mide qué porcentaje de la población tiene alguna limitación permanente o dificultad severa para ver, oír, caminar, comunicarse o valerse por sí misma."
+    decision_use_cases:
+      - "Planificar accesibilidad urbana, educación inclusiva y oficinas municipales de atención (OMAPED)."
+    interpretation_warnings:
+      - "NO es comparable entre 2017 y 2025 porque cambió la metodología de medición (pregunta general en 2017 vs. escala funcional Washington Group en 2025)."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Población censada con indicador resumen C5P97 válido (0=tiene discapacidad, 1=ninguna).
+        definicion:
+          universe: "c5p97 IS NOT NULL"
+          numerator: "c5p97 = 0"
+          denominator: "c5p97 IN (0, 1)"
+          vars_required: ["c5p97"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Población censada con respuesta válida en los 7 dominios WG (S5_P8_1..7 en 1..4).
+        definicion:
+          universe: "s5_p8_1 IN (1, 2, 3, 4) AND s5_p8_2 IN (1, 2, 3, 4) AND s5_p8_3 IN (1, 2, 3, 4) AND s5_p8_4 IN (1, 2, 3, 4) AND s5_p8_5 IN (1, 2, 3, 4) AND s5_p8_6 IN (1, 2, 3, 4) AND s5_p8_7 IN (1, 2, 3, 4)"
+          numerator: "(s5_p8_1 >= 3 OR s5_p8_2 >= 3 OR s5_p8_3 >= 3 OR s5_p8_4 >= 3 OR s5_p8_5 >= 3 OR s5_p8_6 >= 3 OR s5_p8_7 >= 3)"
+          denominator: "s5_p8_1 IN (1, 2, 3, 4) AND s5_p8_2 IN (1, 2, 3, 4) AND s5_p8_3 IN (1, 2, 3, 4) AND s5_p8_4 IN (1, 2, 3, 4) AND s5_p8_5 IN (1, 2, 3, 4) AND s5_p8_6 IN (1, 2, 3, 4) AND s5_p8_7 IN (1, 2, 3, 4)"
+          vars_required:
+            - s5_p8_1
+            - s5_p8_2
+            - s5_p8_3
+            - s5_p8_4
+            - s5_p8_5
+            - s5_p8_6
+            - s5_p8_7

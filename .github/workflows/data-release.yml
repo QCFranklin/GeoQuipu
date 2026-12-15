@@ -1,0 +1,72 @@
+name: Data Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      dataset_id:
+        description: "Operativo INEI a procesar (censo_2017 o censo_2025)"
+        required: true
+        default: "censo_2017"
+        type: choice
+        options:
+          - censo_2017
+          - censo_2025
+      release_id:
+        description: "Identificador inmutable de release (ej. dr-2026-r1)"
+        required: true
+        default: "dr-dev-r0"
+        type: string
+      publish_object_storage:
+        description: "Subir paquete validado a bucket R2/S3 (requiere secretos R2_*)"
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  validate-and-package-release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: GeoQuipuWeb
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Validar catálogo semántico y compatibilidad de manifiesto
+        run: |
+          uv sync --frozen --all-packages
+          uv run python -m geoquipu_semantic.cli check
+          uv run python -c "from pathlib import Path; from geoquipu_api.deps import verify_release_manifest_compatibility; print(verify_release_manifest_compatibility(Path('data/release/${{ inputs.release_id }}')) or 'Sin manifest local; requiere ejecución ETL')"
+
+      - name: Construir imagen Docker ETL (Open REDATAM, Tippecanoe, SedonaDB)
+        uses: docker/build-push-action@v6
+        with:
+          context: GeoQuipuWeb
+          file: GeoQuipuWeb/infra/docker/Dockerfile.etl
+          push: false
+          load: true
+          tags: geoquipu-etl:${{ inputs.release_id }}
+
+      - name: Verificar disponibilidad de microdatos o suma de manifiesto
+        run: |
+          if [ -f "data/release/${{ inputs.release_id }}/manifest.json" ]; then
+            sha256sum "data/release/${{ inputs.release_id }}/manifest.json"
+          else
+            echo "Release ${{ inputs.release_id }} se generará con: docker compose --profile etl run --rm etl run --dataset ${{ inputs.dataset_id }}"
+          fi
+
+      - name: Publicar release en R2/S3 inmutable
+        if: ${{ inputs.publish_object_storage && env.R2_BUCKET != '' }}
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          if [ -d "data/release/${{ inputs.release_id }}" ]; then
+            aws --endpoint-url "$R2_ENDPOINT" s3 sync \
+              "data/release/${{ inputs.release_id }}" \
+              "s3://${R2_BUCKET}/release/${{ inputs.release_id }}/" \
+              --no-progress
+          fi

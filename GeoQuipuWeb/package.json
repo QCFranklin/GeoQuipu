@@ -1,0 +1,11 @@
+{
+  "name": "geoquipu",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@9.9.0",
+  "scripts": {
+    "dev:web": "pnpm --filter @geoquipu/web dev",
+    "build:web": "pnpm --filter @geoquipu/web build",
+    "check:web": "pnpm --filter @geoquipu/web check"
+  }
+}

@@ -1,0 +1,30 @@
+dataset_id: censo_2025
+version: "2025.1"
+nombre: Censos Nacionales 2025 — XIII de Población, VIII de Vivienda y IV de Comunidades Indígenas
+nombre_corto: Censo 2025
+fecha_referencia: 2025-09-15
+anio: 2025
+operativo: censo_poblacion_vivienda
+fuente_institucion: INEI
+universo: Población censada, hogares y viviendas empadronadas en el territorio nacional (referencia 2025)
+microdata_status: pending_offline_bundle
+niveles_geograficos:
+  - pais
+  - departamento
+  - provincia
+  - distrito
+  - centro_poblado
+  - zona
+  - manzana
+tablas_microdatos:
+  vivienda: viviendas
+  hogar: hogares_flat
+  persona: personas_flat
+tabla_agregados: metric_agregados
+nota_ids:
+  - nota_secreto_estadistico
+  - nota_valores_perdidos
+  - nota_universo_vivienda
+  - nota_lima_26_27
+  - nota_censo_2025_rupturas
+citacion: "INEI (2025). Censos Nacionales 2025: XIII de Población, VIII de Vivienda y IV de Comunidades Indígenas (Resultados Nacionales). Lima: Instituto Nacional de Estadística e Informática."

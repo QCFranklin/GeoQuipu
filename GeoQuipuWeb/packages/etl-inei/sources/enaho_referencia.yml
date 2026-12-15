@@ -1,0 +1,20 @@
+dataset_id: enaho_referencia
+nombre: "Encuesta Nacional de Hogares (ENAHO) - Portal de Microdatos INEI (referencia Hito 2)"
+hito: hito_2_ampliacion
+canal: readstat
+url: "https://proyectos.inei.gob.pe/microdatos/"
+url_consulta_encuesta: "https://proyectos.inei.gob.pe/microdatos/Consulta_por_Encuesta.asp?CU=19558"
+url_aviso_portal: "https://facilita.gob.pe/t/58700"
+fecha_descarga: "2026-11-14"
+sha256: null                  # Fuente evaluada por disponibilidad en Etapa 0; descarga anual ocurre en Hito 2
+encoding: cp1252              # Archivos SPSS .sav; lectura validada con pyreadstat + svy/svy-sae
+licencia_texto: >
+  Portal de Microdatos INEI: pone a disposición del público las bases de datos y documentación
+  derivada de las investigaciones y encuestas ejecutadas por el INEI, resguardando el secreto
+  estadístico de la información (D.S. N° 043-2001-PCM art. 97).
+entidades: [vivienda, hogar, persona]
+codigo_manzana_longitud: null
+notas_etapa0: >
+  Confirmado en Consulta_por_Encuesta.asp?CU=19558 que el Portal de Microdatos INEI distribuye
+  ENAHO (Actualizada, Anterior, Panel), ENDES y EPEN en SPSS/Excel, pero NO los Censos
+  Nacionales de Población y Vivienda (CPV 2007/2017/2025). Compatible con SPEC-01 §6 y svy.

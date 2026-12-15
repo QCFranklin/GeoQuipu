@@ -1,0 +1,95 @@
+{
+  "$defs": {
+    "ComparabilityLevel": {
+      "description": "Niveles de comparabilidad conceptual entre operativos.",
+      "enum": [
+        "exacta",
+        "homologada",
+        "no_comparable"
+      ],
+      "title": "ComparabilityLevel",
+      "type": "string"
+    },
+    "MetricCrosswalkEntry": {
+      "additionalProperties": false,
+      "description": "Regla de comparabilidad intercensal para una métrica [SPEC-02 §2.2].",
+      "properties": {
+        "metric_id": {
+          "title": "Metric Id",
+          "type": "string"
+        },
+        "comparability": {
+          "$ref": "#/$defs/ComparabilityLevel"
+        },
+        "motivo": {
+          "minLength": 5,
+          "title": "Motivo",
+          "type": "string"
+        },
+        "advertencia_usuario": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Advertencia Usuario"
+        },
+        "nota_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Nota Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "metric_id",
+        "comparability",
+        "motivo"
+      ],
+      "title": "MetricCrosswalkEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Archivo YAML de correspondencia conceptual entre dos operativos.",
+  "properties": {
+    "crosswalk_id": {
+      "title": "Crosswalk Id",
+      "type": "string"
+    },
+    "from_dataset": {
+      "title": "From Dataset",
+      "type": "string"
+    },
+    "to_dataset": {
+      "title": "To Dataset",
+      "type": "string"
+    },
+    "version": {
+      "default": "1.0.0",
+      "title": "Version",
+      "type": "string"
+    },
+    "entries": {
+      "items": {
+        "$ref": "#/$defs/MetricCrosswalkEntry"
+      },
+      "minItems": 1,
+      "title": "Entries",
+      "type": "array"
+    }
+  },
+  "required": [
+    "crosswalk_id",
+    "from_dataset",
+    "to_dataset",
+    "entries"
+  ],
+  "title": "MetricCrosswalkFile",
+  "type": "object"
+}

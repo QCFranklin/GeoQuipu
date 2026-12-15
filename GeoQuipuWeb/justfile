@@ -1,0 +1,82 @@
+set windows-shell := ["powershell.exe", "-NoLogo", "-NoProfile", "-Command"]
+
+# Instala workspaces Python (uv) y Frontend (pnpm)
+setup:
+    uv sync --all-packages
+    pnpm install --frozen-lockfile
+
+# Ejecuta linters, tipado estricto y verificación de capas de arquitectura
+lint:
+    uv run ruff check .
+    uv run pyright
+    uv run lint-imports
+    pnpm --filter @geoquipu/web check
+    pnpm --filter @geoquipu/web lint
+
+# Ejecuta formateo / autofix de Python
+fmt:
+    uv run ruff check --fix .
+    uv run ruff format .
+
+# Ejecuta pruebas Python y Frontend + build de verificación SvelteKit
+test:
+    uv run pytest
+    pnpm --filter @geoquipu/web test
+
+# Compila la aplicación web SvelteKit (SSG + adapter-node)
+build-web:
+    pnpm --filter @geoquipu/web build
+
+# Valida el catálogo semántico YAML y exporta sus JSON Schemas [IMPL-02]
+catalog-check:
+    uv run python -m geoquipu_semantic.cli check --export-schemas
+
+# Construye la imagen Docker del pipeline ETL (Open REDATAM, Tippecanoe, GDAL, SedonaDB)
+docker-build-etl:
+    docker build -f infra/docker/Dockerfile.etl -t geoquipu-etl:dev .
+
+# Ejecuta el ETL completo en contenedor Linux para un dataset INEI
+etl dataset="censo_2017":
+    docker compose --profile etl run --rm etl run --dataset {{dataset}}
+
+# Levanta infraestructura local (ClickHouse y Valkey)
+up:
+    docker compose up -d clickhouse valkey
+
+# Detiene contenedores locales
+down:
+    docker compose down
+
+# Inicia API FastAPI en desarrollo local
+dev-api:
+    uv run uvicorn geoquipu_api.main:app --reload --host 0.0.0.0 --port 8000
+
+# Inicia SvelteKit en desarrollo local
+dev-web:
+    pnpm --filter @geoquipu/web dev
+
+# Construye las imágenes Docker de API y Worker Dramatiq
+docker-build-api:
+    docker build -f infra/docker/Dockerfile.api -t geoquipu-api:dev .
+
+docker-build-worker:
+    docker build -f infra/docker/Dockerfile.worker -t geoquipu-worker:dev .
+
+docker-build-web:
+    docker build -f infra/docker/Dockerfile.web -t geoquipu-web:dev .
+
+# Ejecuta evaluación agéntica núcleo de QuipuBot (VER-02)
+eval-core:
+    uv run python evals/quipubot_eval.py
+
+# Ejecuta GeoQuipu-Bench (224 casos) comparando baselines y ablaciones
+eval-bench:
+    uv run python evals/baselines.py
+
+# Genera tablas reproducibles de validación INEI, benchmark y caso de estudio
+reproduce-paper:
+    uv run python scripts/reproduce_paper.py
+
+# Regenera cliente TS desde /api/v1/openapi.json
+gen-client:
+    uv run python scripts/gen_api_client.py

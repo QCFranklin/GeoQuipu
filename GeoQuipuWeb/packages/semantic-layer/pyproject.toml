@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "geoquipu-semantic"
+version = "0.1.0"
+description = "Catálogo semántico de métricas INEI y compilador SQLGlot para ClickHouse"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "geoquipu-core",
+    "pydantic>=2.0",
+    "pyyaml",
+    "sqlglot",
+]
+
+[tool.uv.sources]
+geoquipu-core = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/geoquipu_semantic"]

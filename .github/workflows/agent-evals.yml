@@ -1,0 +1,54 @@
+name: Agent Evals
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "GeoQuipuWeb/apps/api/src/geoquipu_api/agent/**"
+      - "GeoQuipuWeb/packages/semantic-layer/catalog/**"
+      - "GeoQuipuWeb/evals/**"
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  inspect-ai-core:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: GeoQuipuWeb
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Instalar dependencias Python
+        run: uv sync --frozen --all-packages
+
+      - name: Ejecutar suite Inspect AI núcleo (20 casos deterministas VER-02)
+        run: |
+          uv run python evals/quipubot_eval.py
+          uv run pytest tests/unit/test_api_agent_mcp.py
+
+  inspect-ai-live-calibration:
+    runs-on: ubuntu-latest
+    needs: [inspect-ai-core]
+    if: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.ENABLE_LIVE_LLM_EVALS == 'true' }}
+    defaults:
+      run:
+        working-directory: GeoQuipuWeb
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Instalar dependencias Python
+        run: uv sync --frozen --all-packages
+
+      - name: Calibración Inspect AI contra modelo en vivo (requiere GOOGLE_API_KEY)
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          QUIPUBOT_MODEL_MAIN: ${{ vars.QUIPUBOT_MODEL_MAIN || 'google:gemini-3.5-flash-lite' }}
+        run: uv run python evals/quipubot_eval.py

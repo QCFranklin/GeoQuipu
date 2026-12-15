@@ -1,0 +1,16 @@
+.git
+.gitignore
+.venv
+.env
+**/.env
+**/.env.*
+!**/*.env.example
+data
+node_modules
+apps/web/node_modules
+apps/web/.svelte-kit
+apps/web/build
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/*.pyc

@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "geoquipu-core"
+version = "0.1.0"
+description = "Contratos compartidos, configuración, provenance, errores RFC 9457 y geo_id para GeoQuipu"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pydantic>=2.0",
+    "pydantic-settings",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/geoquipu_core"]

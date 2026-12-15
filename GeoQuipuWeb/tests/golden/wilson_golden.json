@@ -1,0 +1,42 @@
+[
+  {
+    "id": "caso_pequeno",
+    "num": 5.0,
+    "den": 20.0,
+    "estimate": 0.25,
+    "ci_low": 0.111861701408,
+    "ci_high": 0.468700877619
+  },
+  {
+    "id": "caso_mediano",
+    "num": 18.0,
+    "den": 50.0,
+    "estimate": 0.36,
+    "ci_low": 0.241387496518,
+    "ci_high": 0.498589831239
+  },
+  {
+    "id": "caso_grande",
+    "num": 420.0,
+    "den": 1000.0,
+    "estimate": 0.42,
+    "ci_low": 0.389772682159,
+    "ci_high": 0.450839599199
+  },
+  {
+    "id": "caso_cero",
+    "num": 0.0,
+    "den": 40.0,
+    "estimate": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.087621601197
+  },
+  {
+    "id": "caso_completo",
+    "num": 50.0,
+    "den": 50.0,
+    "estimate": 1.0,
+    "ci_low": 0.928652400867,
+    "ci_high": 1.0
+  }
+]

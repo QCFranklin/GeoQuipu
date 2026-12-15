@@ -1,0 +1,63 @@
+dataset_id: carto_inei_2026
+nombre: "Cartografía Censal y Límites Político-Administrativos Oficiales INEI (IDE / GeoServer WFS)"
+hito: hito_1_mvp
+canal: gpkg_rar_y_wfs
+url: "https://ide.inei.gob.pe/"
+url_wfs: "https://geoespacial.inei.gob.pe/geoserver/Interoperabilidad/ows"
+fecha_descarga: "2026-11-14"
+encoding: utf-8
+crs_origen: "EPSG:4326"
+licencia_texto: >
+  Portal IDE INEI (https://ide.inei.gob.pe/): "Ofrecemos a nuestros usuarios el acceso a
+  aplicaciones y servicios para encontrar, compartir, procesar y utilizar de manera gratuita
+  e interactiva la información." Citar siempre al INEI.
+capas_descargadas:
+  departamento:
+    url: "https://ide.inei.gob.pe/files/Departamento.rar"
+    last_modified_http: "2026-03-06"
+    archivo_local: "data/raw/carto/Departamento.rar"
+    gpkg: "data/raw/carto/gpkg/DEPARTAMENTO.gpkg"
+    bytes_rar: 2763519
+    sha256_rar: "c6c2b3075229e1b4bfb33e9bfe4979d0a71dbf452f4b04b7c831928bdfc574da"
+    filas: 25
+    geometrias_invalidas: 0
+    geometrias_vacias: 0
+    columnas: [ccdd, nombdep, fuente, geometry]
+  provincia:
+    url: "https://ide.inei.gob.pe/files/Provincia.rar"
+    last_modified_http: "2026-03-06"
+    archivo_local: "data/raw/carto/Provincia.rar"
+    gpkg: "data/raw/carto/gpkg/PROVINCIA.gpkg"
+    bytes_rar: 5591257
+    sha256_rar: "e267ab37ecbce3ed351e983a498ead730eeba08158238bcb1c192442402ebd8d"
+    filas: 196
+    geometrias_invalidas: 0
+    geometrias_vacias: 0
+    columnas: [ccdd, ccpp, nombprov, fuente, nombdep, geometry]
+  distrito:
+    url: "https://ide.inei.gob.pe/files/Distrito.rar"
+    last_modified_http: "2026-03-06"
+    archivo_local: "data/raw/carto/Distrito.rar"
+    gpkg: "data/raw/carto/gpkg/DISTRITO.gpkg"
+    bytes_rar: 13053124
+    sha256_rar: "ae22428029000d801b3d68afd0914ba94ca40a789a9b56231f6131a75abb9654"
+    filas: 1890
+    geometrias_invalidas: 0
+    geometrias_vacias: 0
+    columnas: [ccdd, ccpp, ccdi, ubigeo, nombdist, fuente, nombdep, nombprov, geometry]
+capas_wfs_subdistritales_verificadas:
+  ig_centropoblado:
+    features_total: 94922
+    clave_unica: idccpp          # 10 dígitos: ubigeo(6) + codccpp(4)
+  ig_manzana:
+    features_total: 540052
+    muestra_moquegua: 7173
+    clave_unica: idmanzana       # 14 o 15 caracteres: ubigeo(6) + zona(5) + manzana(3-4, ej. '003' o '001A')
+    incluye_san_antonio_180107: true
+entidades: [departamento, provincia, distrito, centro_poblado, manzana]
+codigo_manzana_longitud: 15   # Máximo observado (14–15 caracteres; zona=5, manzana=3–4)
+notas_etapa0: >
+  Todas las capas oficiales GPKG están limpias en EPSG:4326 con 0 geometrías inválidas o vacías.
+  DISTRITO.gpkg contiene 1,890 distritos (coincidencia 100.00% con censo_2017 [1,874] y 99.84%
+  con censo_2025 [1,890/1,893 tras mapear 26/27->15]). Faltan únicamente 3 distritos nuevos en
+  DISTRITO.gpkg: 120307 Sangani, 130112 Alto Trujillo y 160405 Santa Rosa de Loreto.

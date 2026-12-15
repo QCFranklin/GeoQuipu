@@ -1,0 +1,29 @@
+dataset_id: censo_2007
+nombre: "XI Censo Nacional de Población y VI de Vivienda (2007)"
+hito: hito_2_ampliacion
+canal: redatam                # Base REDATAM oficial en catálogo CELADE/REDATAM
+canal_alternativo: cuadros    # Publicaciones oficiales definitivas INEI 2007
+url: "https://redatam.org/es/microdatos"
+url_celade_zip: "https://prod.redatam.org/cdr/descargas/censos/poblacion/CP2007PER.zip"
+url_web_historico: "http://censos.inei.gob.pe/cpv2007/tabulados/"
+fecha_censal_referencia: "2007-10-21"
+fecha_descarga: "2026-11-14"
+estado_acceso: "catalogado_celade_541MB; prod.redatam.org_y_cpv2007_timeout_en_etapa0"
+sha256: null                  # Pendiente de descarga cuando prod.redatam.org o espejo institucional responda
+encoding: cp1252              # Esperado en bases REDATAM 2007; pendiente verificar al descargar CP2007PER.zip
+licencia_texto: >
+  Ley N° 13248 (Ley de Censos) y D.S. N° 043-2001-PCM art. 97: uso estadístico con
+  cita al INEI y resguardo de secreto estadístico.
+entidades: [pais, departamento, provincia, distrito, vivienda, hogar, poblacion]
+cifras_control:
+  archivo: "packages/etl-inei/control/censo_2007_totales.csv"
+  poblacion_censada: 27412157
+  poblacion_omitida: 808607
+  poblacion_total_con_omision: 28220764
+  omision_censal_pct: 2.87
+codigo_manzana_longitud: null
+notas_etapa0: >
+  Catálogo oficial de CELADE confirma CP2007PER.zip (Universo, 541 MB), pero el servidor
+  prod.redatam.org (200.9.3.69) y censos.inei.gob.pe/cpv2007/tabulados/ presentaron
+  timeout durante la Etapa 0. Queda confirmado fuera del Hito 1 (MVP) según SCOPE §1 y se
+  reintentará su descarga/conversión con Open REDATAM antes del Hito 2.

@@ -1,0 +1,354 @@
+domain: vivienda
+version: "1.0.0"
+metrics:
+  - metric_id: viv_agua_red_publica
+    version: 1
+    nombre: Viviendas con agua por red pública
+    nombre_corto: Agua por red pública
+    descripcion: Porcentaje de viviendas particulares ocupadas con personas presentes cuyo abastecimiento principal de agua proviene de red pública (dentro o fuera de la vivienda).
+    domain: vivienda
+    entity: vivienda
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: higher_is_better
+    secreto_min_cell: 10
+    min_denominator_reliable: 30
+    nota_ids:
+      - nota_universo_vivienda
+      - nota_valores_perdidos
+      - nota_secreto_estadistico
+    sinonimos:
+      - agua potable
+      - agua entubada
+      - caño
+      - tubería de agua
+      - acceso al agua
+    plain_explanation: "Mide qué porcentaje de viviendas habitadas recibe agua por tubería de red pública, ya sea dentro de la casa o dentro del terreno o edificio."
+    decision_use_cases:
+      - "Priorizar proyectos de agua potable e inversión municipal en distritos con mayor brecha."
+      - "Evaluar riesgo sanitario básico en barrios y zonas rurales."
+    interpretation_warnings:
+      - "Tener conexión a red pública no garantiza que el agua llegue todos los días ni que sea potable."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Viviendas particulares ocupadas con personas presentes con respuesta válida en C2P6.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "c2p6 IN (1, 2)"
+          denominator: "c2p6 IS NOT NULL"
+          vars_required: ["c2p6"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Viviendas particulares ocupadas con personas presentes con respuesta válida en S2_P5.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "s2_p5 = 1"
+          denominator: "s2_p5 IS NOT NULL"
+          vars_required: ["s2_p5"]
+
+  - metric_id: viv_agua_dentro_vivienda
+    version: 1
+    nombre: Viviendas con agua por red pública dentro de la vivienda
+    nombre_corto: Agua dentro de la vivienda
+    descripcion: Porcentaje de viviendas particulares ocupadas con personas presentes conectadas a red pública con punto de agua dentro de la vivienda.
+    domain: vivienda
+    entity: vivienda
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: higher_is_better
+    nota_ids:
+      - nota_universo_vivienda
+      - nota_valores_perdidos
+    sinonimos:
+      - agua dentro de casa
+      - agua en el domicilio
+      - caño dentro de la vivienda
+      - agua intradomiciliaria
+    plain_explanation: "Mide qué porcentaje de viviendas habitadas tiene el punto de agua por red pública dentro de la propia casa y no en un patio compartido o pilón externo."
+    decision_use_cases:
+      - "Diferenciar zonas con red pública básica de zonas con instalación domiciliaria completa."
+      - "Focalizar programas de mejoramiento de vivienda y conexiones intradomiciliarias."
+    interpretation_warnings:
+      - "Excluye viviendas que comparten caño fuera de la vivienda aunque estén en el mismo lote."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Viviendas particulares ocupadas con personas presentes con respuesta válida en C2P6.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "c2p6 = 1"
+          denominator: "c2p6 IS NOT NULL"
+          vars_required: ["c2p6"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Viviendas particulares ocupadas con personas presentes con respuesta válida en S2_P5.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "s2_p5 = 1 AND s2_p5_1_1 = 1"
+          denominator: "s2_p5 IS NOT NULL"
+          vars_required: ["s2_p5", "s2_p5_1_1"]
+
+  - metric_id: viv_agua_todos_dias
+    version: 1
+    nombre: Viviendas con red pública y servicio de agua todos los días
+    nombre_corto: Agua todos los días
+    descripcion: Porcentaje de viviendas conectadas a red pública que cuentan con abastecimiento de agua los siete días de la semana.
+    domain: vivienda
+    entity: vivienda
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: higher_is_better
+    nota_ids:
+      - nota_universo_vivienda
+      - nota_valores_perdidos
+    sinonimos:
+      - agua continua
+      - agua diaria
+      - agua 7 días
+      - racionamiento de agua
+      - cortes de agua
+    plain_explanation: "Entre las viviendas que sí tienen agua por red pública, mide qué porcentaje recibe el servicio todos los días de la semana."
+    decision_use_cases:
+      - "Detectar distritos que figuran con conexión pero sufren racionamiento frecuente."
+      - "Planificar mejoras de reservorios y continuidad de empresas prestadoras de agua."
+    interpretation_warnings:
+      - "Solo incluye viviendas ya conectadas a red pública; no refleja a quienes dependen de camión cisterna o río."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Viviendas particulares con agua por red pública que respondieron C2P7.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "c2p6 IN (1, 2) AND c2p7 = 1"
+          denominator: "c2p6 IN (1, 2) AND c2p7 IN (1, 2)"
+          vars_required: ["c2p6", "c2p7"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Viviendas particulares con agua por red pública que respondieron S2_P7.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "s2_p5 = 1 AND s2_p7 = 1"
+          denominator: "s2_p5 = 1 AND s2_p7 IN (1, 2)"
+          vars_required: ["s2_p5", "s2_p7"]
+
+  - metric_id: viv_saneamiento_red_publica
+    version: 1
+    nombre: Viviendas con servicio higiénico conectado a red pública
+    nombre_corto: Desagüe por red pública
+    descripcion: Porcentaje de viviendas particulares ocupadas con servicio higiénico conectado a red pública de desagüe (dentro de la vivienda o del lote/edificación).
+    domain: vivienda
+    entity: vivienda
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: higher_is_better
+    nota_ids:
+      - nota_universo_vivienda
+      - nota_valores_perdidos
+      - nota_censo_2025_rupturas
+    sinonimos:
+      - desagüe
+      - alcantarillado
+      - baño conectado
+      - saneamiento básico
+      - red de desagüe
+    plain_explanation: "Mide qué porcentaje de viviendas habitadas tiene su baño o servicio higiénico conectado a la red pública de alcantarillado."
+    decision_use_cases:
+      - "Identificar brechas de saneamiento para inversión en redes de alcantarillado y salud pública."
+      - "Evaluar condiciones sanitarias urbanas y periurbanas."
+    interpretation_warnings:
+      - "Viviendas con pozo séptico o letrina cuentan como no conectadas a red pública aunque tengan solución sanitaria."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Viviendas particulares ocupadas con personas presentes con respuesta válida en C2P10.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "c2p10 IN (1, 2)"
+          denominator: "c2p10 IS NOT NULL"
+          vars_required: ["c2p10"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Viviendas particulares ocupadas con personas presentes con respuesta válida en S2_P8.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "s2_p8 IN (1, 2)"
+          denominator: "s2_p8 IS NOT NULL"
+          vars_required: ["s2_p8"]
+
+  - metric_id: viv_electricidad_red_publica
+    version: 1
+    nombre: Viviendas con alumbrado eléctrico por red pública
+    nombre_corto: Electricidad por red pública
+    descripcion: Porcentaje de viviendas particulares ocupadas con personas presentes que disponen de energía eléctrica mediante red pública.
+    domain: vivienda
+    entity: vivienda
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: higher_is_better
+    nota_ids:
+      - nota_universo_vivienda
+      - nota_censo_2025_rupturas
+    sinonimos:
+      - luz
+      - luz eléctrica
+      - energía eléctrica
+      - alumbrado eléctrico
+      - electrificación
+    plain_explanation: "Mide qué porcentaje de viviendas habitadas cuenta con electricidad proveniente de la red pública."
+    decision_use_cases:
+      - "Localizar distritos con déficit de electrificación para expansión de red o proyectos solares."
+      - "Evaluar infraestructura mínima para negocios, postas médicas y colegios."
+    interpretation_warnings:
+      - "En 2025 los paneles solares o generadores propios se registran aparte y no suman como red pública."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Viviendas particulares ocupadas con respuesta válida en C2P11 (1=Sí, 2=No).
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "c2p11 = 1"
+          denominator: "c2p11 IN (1, 2)"
+          vars_required: ["c2p11"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Viviendas particulares ocupadas con respuesta válida en S2_P9 (1..6).
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "s2_p9 = 1"
+          denominator: "s2_p9 IN (1, 2, 3, 4, 5, 6)"
+          vars_required: ["s2_p9"]
+
+  - metric_id: viv_piso_tierra
+    version: 1
+    nombre: Viviendas con piso predominante de tierra
+    nombre_corto: Piso de tierra
+    descripcion: Porcentaje de viviendas particulares ocupadas cuyo material predominante en los pisos es tierra.
+    domain: vivienda
+    entity: vivienda
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: lower_is_better
+    nota_ids:
+      - nota_universo_vivienda
+      - nota_valores_perdidos
+    sinonimos:
+      - casas con piso de tierra
+      - suelo de tierra
+      - precariedad de piso
+      - vivienda precaria
+    plain_explanation: "Mide qué porcentaje de viviendas habitadas tiene piso de tierra en lugar de cemento, madera, loseta u otro material."
+    decision_use_cases:
+      - "Focalizar programas de mejoramiento de pisos saludables y prevención de enfermedades infantiles."
+      - "Estimar vulnerabilidad material de la vivienda a nivel distrital."
+    interpretation_warnings:
+      - "Valores más altos indican mayor carencia material."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Viviendas particulares ocupadas con respuesta válida en C2P5.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "c2p5 = 6"
+          denominator: "c2p5 IS NOT NULL"
+          vars_required: ["c2p5"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Viviendas particulares ocupadas con respuesta válida en S2_P3.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "s2_p3 = 6"
+          denominator: "s2_p3 IS NOT NULL"
+          vars_required: ["s2_p3"]
+
+  - metric_id: viv_paredes_ladrillo_cemento
+    version: 1
+    nombre: Viviendas con paredes de ladrillo, cemento o piedra/cal
+    nombre_corto: Paredes nobles
+    descripcion: Porcentaje de viviendas particulares ocupadas con paredes exteriores predominantes de ladrillo, bloque de concreto o piedra/sillar con cal o cemento.
+    domain: vivienda
+    entity: vivienda
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: higher_is_better
+    nota_ids:
+      - nota_universo_vivienda
+      - nota_valores_perdidos
+    sinonimos:
+      - paredes de ladrillo
+      - material noble
+      - construcción sólida
+      - paredes de cemento
+    plain_explanation: "Mide qué porcentaje de viviendas habitadas está construido con paredes exteriores de ladrillo, bloque de cemento o piedra con cemento."
+    decision_use_cases:
+      - "Evaluar consolidación urbana frente a zonas con predominio de adobe, quincha o madera."
+      - "Apoyar estudios de vulnerabilidad sísmica o climática junto con normas locales."
+    interpretation_warnings:
+      - "En zonas andinas o amazónicas el uso de adobe o madera responde también a tradición y clima, no solo a pobreza."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Viviendas particulares ocupadas con respuesta válida en C2P3.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "c2p3 IN (1, 2)"
+          denominator: "c2p3 IS NOT NULL"
+          vars_required: ["c2p3"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Viviendas particulares ocupadas con respuesta válida en S2_P1.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "s2_p1 IN (1, 2)"
+          denominator: "s2_p1 IS NOT NULL"
+          vars_required: ["s2_p1"]
+
+  - metric_id: viv_improvisada_o_inadecuada
+    version: 1
+    nombre: Viviendas particulares improvisadas, chozas o locales no destinados
+    nombre_corto: Vivienda improvisada / inadecuada
+    descripcion: Porcentaje de viviendas particulares clasificadas como choza/cabaña (5), vivienda improvisada (6) o local no destinado para habitación humana (7).
+    domain: vivienda
+    entity: vivienda
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: lower_is_better
+    nota_ids:
+      - nota_secreto_estadistico
+      - nota_valores_perdidos
+    sinonimos:
+      - vivienda precaria
+      - chozas
+      - viviendas improvisadas
+      - cuartos no destinados
+    plain_explanation: "Mide qué porcentaje de viviendas corresponde a chozas, cabañas, viviendas improvisadas o locales no pensados para vivir."
+    decision_use_cases:
+      - "Detectar asentamientos en situación crítica para intervención habitacional urgente."
+      - "Dimensionar déficit cualitativo severo de vivienda."
+    interpretation_warnings:
+      - "Incluye todas las viviendas particulares registradas, incluso si no había personas presentes en el momento del censo."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Todas las viviendas particulares (C2P1 en 1..8), excluyendo colectivas.
+        definicion:
+          universe: "d_es_vivienda_particular"
+          numerator: "c2p1 IN (5, 6, 7)"
+          denominator: "c2p1 IN (1, 2, 3, 4, 5, 6, 7, 8)"
+          vars_required: ["c2p1"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Todas las viviendas particulares (NS1P14P15 en 1..8), excluyendo colectivas y en calle.
+        definicion:
+          universe: "d_es_vivienda_particular"
+          numerator: "ns1p14p15 IN (5, 6, 7)"
+          denominator: "ns1p14p15 IN (1, 2, 3, 4, 5, 6, 7, 8)"
+          vars_required: ["ns1p14p15"]

@@ -1,0 +1,40 @@
+dataset_id: censo_2017
+nombre: "XII Censo Nacional de Población, VII de Vivienda y III de Comunidades Indígenas (2017)"
+hito: hito_1_mvp
+canal: redatam                # Principal: REDATAM (.dic/.dicx offline en CELADE o WebServer CPV2017DI)
+canal_alternativo: readstat   # Exportación/cuadros o microdatos SPSS cuando estén disponibles
+url: "https://censos2017.inei.gob.pe/redatam/"
+url_diccionario: "https://censos2017.inei.gob.pe/bininei/RpWebUtilities.exe/Down_Dictionary.dic?LFN=RpBases\\censos\\CPV2017DI\\BaseR\\PERU.dic"
+url_celade_zip: "https://prod.redatam.org/cdr/descargas/censos/poblacion/CP2017PER.zip"
+url_ficha_tecnica: "https://censos2017.inei.gob.pe/pubinei/censos/Cpv2017/Fichacensal2017.pdf"
+url_cedula: "https://censos2017.inei.gob.pe/pubinei/censos/Cpv2017/CedulaCensal.pdf"
+fecha_censal_referencia: "2017-10-22"   # Urbano 22 oct 2017; rural 23 oct - 06 nov 2017 (Fichacensal2017.pdf)
+fecha_descarga: "2026-11-14"
+estado_acceso: "web_webserver_y_dic_verificados; descarga_masiva_celade_timeout"
+sha256: "2afed93d6914dd3d945583f0a306835706c856d7904a70dd1f90b8124824594f"  # PERU2017.dic (501,100 bytes)
+encoding: utf-8               # WebServer REDATAM devuelve UTF-8; base binaria original puede usar cp1252
+licencia_texto: >
+  Ley N° 13248 (Ley de Censos) y D.S. N° 043-2001-PCM art. 97: los datos censales
+  tienen carácter secreto e innominado y solo se difunden en forma agregada resguardando
+  el secreto estadístico, con cita obligatoria al INEI.
+entidades: [pais, departamento, provincia, distrito, vivienda, hogar, poblacion]
+entidades_redatam_raw: [PERU, Departam, Provinci, Distrito, Vivienda, Hogar, Poblacio]
+variables_count:
+  vivienda: 19
+  hogar: 35
+  poblacion: 72
+cifras_control:
+  archivo: "packages/etl-inei/control/censo_2017_totales.csv"
+  archivo_distritos: "packages/etl-inei/control/censo_2017_distritos.csv"
+  distritos: 1874
+  viviendas_empadronadas: 10133850
+  hogares: 8283285
+  poblacion_censada: 29381884
+  poblacion_total_con_omision: 31237385
+  omision_censal_pct: 5.94
+codigo_manzana_longitud: 15   # En CPV2017DI (nivel distrital) no incluye entidad manzana; cartografía WFS ig_manzana usa idmanzana de 14-15 caracteres
+notas_etapa0: >
+  CPV2017DI verificado al 100% en línea contra totales oficiales (1,874 distritos,
+  join 100.00% con DISTRITO.gpkg). El paquete offline CP2017PER.zip (647 MB en redatam.org)
+  presentó timeout de red hacia prod.redatam.org (200.9.3.69) durante las pruebas de Etapa 0;
+  requiere descarga manual/espejo o extracción vía tabulados/WebServer como respaldo.

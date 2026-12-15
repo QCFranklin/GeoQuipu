@@ -1,0 +1,172 @@
+domain: demografia
+version: "1.0.0"
+metrics:
+  - metric_id: pob_adulta_mayor
+    version: 1
+    nombre: Población adulta mayor (60 años y más)
+    nombre_corto: Adulta mayor (60+)
+    descripcion: Porcentaje de población censada de 60 años a más respecto del total de población con edad simple declarada.
+    domain: demografia
+    entity: persona
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: neutral
+    nota_ids:
+      - nota_valores_perdidos
+      - nota_secreto_estadistico
+    sinonimos:
+      - adultos mayores
+      - tercera edad
+      - ancianos
+      - envejecimiento poblacional
+      - población 60 años a más
+    plain_explanation: "Mide qué porcentaje de la población tiene 60 años o más."
+    decision_use_cases:
+      - "Planificar demanda de servicios geriátricos, centros del adulto mayor y pensiones no contributivas."
+      - "Estimar envejecimiento relativo por distrito o departamento."
+    interpretation_warnings:
+      - "Porcentaje alto puede reflejar migración de jóvenes hacia otras ciudades además de mayor longevidad."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Población censada con edad declarada (C5P41 IS NOT NULL).
+        definicion:
+          universe: "c5p41 IS NOT NULL"
+          numerator: "c5p41 >= 60"
+          denominator: "c5p41 IS NOT NULL"
+          vars_required: ["c5p41"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Población censada con edad declarada (S5_P3 IS NOT NULL).
+        definicion:
+          universe: "s5_p3 IS NOT NULL"
+          numerator: "s5_p3 >= 60"
+          denominator: "s5_p3 IS NOT NULL"
+          vars_required: ["s5_p3"]
+
+  - metric_id: pob_razon_dependencia_demografica
+    version: 1
+    nombre: Razón de dependencia demográfica
+    nombre_corto: Dependencia demográfica
+    descripcion: Cociente entre la población en edades teóricamente dependientes (0-14 y 65+ años) y la población en edad activa (15-64 años).
+    domain: demografia
+    entity: persona
+    type: ratio
+    unit: ratio
+    display_multiplier: 1.0
+    polarity: neutral
+    nota_ids:
+      - nota_valores_perdidos
+      - nota_secreto_estadistico
+    sinonimos:
+      - carga demográfica
+      - dependientes vs población activa
+      - relación niños y mayores sobre trabajadores
+    plain_explanation: "Indica cuántas personas menores de 15 años o de 65 años a más hay por cada persona en edad activa (15 a 64 años)."
+    decision_use_cases:
+      - "Evaluar presión demográfica sobre servicios escolares, de cuidado y salud frente a la fuerza laboral potencial."
+    interpretation_warnings:
+      - "Es una razón demográfica por edad, no mide quién trabaja ni quién genera ingresos realmente."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Población censada con edad simple declarada (C5P41 IS NOT NULL).
+        definicion:
+          universe: "c5p41 IS NOT NULL"
+          numerator: "(c5p41 < 15 OR c5p41 >= 65)"
+          denominator: "c5p41 BETWEEN 15 AND 64"
+          vars_required: ["c5p41"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Población censada con edad simple declarada (S5_P3 IS NOT NULL).
+        definicion:
+          universe: "s5_p3 IS NOT NULL"
+          numerator: "(s5_p3 < 15 OR s5_p3 >= 65)"
+          denominator: "s5_p3 BETWEEN 15 AND 64"
+          vars_required: ["s5_p3"]
+
+  - metric_id: pob_con_dni
+    version: 1
+    nombre: Población que posee DNI
+    nombre_corto: Población con DNI
+    descripcion: Porcentaje de población censada que declara contar con Documento Nacional de Identidad (DNI).
+    domain: demografia
+    entity: persona
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: higher_is_better
+    nota_ids:
+      - nota_valores_perdidos
+      - nota_censo_2025_rupturas
+    sinonimos:
+      - documento de identidad
+      - indocumentados
+      - cobertura dni
+      - reniec
+    plain_explanation: "Mide qué porcentaje de la población declara contar con Documento Nacional de Identidad (DNI)."
+    decision_use_cases:
+      - "Focalizar campañas itinerantes de identificación civil para acceso a salud, bonos o matrícula."
+    interpretation_warnings:
+      - "La población restante puede incluir recién nacidos en trámite o ciudadanos extranjeros con otro documento."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Población censada con respuesta válida en C5P10A (1..5).
+        definicion:
+          universe: "c5p10a IS NOT NULL"
+          numerator: "c5p10a = 5"
+          denominator: "c5p10a IN (1, 2, 3, 4, 5)"
+          vars_required: ["c5p10a"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Población censada con respuesta válida en S5_P9_DNI_N (0 o 1).
+        definicion:
+          universe: "s5_p9_dni_n IS NOT NULL"
+          numerator: "s5_p9_dni_n = 1"
+          denominator: "s5_p9_dni_n IN (0, 1)"
+          vars_required: ["s5_p9_dni_n"]
+
+  - metric_id: pob_migrante_reciente_5anios
+    version: 1
+    nombre: Población (5 años a más) residente en otro distrito o país hace 5 años
+    nombre_corto: Migrante reciente (5 años)
+    descripcion: Porcentaje de población de 5 años a más que residía en otro distrito o en otro país cinco años antes de la fecha censal.
+    domain: demografia
+    entity: persona
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: neutral
+    nota_ids:
+      - nota_valores_perdidos
+      - nota_lima_26_27
+    sinonimos:
+      - migración reciente
+      - recién llegados
+      - población que se mudó
+      - inmigrantes en el distrito
+    plain_explanation: "Mide qué porcentaje de residentes de 5 años a más vivía en otro distrito o en otro país hace cinco años."
+    decision_use_cases:
+      - "Detectar distritos receptores de nueva población que requieren ampliar colegios, transporte y servicios públicos."
+      - "Analizar crecimiento urbano por atracción residencial o laboral."
+    interpretation_warnings:
+      - "Captura solo a quienes llegaron de otro distrito y permanecen al censo; no refleja movimientos de salida del distrito."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Población de 5 años a más con residencia declarada hace 5 años (C5P6 en 2 o 3).
+        definicion:
+          universe: "c5p41 >= 5"
+          numerator: "c5p6 = 3"
+          denominator: "c5p6 IN (2, 3)"
+          vars_required: ["c5p41", "c5p6"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Población de 5 años a más con residencia declarada hace 5 años (S5_P5 en 1, 2 o 3).
+        definicion:
+          universe: "s5_p3 >= 5"
+          numerator: "s5_p5 IN (2, 3)"
+          denominator: "s5_p5 IN (1, 2, 3)"
+          vars_required: ["s5_p3", "s5_p5"]

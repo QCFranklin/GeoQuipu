@@ -1,0 +1,92 @@
+# ==============================================================================
+# .gitignore raíz — Repositorio de código de la plataforma web GeoQuipu
+# Excluye proyectos externos, manuscritos, notas internas y datos pesados INEI
+# ==============================================================================
+
+# 1. Carpetas y documentos ajenos al código desplegable de la aplicación web
+/GEE/
+/Articulo/
+/SDD/
+/docs/
+/AGENTS.md
+/Informe.md
+/TablaComparativa.md
+/Preguntas.md
+
+# 2. Datos censales INEI, microdatos, staging, releases y cartografía pesada
+data/
+GeoQuipuWeb/data/
+*.pmtiles
+*.fgb
+*.geoparquet
+*.geoarrow
+*.parquet
+*.sav
+*.zsav
+*.dta
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.dic
+*.dicX
+*.ptr
+*.rbf
+*.rx
+*.gal
+# Conservar únicamente los micro-fixtures sintéticos (< 11 KB) de pruebas unitarias CI
+!GeoQuipuWeb/tests/fixtures/*.parquet
+!GeoQuipuWeb/tests/fixtures/*.gal
+
+# 3. Secretos y variables de entorno (nunca subir claves API ni contraseñas)
+.env
+.env.*
+!.env.example
+
+# 4. Entornos virtuales, artefactos y cachés de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.import_linter_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+GeoQuipuWeb/-
+
+# 5. Dependencias y compilaciones de Node.js / SvelteKit / Playwright
+node_modules/
+.svelte-kit/
+GeoQuipuWeb/apps/web/build/
+.vite/
+.turbo/
+pnpm-debug.log*
+npm-debug.log*
+playwright-report/
+test-results/
+
+# 6. Logs, trazas locales, sistema operativo, Dropbox e IDEs
+*.log
+evals/logs/
+GeoQuipuWeb/evals/logs/
+.DS_Store
+Thumbs.db
+desktop.ini
+.dropbox*
+*.swp
+*.swo
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json

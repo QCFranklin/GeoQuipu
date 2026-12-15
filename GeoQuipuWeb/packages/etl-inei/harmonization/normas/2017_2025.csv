@@ -1,0 +1,23 @@
+ubigeo_nuevo,nombre_nuevo,ubigeo_madre,nombre_madre,norma_legal,fecha_publicacion,tipo_cambio,observaciones
+030612,Ahuayro,030604,Huaccana,Ley N° 31186,2021-05-02,escision,Creación distrito Ahuayro en Chincheros (Apurímac) desde Huaccana y Los Chankas
+030612,Ahuayro,030611,Los Chankas,Ley N° 31186,2021-05-02,escision,Porción adicional desde Los Chankas según Ley N° 31186
+050413,Putis,050406,Santillana,Ley N° 31134,2021-03-09,escision,Creación distrito Putis en Huanta (Ayacucho) desde Santillana
+050512,Union Progreso,050502,Anco,Ley N° 31130,2021-03-05,escision,Creación distrito Unión Progreso en La Mar (Ayacucho) desde Anco
+050513,Rio Magdalena,050509,Samugari,Ley N° 31135,2021-03-09,escision,Creación distrito Río Magdalena en La Mar (Ayacucho) desde Samugari
+050514,Ninabamba,050501,San Miguel,Ley N° 31137,2021-03-16,escision,Creación distrito Ninabamba en La Mar (Ayacucho) desde San Miguel
+050515,Patibamba,050501,San Miguel,Ley N° 31138,2021-03-16,escision,Creación distrito Patibamba en La Mar (Ayacucho) desde San Miguel
+080915,Kumpirushiato,080902,Echarate,Ley N° 31142,2021-03-17,escision,Creación distrito Kumpirushiato en La Convención (Cusco) desde Echarate
+080916,Cielo Punco,080907,Kimbiri,Ley N° 31162,2021-04-06,escision,Creación distrito Cielo Punco en La Convención (Cusco) desde Kimbiri
+080917,Manitea,080907,Kimbiri,Ley N° 31163,2021-04-06,escision,Creación distrito Manitea en La Convención (Cusco) desde Kimbiri
+080918,Union Ashaninka,080910,Pichari,Ley N° 31197,2021-05-11,escision,Creación distrito Unión Asháninka en La Convención (Cusco) desde Pichari
+090724,Lambras,090707,Huachocolpa,Ley N° 31092,2020-12-19,escision,Creación distrito Lambras en Tayacaja (Huancavelica) desde Huachocolpa y Surcubamba
+090724,Lambras,090717,Surcubamba,Ley N° 31092,2020-12-19,escision,Porción adicional desde Surcubamba según Ley N° 31092
+090725,Cochabamba,090718,Tintay Puncu,Ley N° 31132,2021-03-09,escision,Creación distrito Cochabamba en Tayacaja (Huancavelica) desde Tintay Puncu
+120307,Sangani,120302,Perene,Ley N° 32729,2025-07-15,escision,Creación distrito Sangani en Chanchamayo (Junín) desde Perené (sin polígono en GPKG base)
+130112,Alto Trujillo,130102,El Porvenir,Ley N° 31644,2022-12-15,escision,Creación distrito Alto Trujillo en Trujillo (La Libertad) desde El Porvenir (sin polígono en GPKG base)
+160405,Santa Rosa de Loreto,160403,Yavari,Ley N° 32403,2025-07-03,escision,Creación distrito Santa Rosa de Loreto en Mariscal Ramón Castilla (Loreto) desde Yavarí (sin polígono en GPKG base)
+180107,San Antonio,180101,Moquegua,Ley N° 31216,2021-06-15,escision,Creación distrito San Antonio en Mariscal Nieto (Moquegua) desde Moquegua
+221006,Santa Lucia,221005,Uchiza,Ley N° 31128,2021-03-04,escision,Creación distrito Santa Lucía en Tocache (San Martín) desde Uchiza y Tocache
+221006,Santa Lucia,221001,Tocache,Ley N° 31128,2021-03-04,escision,Porción adicional desde Tocache según Ley N° 31128
+250306,Huipoca,250301,Padre Abad,Ley N° 31133,2021-03-09,escision,Creación distrito Huipoca en Padre Abad (Ucayali) desde Padre Abad
+250307,Boqueron,250301,Padre Abad,Ley N° 31141,2021-03-18,escision,Creación distrito Boquerón en Padre Abad (Ucayali) desde Padre Abad

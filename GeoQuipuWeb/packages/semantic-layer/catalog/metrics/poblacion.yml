@@ -1,0 +1,140 @@
+domain: poblacion
+version: "1.0.0"
+metrics:
+  - metric_id: pob_lengua_materna_originaria
+    version: 1
+    nombre: Población (3 años a más) con lengua materna indígena u originaria
+    nombre_corto: Lengua materna originaria
+    descripcion: Porcentaje de población de 3 años a más cuyo idioma o lengua aprendida en la niñez es quechua, aimara u otra lengua indígena u originaria (multirrespuesta en Censo 2025).
+    domain: poblacion
+    entity: persona
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: neutral
+    nota_ids:
+      - nota_valores_perdidos
+      - nota_censo_2025_rupturas
+    sinonimos:
+      - quechua
+      - aimara
+      - lenguas indígenas
+      - idioma originario
+      - educación intercultural bilingüe
+    plain_explanation: "Mide qué porcentaje de personas de 3 años a más aprendió en su niñez una lengua indígena u originaria (como quechua, aimara o lenguas amazónicas)."
+    decision_use_cases:
+      - "Planificar servicios públicos bilingües, intérpretes en salud/justicia y educación intercultural (EIB)."
+    interpretation_warnings:
+      - "El Censo 2025 permite marcar más de una lengua aprendida en la niñez, a diferencia de 2017."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Población de 3 años a más con respuesta válida en C5P11 (excluye 14=no escucha y 46=NS/NR).
+        definicion:
+          universe: "c5p41 >= 3"
+          numerator: "(c5p11 BETWEEN 1 AND 9 OR c5p11 BETWEEN 15 AND 45)"
+          denominator: "(c5p11 BETWEEN 1 AND 13 OR c5p11 BETWEEN 15 AND 45)"
+          vars_required: ["c5p41", "c5p11"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Población de 3 años a más con al menos una lengua válida declarada en S5_P16_1..9 o S5_P16_11..53.
+        definicion:
+          universe: "s5_p3 >= 3"
+          numerator: "(s5_p16_1 = 1 OR s5_p16_2 = 1 OR s5_p16_3 = 1 OR s5_p16_4 = 1 OR s5_p16_5 = 1 OR s5_p16_6 = 1 OR s5_p16_11 = 1 OR s5_p16_12 = 1 OR s5_p16_13 = 1 OR s5_p16_14 = 1 OR s5_p16_15 = 1 OR s5_p16_16 = 1 OR s5_p16_17 = 1 OR s5_p16_18 = 1 OR s5_p16_19 = 1 OR s5_p16_20 = 1 OR s5_p16_21 = 1 OR s5_p16_22 = 1 OR s5_p16_23 = 1 OR s5_p16_24 = 1 OR s5_p16_25 = 1 OR s5_p16_26 = 1 OR s5_p16_27 = 1 OR s5_p16_28 = 1 OR s5_p16_29 = 1 OR s5_p16_30 = 1 OR s5_p16_31 = 1 OR s5_p16_32 = 1 OR s5_p16_33 = 1 OR s5_p16_34 = 1 OR s5_p16_35 = 1 OR s5_p16_36 = 1 OR s5_p16_37 = 1 OR s5_p16_38 = 1 OR s5_p16_39 = 1 OR s5_p16_40 = 1 OR s5_p16_41 = 1 OR s5_p16_42 = 1 OR s5_p16_43 = 1 OR s5_p16_44 = 1 OR s5_p16_45 = 1 OR s5_p16_46 = 1 OR s5_p16_47 = 1 OR s5_p16_48 = 1 OR s5_p16_49 = 1 OR s5_p16_50 = 1 OR s5_p16_51 = 1 OR s5_p16_52 = 1 OR s5_p16_53 = 1)"
+          denominator: "(s5_p16_1 = 1 OR s5_p16_2 = 1 OR s5_p16_3 = 1 OR s5_p16_4 = 1 OR s5_p16_5 = 1 OR s5_p16_6 = 1 OR s5_p16_7 = 1 OR s5_p16_8 = 1 OR s5_p16_9 = 1 OR s5_p16_11 = 1 OR s5_p16_12 = 1 OR s5_p16_13 = 1 OR s5_p16_14 = 1 OR s5_p16_15 = 1 OR s5_p16_16 = 1 OR s5_p16_17 = 1 OR s5_p16_18 = 1 OR s5_p16_19 = 1 OR s5_p16_20 = 1 OR s5_p16_21 = 1 OR s5_p16_22 = 1 OR s5_p16_23 = 1 OR s5_p16_24 = 1 OR s5_p16_25 = 1 OR s5_p16_26 = 1 OR s5_p16_27 = 1 OR s5_p16_28 = 1 OR s5_p16_29 = 1 OR s5_p16_30 = 1 OR s5_p16_31 = 1 OR s5_p16_32 = 1 OR s5_p16_33 = 1 OR s5_p16_34 = 1 OR s5_p16_35 = 1 OR s5_p16_36 = 1 OR s5_p16_37 = 1 OR s5_p16_38 = 1 OR s5_p16_39 = 1 OR s5_p16_40 = 1 OR s5_p16_41 = 1 OR s5_p16_42 = 1 OR s5_p16_43 = 1 OR s5_p16_44 = 1 OR s5_p16_45 = 1 OR s5_p16_46 = 1 OR s5_p16_47 = 1 OR s5_p16_48 = 1 OR s5_p16_49 = 1 OR s5_p16_50 = 1 OR s5_p16_51 = 1 OR s5_p16_52 = 1 OR s5_p16_53 = 1)"
+          vars_required:
+            - s5_p3
+            - s5_p16_1
+            - s5_p16_2
+            - s5_p16_3
+            - s5_p16_4
+            - s5_p16_5
+            - s5_p16_6
+            - s5_p16_7
+            - s5_p16_8
+            - s5_p16_9
+            - s5_p16_11
+            - s5_p16_12
+            - s5_p16_13
+            - s5_p16_14
+            - s5_p16_15
+            - s5_p16_16
+            - s5_p16_17
+            - s5_p16_18
+            - s5_p16_19
+            - s5_p16_20
+            - s5_p16_21
+            - s5_p16_22
+            - s5_p16_23
+            - s5_p16_24
+            - s5_p16_25
+            - s5_p16_26
+            - s5_p16_27
+            - s5_p16_28
+            - s5_p16_29
+            - s5_p16_30
+            - s5_p16_31
+            - s5_p16_32
+            - s5_p16_33
+            - s5_p16_34
+            - s5_p16_35
+            - s5_p16_36
+            - s5_p16_37
+            - s5_p16_38
+            - s5_p16_39
+            - s5_p16_40
+            - s5_p16_41
+            - s5_p16_42
+            - s5_p16_43
+            - s5_p16_44
+            - s5_p16_45
+            - s5_p16_46
+            - s5_p16_47
+            - s5_p16_48
+            - s5_p16_49
+            - s5_p16_50
+            - s5_p16_51
+            - s5_p16_52
+            - s5_p16_53
+
+  - metric_id: pob_autoidentificacion_indigena
+    version: 1
+    nombre: Población (12 años a más) autoidentificada como indígena u originaria
+    nombre_corto: Autoidentificación indígena
+    descripcion: Porcentaje de población de 12 años a más que, por sus costumbres y antepasados, se siente o considera perteneciente a un pueblo indígena u originario (excluye NS/NR del denominador).
+    domain: poblacion
+    entity: persona
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: neutral
+    nota_ids:
+      - nota_valores_perdidos
+      - nota_censo_2025_rupturas
+    sinonimos:
+      - pueblos indígenas
+      - pueblos originarios
+      - autoidentificación étnica
+      - comunidades nativas o campesinas
+    plain_explanation: "Mide qué porcentaje de personas de 12 años a más se identifica como parte de un pueblo indígena u originario por sus costumbres y antepasados."
+    decision_use_cases:
+      - "Diseñar políticas con pertinencia cultural y consulta territorial."
+    interpretation_warnings:
+      - "El Censo 2025 amplía la lista detallada de pueblos originarios respecto a 2017; refleja autoidentificación declarada y excluye NS/NR."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Población de 12 años a más con autoidentificación declarada en C5P25 (excluye 9=NS/NR).
+        definicion:
+          universe: "c5p41 >= 12"
+          numerator: "c5p25 IN (1, 2, 3, 4)"
+          denominator: "c5p25 IN (1, 2, 3, 4, 5, 6, 7, 8, 10, 11)"
+          vars_required: ["c5p41", "c5p25"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Población de 12 años a más con autoidentificación declarada en S5_P10 (1..63, excluye 64=NS/NR).
+        definicion:
+          universe: "s5_p3 >= 12"
+          numerator: "(s5_p10 BETWEEN 1 AND 4 OR s5_p10 BETWEEN 11 AND 63)"
+          denominator: "s5_p10 BETWEEN 1 AND 63"
+          vars_required: ["s5_p3", "s5_p10"]

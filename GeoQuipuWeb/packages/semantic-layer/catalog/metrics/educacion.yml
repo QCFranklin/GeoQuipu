@@ -1,0 +1,133 @@
+domain: educacion
+version: "1.0.0"
+metrics:
+  - metric_id: pob_analfabetismo_15mas
+    version: 1
+    nombre: Tasa de analfabetismo (15 años a más)
+    nombre_corto: Analfabetismo (15+)
+    descripcion: Porcentaje de población de 15 años a más que declara no saber leer ni escribir.
+    domain: educacion
+    entity: persona
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: lower_is_better
+    nota_ids:
+      - nota_valores_perdidos
+      - nota_secreto_estadistico
+    sinonimos:
+      - analfabetos
+      - no saber leer ni escribir
+      - alfabetización
+      - lectura y escritura
+    plain_explanation: "Mide qué porcentaje de personas de 15 años a más declara no saber leer ni escribir."
+    decision_use_cases:
+      - "Focalizar programas de alfabetización y educación básica alternativa para jóvenes y adultos."
+      - "Estimar barreras para comprender información escrita o trámites digitales."
+    interpretation_warnings:
+      - "En el Censo 2025 se asume automáticamente que saben leer quienes aprobaron secundaria o educación superior."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Población de 15 años a más con respuesta válida en C5P12 (1 o 2).
+        definicion:
+          universe: "c5p41 >= 15"
+          numerator: "c5p12 = 2"
+          denominator: "c5p12 IN (1, 2)"
+          vars_required: ["c5p41", "c5p12"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Población de 15 años a más con indicador oficial recodificado P14LEER (1 o 2; S5_P14 imputada para Secundaria o superior).
+        definicion:
+          universe: "s5_p3 >= 15"
+          numerator: "p14leer = 2"
+          denominator: "p14leer IN (1, 2)"
+          vars_required: ["s5_p3", "p14leer"]
+
+  - metric_id: pob_educacion_superior_25mas
+    version: 1
+    nombre: Población de 25 años a más con educación superior completa
+    nombre_corto: Superior completa (25+)
+    descripcion: Porcentaje de población de 25 años a más cuyo último nivel aprobado es educación superior no universitaria completa, universitaria completa o posgrado.
+    domain: educacion
+    entity: persona
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: higher_is_better
+    nota_ids:
+      - nota_valores_perdidos
+      - nota_censo_2025_rupturas
+    sinonimos:
+      - universitarios
+      - profesionales
+      - instituto superior
+      - posgrado
+      - capital humano
+    plain_explanation: "Mide qué porcentaje de adultos de 25 años a más completó estudios superiores en instituto técnico, universidad o posgrado."
+    decision_use_cases:
+      - "Evaluar disponibilidad de talento profesional y técnico en distritos y regiones."
+      - "Analizar brechas de acceso a educación superior territorial."
+    interpretation_warnings:
+      - "En 2025 las categorías de posgrado están más desagregadas, por lo que la comparación 2017-2025 es homologada."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Población de 25 años a más con nivel educativo declarado en C5P13NIV (1..10).
+        definicion:
+          universe: "c5p41 >= 25"
+          numerator: "c5p13niv IN (7, 9, 10)"
+          denominator: "c5p13niv IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10)"
+          vars_required: ["c5p41", "c5p13niv"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Población de 25 años a más con nivel educativo declarado en S5_P13 (1..13).
+        definicion:
+          universe: "s5_p3 >= 25"
+          numerator: "s5_p13 IN (7, 9, 10, 11, 12, 13)"
+          denominator: "s5_p13 IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)"
+          vars_required: ["s5_p3", "s5_p13"]
+
+  - metric_id: pob_asistencia_escolar_6a16
+    version: 1
+    nombre: Tasa de asistencia escolar (6 a 16 años)
+    nombre_corto: Asistencia escolar (6-16)
+    descripcion: Porcentaje de niñas, niños y adolescentes de 6 a 16 años que asisten actualmente a un centro o institución educativa.
+    domain: educacion
+    entity: persona
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: higher_is_better
+    nota_ids:
+      - nota_valores_perdidos
+      - nota_secreto_estadistico
+    sinonimos:
+      - colegio
+      - escuela
+      - estudiantes escolares
+      - matrícula escolar
+      - niños en el colegio
+    plain_explanation: "Mide qué porcentaje de niñas, niños y adolescentes de 6 a 16 años asiste actualmente a una escuela o colegio."
+    decision_use_cases:
+      - "Identificar distritos con deserción o falta de cobertura en primaria y secundaria."
+      - "Planificar infraestructura escolar y rutas de transporte estudiantil."
+    interpretation_warnings:
+      - "Mide asistencia escolar declarada, no aprendizaje ni si el estudiante está en el grado correspondiente a su edad."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Población de 6 a 16 años con respuesta válida en C5P14 (1 o 2).
+        definicion:
+          universe: "c5p41 BETWEEN 6 AND 16"
+          numerator: "c5p14 = 1"
+          denominator: "c5p14 IN (1, 2)"
+          vars_required: ["c5p41", "c5p14"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Población de 6 a 16 años con respuesta válida en S5_P11 (1 o 2).
+        definicion:
+          universe: "s5_p3 BETWEEN 6 AND 16"
+          numerator: "s5_p11 = 1"
+          denominator: "s5_p11 IN (1, 2)"
+          vars_required: ["s5_p3", "s5_p11"]

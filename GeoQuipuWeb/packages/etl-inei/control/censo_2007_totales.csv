@@ -1,0 +1,2 @@
+dataset_id,geo_level,codigo,nombre,viviendas_empadronadas,hogares,poblacion_censada,poblacion_total_con_omision,omision_censal_pct,fuente
+censo_2007,pais,PER,Perú,,,27412157,28220764,2.87,"INEI XI Censo de Población y VI de Vivienda 2007 (publicación oficial nacional; desagregado departamental pendiente de descarga de CP2007PER.zip)"

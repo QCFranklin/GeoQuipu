@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "geoquipu-stats-classic"
+version = "0.1.0"
+description = "Funciones puras de estadística clásica, inferencia, desigualdad y encuestas complejas"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "geoquipu-core",
+    "numpy>=2.0",
+    "polars",
+    "prince",
+    "scikit-learn",
+    "scipy",
+    "statsmodels",
+    "svy",
+    "svy-sae",
+]
+
+[tool.uv.sources]
+geoquipu-core = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/geoquipu_stats_classic"]

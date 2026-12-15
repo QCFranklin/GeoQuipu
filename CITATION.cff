@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Si utilizas GeoQuipu, QuipuBot o GeoQuipu-Bench en tu investigación, cita este artefacto."
+title: "GeoQuipu: Plataforma de Geoestadística Oficial del INEI y Asistente Verificable para Toma de Decisiones"
+type: software
+authors:
+  - name: "Equipo de Desarrollo e Investigación GeoQuipu"
+abstract: >-
+  GeoQuipu es una plataforma abierta de consulta geoestadística e inteligencia artificial
+  verificable sobre censos nacionales (2017 y 2025) y la Encuesta Nacional de Hogares
+  (ENAHO) del INEI en el Perú. Integra una capa semántica certificada, compilación AST
+  en SQLGlot, motores estadísticos clásicos y espaciales con intervalos de confianza e
+  inferencia de diseño muestral complejo, cartografía vectorial PMTiles y el asistente
+  QuipuBot con guardas numéricas, de entidad, representatividad y rigor epistémico.
+keywords:
+  - geostatistics
+  - official statistics
+  - INEI
+  - Peru
+  - natural language interface
+  - verifiable AI
+  - complex survey design
+  - ENAHO
+license: Apache-2.0
+version: "0.2.0"
+date-released: "2026-12-11"
+repository-code: "https://github.com/geoquipu/GeoQuipu"
+references:
+  - type: article
+    title: "GeoQuipu-Bench: Evaluating Groundedness, Representativity Honesty, and Decision Utility on Official Peruvian Microdata"
+    year: 2026

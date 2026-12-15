@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "geoquipu-stats-spatial"
+version = "0.1.0"
+description = "Funciones puras de estadística espacial, pesos W, autocorrelación, H3 y econometría espacial"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "geoquipu-core",
+    "esda",
+    "h3",
+    "libpysal",
+    "mgwr",
+    "numpy>=2.0",
+    "shapely",
+    "spopt",
+    "spreg",
+]
+
+[tool.uv.sources]
+geoquipu-core = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/geoquipu_stats_spatial"]

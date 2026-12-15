@@ -1,0 +1,45 @@
+dataset_id: censo_2025
+nombre: "XIII Censo Nacional de Población, VIII de Vivienda y IV de Comunidades Indígenas (2025)"
+hito: hito_1_mvp
+canal: redatam                # WebServer oficial CPV2025DI (corte territorial 2026-07-15)
+canal_alternativo: cuadros    # Cuadros oficiales / portal descargas SPA (censos2025.inei.gob.pe/resultados/descarga-de-datos)
+url: "https://redatamcpv2025.inei.gob.pe/redatam/"
+url_diccionario: "https://redatamcpv2025.inei.gob.pe/bininei/RpWebUtilities.exe/Down_Dictionary.dic?LFN=RpBases\\censos\\CPV2025DI\\BaseR\\PERU2025.dic"
+url_portal_descarga: "https://censos2025.inei.gob.pe/resultados/descarga-de-datos"
+url_guia_redatam: "https://redatamcpv2025.inei.gob.pe/pubinei/censos/CPV2025/CPV2025_REDATAM_WEB_GUIA_DE_USO_150926.pdf"
+url_cedula: "https://proyectos.inei.gob.pe/dir-segmentacion-ci/postcensal/prod/adjuntos/censos-2025/documentacion-tecnica/documentosmetodologicos/cedulas/17.-Doc.CPV_.01.05_Cedula-Censal_-Poblacion_Vivienda_01.07.25_Con-SA_Negrito.pdf"
+fecha_censal_referencia: "2025-09-15"   # Punto medio orientativo operativo ago-oct/nov 2025; confirmar fecha oficial exacta en publicación metodológica
+fecha_corte_cartografico: "2026-07-15"  # Nota oficial del sistema: datos censales al 15 de julio de 2026
+fecha_descarga: "2026-11-14"
+estado_acceso: "web_webserver_y_dic_verificados; descarga_bulk_spa_requiere_navegador_sin_waf"
+sha256: "4c88d17f9cc3d99a5648aefb53865ddd2c100832cce91a9f0cd1375dcd241e46"  # PERU2025.dic (421,843 bytes)
+encoding: utf-8
+licencia_texto: >
+  Ley N° 13248 (Ley de Censos) y D.S. N° 043-2001-PCM art. 97: difusión agregada e
+  innominada bajo secreto estadístico del INEI con cita obligatoria de fuente.
+entidades: [pais, departamento, provincia, distrito, vivienda, hogar, poblacion]
+entidades_redatam_raw: [PERU2025, DEPARTAMENTO, PROVINCIA, DISTRITO, VIVIENDA, HOGAR, POBLACION]
+variables_count:
+  vivienda: 28
+  hogar: 49
+  poblacion: 137
+cifras_control:
+  archivo: "packages/etl-inei/control/censo_2025_totales.csv"
+  archivo_distritos: "packages/etl-inei/control/censo_2025_distritos.csv"
+  distritos: 1893
+  departamentos_redatam: 26   # Divide Lima (15) en 26 = Región Lima y 27 = Lima Metropolitana
+  viviendas_empadronadas: 13768384
+  hogares: 10574552
+  poblacion_censada: 32706028
+  poblacion_total_con_omision: 34157732
+  omision_censal: 1451704
+  omision_censal_pct: 4.25
+codigo_manzana_longitud: 15   # Base CPV2025DI publicada a nivel distrital; cartografía WFS ig_manzana usa 14-15 caracteres
+notas_etapa0: >
+  1) CPV2025DI divide UBIGEO departamental de Lima en 26 (Región Lima, 260201..261033)
+  y 27 (Lima Metropolitana, 270101..270143), que deben homologarse a '15' para unir con
+  cartografía oficial (DISTRITO.gpkg). 2) Existen 1,893 distritos (19 creados respecto a 2017):
+  1,890 coinciden con DISTRITO.gpkg (99.84%) y 3 recientes no figuran aún en DISTRITO.gpkg
+  (120307 Sangani, 130112 Alto Trujillo, 160405 Santa Rosa de Loreto). 3) En el diccionario
+  actual de CPV2025DI faltan las variables de empleo (S5_P17..S5_P24), y PET pasa a 14+ años;
+  la descarga masiva en censos2025.inei.gob.pe/resultados/descarga-de-datos ofrece tabulados Excel (.xlsx), sin paquete público offline de microdatos ni listado en proyectos.inei.gob.pe/microdatos/ hasta la fecha.

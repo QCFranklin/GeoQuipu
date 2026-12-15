@@ -1,0 +1,221 @@
+{
+  "dataset_id": "enaho_2024",
+  "rows": [
+    {
+      "estrato": "1",
+      "conglome": "001001",
+      "factor07": 120.0,
+      "geo_id": "dpto:08",
+      "nombre": "Cusco",
+      "pobre": 1,
+      "ingreso": 1400.0,
+      "miembros": 4.0
+    },
+    {
+      "estrato": "1",
+      "conglome": "001001",
+      "factor07": 120.0,
+      "geo_id": "dpto:08",
+      "nombre": "Cusco",
+      "pobre": 0,
+      "ingreso": 2600.0,
+      "miembros": 3.0
+    },
+    {
+      "estrato": "1",
+      "conglome": "001002",
+      "factor07": 150.0,
+      "geo_id": "dpto:08",
+      "nombre": "Cusco",
+      "pobre": 1,
+      "ingreso": 1100.0,
+      "miembros": 5.0
+    },
+    {
+      "estrato": "1",
+      "conglome": "001002",
+      "factor07": 150.0,
+      "geo_id": "dpto:08",
+      "nombre": "Cusco",
+      "pobre": 0,
+      "ingreso": 2900.0,
+      "miembros": 2.0
+    },
+    {
+      "estrato": "2",
+      "conglome": "002001",
+      "factor07": 90.0,
+      "geo_id": "dpto:08",
+      "nombre": "Cusco",
+      "pobre": 0,
+      "ingreso": 3200.0,
+      "miembros": 3.0
+    },
+    {
+      "estrato": "2",
+      "conglome": "002001",
+      "factor07": 90.0,
+      "geo_id": "dpto:08",
+      "nombre": "Cusco",
+      "pobre": 0,
+      "ingreso": 3400.0,
+      "miembros": 4.0
+    },
+    {
+      "estrato": "2",
+      "conglome": "002002",
+      "factor07": 110.0,
+      "geo_id": "dpto:08",
+      "nombre": "Cusco",
+      "pobre": 1,
+      "ingreso": 1500.0,
+      "miembros": 4.0
+    },
+    {
+      "estrato": "2",
+      "conglome": "002002",
+      "factor07": 110.0,
+      "geo_id": "dpto:08",
+      "nombre": "Cusco",
+      "pobre": 0,
+      "ingreso": 2800.0,
+      "miembros": 3.0
+    },
+    {
+      "estrato": "1",
+      "conglome": "003001",
+      "factor07": 200.0,
+      "geo_id": "dpto:15",
+      "nombre": "Lima",
+      "pobre": 0,
+      "ingreso": 4200.0,
+      "miembros": 3.0
+    },
+    {
+      "estrato": "1",
+      "conglome": "003001",
+      "factor07": 200.0,
+      "geo_id": "dpto:15",
+      "nombre": "Lima",
+      "pobre": 0,
+      "ingreso": 5100.0,
+      "miembros": 4.0
+    },
+    {
+      "estrato": "1",
+      "conglome": "003002",
+      "factor07": 180.0,
+      "geo_id": "dpto:15",
+      "nombre": "Lima",
+      "pobre": 1,
+      "ingreso": 1700.0,
+      "miembros": 4.0
+    },
+    {
+      "estrato": "1",
+      "conglome": "003002",
+      "factor07": 180.0,
+      "geo_id": "dpto:15",
+      "nombre": "Lima",
+      "pobre": 0,
+      "ingreso": 3900.0,
+      "miembros": 2.0
+    },
+    {
+      "estrato": "3",
+      "conglome": "004001",
+      "factor07": 160.0,
+      "geo_id": "dpto:15",
+      "nombre": "Lima",
+      "pobre": 0,
+      "ingreso": 4800.0,
+      "miembros": 3.0
+    },
+    {
+      "estrato": "3",
+      "conglome": "004001",
+      "factor07": 160.0,
+      "geo_id": "dpto:15",
+      "nombre": "Lima",
+      "pobre": 0,
+      "ingreso": 6200.0,
+      "miembros": 4.0
+    },
+    {
+      "estrato": "3",
+      "conglome": "004002",
+      "factor07": 140.0,
+      "geo_id": "dpto:15",
+      "nombre": "Lima",
+      "pobre": 0,
+      "ingreso": 4500.0,
+      "miembros": 3.0
+    },
+    {
+      "estrato": "3",
+      "conglome": "004002",
+      "factor07": 140.0,
+      "geo_id": "dpto:15",
+      "nombre": "Lima",
+      "pobre": 1,
+      "ingreso": 1900.0,
+      "miembros": 5.0
+    }
+  ],
+  "mean_ingreso": [
+    {
+      "geo_id": "dpto:08",
+      "estimate": 2284.0425531914893,
+      "se": 245.21966036392067,
+      "cv_pct": 10.73621242394436
+    },
+    {
+      "geo_id": "dpto:15",
+      "estimate": 4061.764705882353,
+      "se": 667.9001265279531,
+      "cv_pct": 16.443594715387693
+    }
+  ],
+  "prop_pobre": [
+    {
+      "geo_id": "dpto:08",
+      "estimate": 0.40425531914893614,
+      "se": 0.10486721510738228,
+      "cv_pct": 25.94083742129983
+    },
+    {
+      "geo_id": "dpto:15",
+      "estimate": 0.23529411764705882,
+      "se": 0.15811766916974246,
+      "cv_pct": 67.20000939714055
+    }
+  ],
+  "ratio_ingreso_per_capita": [
+    {
+      "geo_id": "dpto:08",
+      "estimate": 652.5835866261398,
+      "se": 70.06276010397733,
+      "cv_pct": 10.73621242394436
+    },
+    {
+      "geo_id": "dpto:15",
+      "estimate": 1170.3389830508474,
+      "se": 200.86825837192453,
+      "cv_pct": 17.1632545169349
+    }
+  ],
+  "total_ingreso": [
+    {
+      "geo_id": "dpto:08",
+      "estimate": 2147000.0,
+      "se": 642682.6588604986,
+      "cv_pct": 29.933985042407947
+    },
+    {
+      "geo_id": "dpto:15",
+      "estimate": 5524000.0,
+      "se": 1993047.917135963,
+      "cv_pct": 36.07979574829766
+    }
+  ]
+}

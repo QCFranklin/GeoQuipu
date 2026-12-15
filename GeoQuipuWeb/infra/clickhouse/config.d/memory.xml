@@ -1,0 +1,6 @@
+<clickhouse>
+    <!-- Límites de memoria para host compartido de 16 GB RAM (ADR-03, ADR-16, OPS-01) -->
+    <max_server_memory_usage_to_ram_ratio>0.75</max_server_memory_usage_to_ram_ratio>
+    <mark_cache_size>134217728</mark_cache_size>
+    <uncompressed_cache_size>134217728</uncompressed_cache_size>
+</clickhouse>

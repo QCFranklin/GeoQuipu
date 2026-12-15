@@ -1,0 +1,4801 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GeoQuipu API",
+    "description": "API analítica, geoestadística y conversacional sobre datos oficiales del INEI.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Salud"
+        ],
+        "summary": "Legacy Health",
+        "description": "Endpoint liviano de liveness para sondas y retrocompatibilidad.",
+        "operationId": "legacy_health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Legacy Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assets/tiles/{filename}": {
+      "get": {
+        "tags": [
+          "Activos Cartográficos"
+        ],
+        "summary": "Get Pmtiles Asset",
+        "description": "Sirve archivos `.pmtiles` del release activo con soporte nativo HTTP Range (206).",
+        "operationId": "get_pmtiles_asset_api_v1_assets_tiles__filename__get",
+        "parameters": [
+          {
+            "name": "filename",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Filename"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        }
+      }
+    },
+    "/api/v1/assets/web/{filename}": {
+      "get": {
+        "tags": [
+          "Activos Cartográficos"
+        ],
+        "summary": "Get Web Table Asset",
+        "description": "Sirve artefactos ligeros `.parquet` / `.geoarrow` para DuckDB-Wasm y deck.gl.",
+        "operationId": "get_web_table_asset_api_v1_assets_web__filename__get",
+        "parameters": [
+          {
+            "name": "filename",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Filename"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "Salud"
+        ],
+        "summary": "Health Check",
+        "description": "Verifica conectividad básica con ClickHouse, Valkey y release activo.",
+        "operationId": "health_check_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/catalog/datasets": {
+      "get": {
+        "tags": [
+          "Catálogo"
+        ],
+        "summary": "Get Datasets",
+        "description": "Lista los operativos censales/encuestas registrados en el catálogo semántico.",
+        "operationId": "get_datasets_api_v1_catalog_datasets_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DatasetInfo"
+                  },
+                  "type": "array",
+                  "title": "Response Get Datasets Api V1 Catalog Datasets Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/catalog/metrics": {
+      "get": {
+        "tags": [
+          "Catálogo"
+        ],
+        "summary": "Get Metrics",
+        "description": "Lista métricas certificadas filtrables por operativo, dominio o comparabilidad.",
+        "operationId": "get_metrics_api_v1_catalog_metrics_get",
+        "parameters": [
+          {
+            "name": "dataset_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dataset Id"
+            }
+          },
+          {
+            "name": "dominio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dominio"
+            }
+          },
+          {
+            "name": "comparable_con",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Comparable Con"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MetricSummaryItem"
+                  },
+                  "title": "Response Get Metrics Api V1 Catalog Metrics Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        }
+      }
+    },
+    "/api/v1/catalog/metrics/{metric_id}": {
+      "get": {
+        "tags": [
+          "Catálogo"
+        ],
+        "summary": "Get Metric By Id",
+        "description": "Devuelve la ficha metodológica completa de una métrica.",
+        "operationId": "get_metric_by_id_api_v1_catalog_metrics__metric_id__get",
+        "parameters": [
+          {
+            "name": "metric_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Metric Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        }
+      }
+    },
+    "/api/v1/catalog/methodology": {
+      "get": {
+        "tags": [
+          "Catálogo"
+        ],
+        "summary": "Get Methodology",
+        "description": "Devuelve notas metodológicas oficiales y reglas de comparabilidad.",
+        "operationId": "get_methodology_api_v1_catalog_methodology_get",
+        "parameters": [
+          {
+            "name": "metric_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Metric Id"
+            }
+          },
+          {
+            "name": "nota_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Nota Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MethodologyNoteResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        }
+      }
+    },
+    "/api/v1/decision/rank": {
+      "post": {
+        "tags": [
+          "Decisiones"
+        ],
+        "summary": "Rank Territories Endpoint",
+        "description": "Ordena territorios por prioridad o desempeño excluyendo unidades inestables.",
+        "operationId": "rank_territories_endpoint_api_v1_decision_rank_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TerritoryRankRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerritoryRankResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/decision/benchmark": {
+      "post": {
+        "tags": [
+          "Decisiones"
+        ],
+        "summary": "Benchmark Territory Endpoint",
+        "description": "Contrasta un territorio frente a su provincia, departamento y promedio nacional.",
+        "operationId": "benchmark_territory_endpoint_api_v1_decision_benchmark_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TerritoryBenchmarkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerritoryBenchmarkResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/decision/brief": {
+      "post": {
+        "tags": [
+          "Decisiones"
+        ],
+        "summary": "Decision Brief Endpoint",
+        "description": "Construye una ficha combinada Censo + ENAHO separando universos.",
+        "operationId": "decision_brief_endpoint_api_v1_decision_brief_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionBriefRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionBriefResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/territory/resolve": {
+      "get": {
+        "tags": [
+          "Territorio"
+        ],
+        "summary": "Resolve Territory Endpoint",
+        "description": "Resuelve referencias territoriales con ranking difuso y detección de homónimos.",
+        "operationId": "resolve_territory_endpoint_api_v1_territory_resolve_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Nombre territorial o UBIGEO INEI",
+              "title": "Q"
+            },
+            "description": "Nombre territorial o UBIGEO INEI"
+          },
+          {
+            "name": "dataset_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "censo_2017",
+              "title": "Dataset Id"
+            }
+          },
+          {
+            "name": "geo_level",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Geo Level"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerritoryResolveResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        }
+      }
+    },
+    "/api/v1/territory/{geo_id}": {
+      "get": {
+        "tags": [
+          "Territorio"
+        ],
+        "summary": "Territory Profile Endpoint",
+        "description": "Devuelve la ficha oficial de un territorio (`pais:`, `dpto:`, `prov:`, `dist:`, `harm:`).",
+        "operationId": "territory_profile_endpoint_api_v1_territory__geo_id__get",
+        "parameters": [
+          {
+            "name": "geo_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Geo Id"
+            }
+          },
+          {
+            "name": "dataset_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "censo_2017",
+              "title": "Dataset Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerritoryProfile"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        }
+      }
+    },
+    "/api/v1/query/indicator": {
+      "post": {
+        "tags": [
+          "Consultas"
+        ],
+        "summary": "Query Indicator Endpoint",
+        "description": "Ejecuta una métrica certificada sobre un operativo único (Arrow IPC o JSON).",
+        "operationId": "query_indicator_endpoint_api_v1_query_indicator_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IndicatorQueryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IndicatorQueryResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/query/intercensal": {
+      "post": {
+        "tags": [
+          "Consultas"
+        ],
+        "summary": "Query Intercensal Endpoint",
+        "description": "Ejecuta comparación intercensal armonizada bloqueando métricas `no_comparable`.",
+        "operationId": "query_intercensal_endpoint_api_v1_query_intercensal_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntercensalQueryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntercensalQueryResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stats/classic": {
+      "post": {
+        "tags": [
+          "Estadística"
+        ],
+        "summary": "Classic Stats Endpoint",
+        "description": "Ejecuta `wilson_ci` o `empirical_bayes` (Arrow IPC/JSON o HTTP 202 en jobs).",
+        "operationId": "classic_stats_endpoint_api_v1_stats_classic_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClassicStatsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobQueuedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stats/spatial": {
+      "post": {
+        "tags": [
+          "Estadística"
+        ],
+        "summary": "Spatial Stats Endpoint",
+        "description": "Ejecuta `moran_global` o `lisa_local` con FDR e islas (Arrow IPC/JSON o HTTP 202).",
+        "operationId": "spatial_stats_endpoint_api_v1_stats_spatial_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpatialStatsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobQueuedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}": {
+      "get": {
+        "tags": [
+          "Trabajos"
+        ],
+        "summary": "Job Status Endpoint",
+        "description": "Consulta el progreso y resultado serializado de un trabajo asíncrono.",
+        "operationId": "job_status_endpoint_api_v1_jobs__job_id__get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobStatusResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          }
+        }
+      }
+    },
+    "/api/v1/chat/stream": {
+      "post": {
+        "tags": [
+          "QuipuBot"
+        ],
+        "summary": "Chat Stream Endpoint",
+        "description": "Ejecuta un turno conversacional de QuipuBot y devuelve eventos SSE.",
+        "operationId": "chat_stream_endpoint_api_v1_chat_stream_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatStreamRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalysisProvenance": {
+        "properties": {
+          "release_id": {
+            "type": "string",
+            "title": "Release Id"
+          },
+          "catalog_version": {
+            "type": "string",
+            "title": "Catalog Version"
+          },
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id"
+          },
+          "comparison_dataset_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comparison Dataset Id"
+          },
+          "metric_id": {
+            "type": "string",
+            "title": "Metric Id"
+          },
+          "metric_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Metric Version"
+          },
+          "geo_level": {
+            "type": "string",
+            "title": "Geo Level"
+          },
+          "territory_scope": {
+            "type": "string",
+            "title": "Territory Scope"
+          },
+          "source_table": {
+            "type": "string",
+            "title": "Source Table"
+          },
+          "n_units": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "N Units"
+          },
+          "n_units_suppressed": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "N Units Suppressed"
+          },
+          "n_observations_valid": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "N Observations Valid"
+          },
+          "n_excluded_or_missing": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "N Excluded Or Missing"
+          },
+          "harmonization": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HarmonizationProvenance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "statistical_methods": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Statistical Methods"
+          },
+          "spatial_weights": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SpatialWeightsProvenance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "random_seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Random Seed"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "citation": {
+            "type": "string",
+            "title": "Citation"
+          },
+          "execution_ms": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Execution Ms"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "release_id",
+          "catalog_version",
+          "dataset_id",
+          "metric_id",
+          "metric_version",
+          "geo_level",
+          "territory_scope",
+          "source_table",
+          "n_units",
+          "n_units_suppressed",
+          "n_observations_valid",
+          "n_excluded_or_missing",
+          "citation",
+          "execution_ms"
+        ],
+        "title": "AnalysisProvenance",
+        "description": "Objeto obligatorio de procedencia adjunto a todo resultado numérico (SPEC-03 §3)."
+      },
+      "BenchmarkReference": {
+        "properties": {
+          "geo_level": {
+            "type": "string",
+            "title": "Geo Level"
+          },
+          "geo_id": {
+            "type": "string",
+            "title": "Geo Id"
+          },
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "display_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Value"
+          },
+          "ci_low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ci Low"
+          },
+          "ci_high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ci High"
+          },
+          "delta_vs_ref": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delta Vs Ref"
+          },
+          "comparison_status": {
+            "type": "string",
+            "enum": [
+              "above_reference",
+              "below_reference",
+              "indistinguishable",
+              "unavailable"
+            ],
+            "title": "Comparison Status",
+            "default": "unavailable"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "geo_level",
+          "geo_id",
+          "nombre"
+        ],
+        "title": "BenchmarkReference",
+        "description": "Nivel de referencia jerárquica (provincia, departamento o país)."
+      },
+      "ChatHistoryMessage": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Content"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "ChatHistoryMessage",
+        "description": "Mensaje previo en la conversación con QuipuBot."
+      },
+      "ChatStreamRequest": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Message"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/ChatHistoryMessage"
+            },
+            "type": "array",
+            "title": "History"
+          },
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id",
+            "default": "censo_2017"
+          },
+          "active_geo_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Geo Id"
+          },
+          "response_mode": {
+            "type": "string",
+            "enum": [
+              "concise",
+              "visual"
+            ],
+            "title": "Response Mode",
+            "default": "concise"
+          },
+          "audience_mode": {
+            "type": "string",
+            "enum": [
+              "simple",
+              "technical"
+            ],
+            "title": "Audience Mode",
+            "default": "simple"
+          },
+          "user_profile": {
+            "type": "string",
+            "enum": [
+              "general",
+              "gestion_publica",
+              "emprendedor",
+              "periodista",
+              "investigador"
+            ],
+            "title": "User Profile",
+            "default": "general"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "ChatStreamRequest",
+        "description": "Cuerpo de solicitud para `POST /api/v1/chat/stream`."
+      },
+      "ClassicStatsRequest": {
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "wilson_ci",
+              "empirical_bayes"
+            ],
+            "title": "Operation"
+          },
+          "params": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Params"
+          },
+          "rows": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rows"
+          },
+          "dataset_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Id"
+          },
+          "metric_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metric Id"
+          },
+          "agg_ratio": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "hogares_sobre_pob",
+                  "viviendas_sobre_pob"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agg Ratio"
+          },
+          "geo_level": {
+            "$ref": "#/components/schemas/GeoLevel",
+            "default": "distrito"
+          },
+          "parent_geo_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Geo Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "operation"
+        ],
+        "title": "ClassicStatsRequest",
+        "description": "Solicitud de análisis estadístico clásico (`POST /api/v1/stats/classic`)."
+      },
+      "ComparabilityLevel": {
+        "type": "string",
+        "enum": [
+          "exacta",
+          "homologada",
+          "no_comparable"
+        ],
+        "title": "ComparabilityLevel",
+        "description": "Niveles de comparabilidad conceptual entre operativos."
+      },
+      "DatasetInfo": {
+        "properties": {
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "nombre_corto": {
+            "type": "string",
+            "title": "Nombre Corto"
+          },
+          "fecha_referencia": {
+            "type": "string",
+            "title": "Fecha Referencia"
+          },
+          "anio": {
+            "type": "integer",
+            "title": "Anio"
+          },
+          "operativo": {
+            "type": "string",
+            "title": "Operativo"
+          },
+          "dataset_kind": {
+            "type": "string",
+            "enum": [
+              "censo",
+              "encuesta"
+            ],
+            "title": "Dataset Kind",
+            "default": "censo"
+          },
+          "fuente_institucion": {
+            "type": "string",
+            "title": "Fuente Institucion"
+          },
+          "universo": {
+            "type": "string",
+            "title": "Universo"
+          },
+          "microdata_status": {
+            "type": "string",
+            "title": "Microdata Status"
+          },
+          "niveles_geograficos": {
+            "items": {
+              "$ref": "#/components/schemas/GeoLevel"
+            },
+            "type": "array",
+            "title": "Niveles Geograficos"
+          },
+          "citacion": {
+            "type": "string",
+            "title": "Citacion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset_id",
+          "version",
+          "nombre",
+          "nombre_corto",
+          "fecha_referencia",
+          "anio",
+          "operativo",
+          "fuente_institucion",
+          "universo",
+          "microdata_status",
+          "niveles_geograficos",
+          "citacion"
+        ],
+        "title": "DatasetInfo",
+        "description": "Resumen público de un operativo censal/encuesta registrado en catálogo."
+      },
+      "DecisionBriefMetricEntry": {
+        "properties": {
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id"
+          },
+          "metric_id": {
+            "type": "string",
+            "title": "Metric Id"
+          },
+          "metric_name": {
+            "type": "string",
+            "title": "Metric Name"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "geo_level": {
+            "type": "string",
+            "title": "Geo Level"
+          },
+          "geo_id": {
+            "type": "string",
+            "title": "Geo Id"
+          },
+          "territory_name": {
+            "type": "string",
+            "title": "Territory Name"
+          },
+          "display_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Value"
+          },
+          "ci_low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ci Low"
+          },
+          "ci_high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ci High"
+          },
+          "national_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "National Value"
+          },
+          "delta_pp_2017_2025": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delta Pp 2017 2025"
+          },
+          "comparability": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comparability"
+          },
+          "plain_explanation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plain Explanation"
+          },
+          "trust": {
+            "$ref": "#/components/schemas/DecisionTrustInfo"
+          },
+          "citation": {
+            "type": "string",
+            "title": "Citation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset_id",
+          "metric_id",
+          "metric_name",
+          "unit",
+          "geo_level",
+          "geo_id",
+          "territory_name",
+          "trust",
+          "citation"
+        ],
+        "title": "DecisionBriefMetricEntry",
+        "description": "Indicador individual dentro de una ficha multidimensional de decisión."
+      },
+      "DecisionBriefRequest": {
+        "properties": {
+          "focus_geo_id": {
+            "type": "string",
+            "title": "Focus Geo Id"
+          },
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id",
+            "default": "censo_2025"
+          },
+          "compare_dataset_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compare Dataset Id",
+            "default": "censo_2017"
+          },
+          "metric_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Metric Ids"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "focus_geo_id"
+        ],
+        "title": "DecisionBriefRequest",
+        "description": "Solicitud de ficha multidimensional censal 2025 con trayectoria 2017↔2025."
+      },
+      "DecisionBriefResponse": {
+        "properties": {
+          "focus_geo_id": {
+            "type": "string",
+            "title": "Focus Geo Id"
+          },
+          "focus_nombre": {
+            "type": "string",
+            "title": "Focus Nombre"
+          },
+          "focus_level": {
+            "type": "string",
+            "title": "Focus Level"
+          },
+          "department_geo_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Department Geo Id"
+          },
+          "department_nombre": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Department Nombre"
+          },
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id"
+          },
+          "compare_dataset_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compare Dataset Id"
+          },
+          "census_indicators": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionBriefMetricEntry"
+            },
+            "type": "array",
+            "title": "Census Indicators"
+          },
+          "plain_caveats": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Plain Caveats"
+          },
+          "suggested_followups": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Suggested Followups"
+          },
+          "provenances": {
+            "items": {
+              "$ref": "#/components/schemas/AnalysisProvenance"
+            },
+            "type": "array",
+            "title": "Provenances"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "focus_geo_id",
+          "focus_nombre",
+          "focus_level",
+          "dataset_id"
+        ],
+        "title": "DecisionBriefResponse",
+        "description": "Ficha de decisión multidimensional sobre Censos 2017 y 2025."
+      },
+      "DecisionTrustInfo": {
+        "properties": {
+          "trust_level": {
+            "type": "string",
+            "enum": [
+              "alta",
+              "media",
+              "precaucion"
+            ],
+            "title": "Trust Level"
+          },
+          "badge_label": {
+            "type": "string",
+            "title": "Badge Label"
+          },
+          "plain_warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Plain Warnings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "trust_level",
+          "badge_label"
+        ],
+        "title": "DecisionTrustInfo",
+        "description": "Semáforo legible de confianza y cautelas ciudadanas."
+      },
+      "ErrorCode": {
+        "type": "string",
+        "enum": [
+          "DATASET_NOT_FOUND",
+          "METRIC_NOT_FOUND",
+          "METRIC_NOT_AVAILABLE",
+          "TERRITORY_AMBIGUOUS",
+          "METRIC_NOT_COMPARABLE",
+          "CROSSWALK_NOT_AVAILABLE",
+          "ANALYSIS_PRECONDITION_FAILED",
+          "ANALYSIS_TOO_LARGE",
+          "RATE_LIMITED"
+        ],
+        "title": "ErrorCode",
+        "description": "Códigos canónicos de error en la API de GeoQuipu (SPEC-03 §2.2)."
+      },
+      "GeoLevel": {
+        "type": "string",
+        "enum": [
+          "pais",
+          "departamento",
+          "provincia",
+          "distrito",
+          "centro_poblado",
+          "zona",
+          "manzana",
+          "h3_r6",
+          "h3_r7",
+          "h3_r8",
+          "h3_r9",
+          "armonizada"
+        ],
+        "title": "GeoLevel",
+        "description": "Niveles geográficos oficiales de GeoQuipu (CONV-00 §3.2)."
+      },
+      "HarmonizationMode": {
+        "type": "string",
+        "enum": [
+          "fronteras_constantes",
+          "reasignacion_espacial"
+        ],
+        "title": "HarmonizationMode",
+        "description": "Modos oficiales de armonización territorial intercensal."
+      },
+      "HarmonizationProvenance": {
+        "properties": {
+          "crosswalk_id": {
+            "type": "string",
+            "title": "Crosswalk Id"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/HarmonizationMode"
+          },
+          "comparability": {
+            "$ref": "#/components/schemas/ComparabilityLevel"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "crosswalk_id",
+          "mode",
+          "comparability"
+        ],
+        "title": "HarmonizationProvenance",
+        "description": "Trazabilidad de la armonización intercensal aplicada."
+      },
+      "HarmonizedComparisonRow": {
+        "properties": {
+          "geo_id": {
+            "type": "string",
+            "title": "Geo Id"
+          },
+          "num_from": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Num From"
+          },
+          "den_from": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Den From"
+          },
+          "value_from": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value From"
+          },
+          "num_to": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Num To"
+          },
+          "den_to": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Den To"
+          },
+          "value_to": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value To"
+          },
+          "delta_abs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delta Abs"
+          },
+          "delta_pp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delta Pp"
+          },
+          "cagr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cagr"
+          },
+          "suppressed": {
+            "type": "boolean",
+            "title": "Suppressed",
+            "default": false
+          },
+          "quality_flags": {
+            "items": {
+              "$ref": "#/components/schemas/QualityFlag"
+            },
+            "type": "array",
+            "title": "Quality Flags"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "geo_id"
+        ],
+        "title": "HarmonizedComparisonRow",
+        "description": "Resultado armonizado por unidad territorial entre dos operativos."
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded"
+            ],
+            "title": "Status"
+          },
+          "release_id": {
+            "type": "string",
+            "title": "Release Id"
+          },
+          "catalog_version": {
+            "type": "string",
+            "title": "Catalog Version"
+          },
+          "clickhouse_ok": {
+            "type": "boolean",
+            "title": "Clickhouse Ok"
+          },
+          "valkey_ok": {
+            "type": "boolean",
+            "title": "Valkey Ok"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "release_id",
+          "catalog_version",
+          "clickhouse_ok",
+          "valkey_ok"
+        ],
+        "title": "HealthResponse",
+        "description": "Estado de salud de la API y dependencias principales."
+      },
+      "IndicatorQueryRequest": {
+        "properties": {
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id"
+          },
+          "metric_id": {
+            "type": "string",
+            "title": "Metric Id"
+          },
+          "geo_level": {
+            "$ref": "#/components/schemas/GeoLevel",
+            "default": "distrito"
+          },
+          "parent_geo_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Geo Id"
+          },
+          "methods": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "wilson_ci",
+                "empirical_bayes"
+              ]
+            },
+            "type": "array",
+            "title": "Methods"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "microdata",
+              "aggregated"
+            ],
+            "title": "Mode",
+            "default": "auto"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset_id",
+          "metric_id"
+        ],
+        "title": "IndicatorQueryRequest",
+        "description": "Solicitud de consulta certificada sobre un único operativo (`SPEC-03 §2`)."
+      },
+      "IndicatorQueryResponse": {
+        "properties": {
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id"
+          },
+          "metric_id": {
+            "type": "string",
+            "title": "Metric Id"
+          },
+          "geo_level": {
+            "$ref": "#/components/schemas/GeoLevel"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "display_multiplier": {
+            "type": "number",
+            "title": "Display Multiplier"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/IndicatorRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/IndicatorSummaryStats"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/AnalysisProvenance"
+          },
+          "query_hash": {
+            "type": "string",
+            "title": "Query Hash"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset_id",
+          "metric_id",
+          "geo_level",
+          "unit",
+          "display_multiplier",
+          "rows",
+          "summary",
+          "provenance",
+          "query_hash"
+        ],
+        "title": "IndicatorQueryResponse",
+        "description": "Respuesta completa de consulta certificada con `AnalysisProvenance`."
+      },
+      "IndicatorRow": {
+        "properties": {
+          "geo_id": {
+            "type": "string",
+            "title": "Geo Id"
+          },
+          "parent_geo_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Geo Id"
+          },
+          "nombre": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nombre"
+          },
+          "num": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Num"
+          },
+          "den": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Den"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "display_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Value"
+          },
+          "ci_low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ci Low"
+          },
+          "ci_high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ci High"
+          },
+          "eb_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eb Value"
+          },
+          "suppressed": {
+            "type": "boolean",
+            "title": "Suppressed",
+            "default": false
+          },
+          "quality_flags": {
+            "items": {
+              "$ref": "#/components/schemas/QualityFlag"
+            },
+            "type": "array",
+            "title": "Quality Flags"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "geo_id"
+        ],
+        "title": "IndicatorRow",
+        "description": "Fila territorial devuelta por `/api/v1/query/indicator`."
+      },
+      "IndicatorSummaryStats": {
+        "properties": {
+          "n_units": {
+            "type": "integer",
+            "title": "N Units"
+          },
+          "n_valid": {
+            "type": "integer",
+            "title": "N Valid"
+          },
+          "n_suppressed": {
+            "type": "integer",
+            "title": "N Suppressed"
+          },
+          "min_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Value"
+          },
+          "q25_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Q25 Value"
+          },
+          "median_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Value"
+          },
+          "q75_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Q75 Value"
+          },
+          "max_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Value"
+          },
+          "top_5": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Top 5"
+          },
+          "bottom_5": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Bottom 5"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "n_units",
+          "n_valid",
+          "n_suppressed"
+        ],
+        "title": "IndicatorSummaryStats",
+        "description": "Resumen compacto de distribución para QuipuBot (el LLM no ve tablas gigantes)."
+      },
+      "IntercensalQueryRequest": {
+        "properties": {
+          "metric_canonical_id": {
+            "type": "string",
+            "title": "Metric Canonical Id"
+          },
+          "dataset_a": {
+            "type": "string",
+            "title": "Dataset A",
+            "default": "censo_2017"
+          },
+          "dataset_b": {
+            "type": "string",
+            "title": "Dataset B",
+            "default": "censo_2025"
+          },
+          "geo_level": {
+            "$ref": "#/components/schemas/GeoLevel",
+            "default": "distrito"
+          },
+          "parent_geo_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Geo Id"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/HarmonizationMode",
+            "default": "fronteras_constantes"
+          },
+          "weight_col": {
+            "type": "string",
+            "enum": [
+              "peso_poblacional",
+              "peso_area"
+            ],
+            "title": "Weight Col",
+            "default": "peso_poblacional"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "metric_canonical_id"
+        ],
+        "title": "IntercensalQueryRequest",
+        "description": "Solicitud de comparación intercensal armonizada (`SPEC-03 §2`)."
+      },
+      "IntercensalQueryResponse": {
+        "properties": {
+          "crosswalk_id": {
+            "type": "string",
+            "title": "Crosswalk Id"
+          },
+          "metric_id": {
+            "type": "string",
+            "title": "Metric Id"
+          },
+          "dataset_a": {
+            "type": "string",
+            "title": "Dataset A"
+          },
+          "dataset_b": {
+            "type": "string",
+            "title": "Dataset B"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/HarmonizationMode"
+          },
+          "comparability": {
+            "$ref": "#/components/schemas/ComparabilityLevel"
+          },
+          "years_elapsed": {
+            "type": "number",
+            "title": "Years Elapsed"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/HarmonizedComparisonRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/IntercensalSummaryStats"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/AnalysisProvenance"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "crosswalk_id",
+          "metric_id",
+          "dataset_a",
+          "dataset_b",
+          "mode",
+          "comparability",
+          "years_elapsed",
+          "rows",
+          "summary",
+          "provenance"
+        ],
+        "title": "IntercensalQueryResponse",
+        "description": "Respuesta completa de comparación intercensal armonizada."
+      },
+      "IntercensalSummaryStats": {
+        "properties": {
+          "n_units": {
+            "type": "integer",
+            "title": "N Units"
+          },
+          "n_valid": {
+            "type": "integer",
+            "title": "N Valid"
+          },
+          "n_suppressed": {
+            "type": "integer",
+            "title": "N Suppressed"
+          },
+          "median_delta_pp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Delta Pp"
+          },
+          "min_delta_pp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Delta Pp"
+          },
+          "max_delta_pp": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Delta Pp"
+          },
+          "median_cagr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Cagr"
+          },
+          "top_gains": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Top Gains"
+          },
+          "top_declines": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Top Declines"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "n_units",
+          "n_valid",
+          "n_suppressed"
+        ],
+        "title": "IntercensalSummaryStats",
+        "description": "Resumen compacto de comparación intercensal para QuipuBot."
+      },
+      "JobQueuedResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "failed"
+            ],
+            "title": "Status",
+            "default": "queued"
+          },
+          "operation": {
+            "type": "string",
+            "title": "Operation"
+          },
+          "cost_estimate": {
+            "$ref": "#/components/schemas/OperationCostEstimate"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "job_id",
+          "operation",
+          "cost_estimate"
+        ],
+        "title": "JobQueuedResponse",
+        "description": "Respuesta HTTP 202 cuando una operación pesada se encola en Dramatiq."
+      },
+      "JobStatusResponse": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "done",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "progress": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Progress"
+          },
+          "operation": {
+            "type": "string",
+            "title": "Operation"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "job_id",
+          "status",
+          "progress",
+          "operation",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "JobStatusResponse",
+        "description": "Estado de un trabajo en segundo plano (`GET /api/v1/jobs/{job_id}`)."
+      },
+      "MethodologyNoteResponse": {
+        "properties": {
+          "metric_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metric Id"
+          },
+          "nota_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nota Id"
+          },
+          "markdown": {
+            "type": "string",
+            "title": "Markdown"
+          },
+          "nota_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Nota Ids"
+          },
+          "comparability": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ComparabilityLevel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "markdown"
+        ],
+        "title": "MethodologyNoteResponse",
+        "description": "Respuesta unificada de notas metodológicas para UI, QuipuBot y MCP."
+      },
+      "MetricDatasetDetail": {
+        "properties": {
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id"
+          },
+          "disponible": {
+            "type": "boolean",
+            "title": "Disponible"
+          },
+          "universo_descripcion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Universo Descripcion"
+          },
+          "motivo_no_disponible": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Motivo No Disponible"
+          },
+          "niveles_habilitados": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/GeoLevel"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Niveles Habilitados"
+          },
+          "vars_required": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Vars Required"
+          },
+          "universe_sql": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Universe Sql"
+          },
+          "numerator_sql": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Numerator Sql"
+          },
+          "denominator_sql": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Denominator Sql"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset_id",
+          "disponible"
+        ],
+        "title": "MetricDatasetDetail",
+        "description": "Detalle de disponibilidad y definición de una métrica en un operativo."
+      },
+      "MetricDetail": {
+        "properties": {
+          "metric_id": {
+            "type": "string",
+            "title": "Metric Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "nombre_corto": {
+            "type": "string",
+            "title": "Nombre Corto"
+          },
+          "descripcion": {
+            "type": "string",
+            "title": "Descripcion"
+          },
+          "domain": {
+            "type": "string",
+            "title": "Domain"
+          },
+          "entity": {
+            "type": "string",
+            "title": "Entity"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "display_multiplier": {
+            "type": "number",
+            "title": "Display Multiplier"
+          },
+          "polarity": {
+            "type": "string",
+            "title": "Polarity"
+          },
+          "nota_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Nota Ids"
+          },
+          "notas_markdown": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Notas Markdown"
+          },
+          "sinonimos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sinonimos"
+          },
+          "plain_explanation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plain Explanation"
+          },
+          "decision_use_cases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Decision Use Cases"
+          },
+          "interpretation_warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Interpretation Warnings"
+          },
+          "datasets": {
+            "items": {
+              "$ref": "#/components/schemas/MetricDatasetDetail"
+            },
+            "type": "array",
+            "title": "Datasets"
+          },
+          "comparabilidad": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ComparabilityLevel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "crosswalk_motivo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crosswalk Motivo"
+          },
+          "advertencia_comparabilidad": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Advertencia Comparabilidad"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "metric_id",
+          "version",
+          "nombre",
+          "nombre_corto",
+          "descripcion",
+          "domain",
+          "entity",
+          "type",
+          "unit",
+          "display_multiplier",
+          "polarity",
+          "nota_ids",
+          "notas_markdown",
+          "datasets"
+        ],
+        "title": "MetricDetail",
+        "description": "Ficha metodológica completa de una métrica (alimenta `/metodologia` y herramienta 7)."
+      },
+      "MetricSummaryItem": {
+        "properties": {
+          "metric_id": {
+            "type": "string",
+            "title": "Metric Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "nombre_corto": {
+            "type": "string",
+            "title": "Nombre Corto"
+          },
+          "descripcion": {
+            "type": "string",
+            "title": "Descripcion"
+          },
+          "domain": {
+            "type": "string",
+            "title": "Domain"
+          },
+          "entity": {
+            "type": "string",
+            "title": "Entity"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "display_multiplier": {
+            "type": "number",
+            "title": "Display Multiplier"
+          },
+          "polarity": {
+            "type": "string",
+            "title": "Polarity"
+          },
+          "datasets_disponibles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Datasets Disponibles"
+          },
+          "sinonimos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sinonimos"
+          },
+          "plain_explanation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plain Explanation"
+          },
+          "comparabilidad": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ComparabilityLevel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "crosswalk_motivo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Crosswalk Motivo"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "metric_id",
+          "version",
+          "nombre",
+          "nombre_corto",
+          "descripcion",
+          "domain",
+          "entity",
+          "type",
+          "unit",
+          "display_multiplier",
+          "polarity",
+          "datasets_disponibles"
+        ],
+        "title": "MetricSummaryItem",
+        "description": "Entrada resumida de métrica del catálogo semántico."
+      },
+      "OperationCostEstimate": {
+        "properties": {
+          "operation": {
+            "type": "string",
+            "title": "Operation"
+          },
+          "n_units": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "N Units"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "sync",
+              "job"
+            ],
+            "title": "Mode"
+          },
+          "estimated_seconds": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Estimated Seconds"
+          },
+          "estimated_memory_mb": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Estimated Memory Mb"
+          },
+          "max_sync_units": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Sync Units"
+          },
+          "max_job_units": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Job Units"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "operation",
+          "n_units",
+          "mode",
+          "estimated_seconds",
+          "estimated_memory_mb"
+        ],
+        "title": "OperationCostEstimate",
+        "description": "Estimación previa de costo computacional y modo de ejecución [ARCH-03 §2]."
+      },
+      "ProblemDetail": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "status": {
+            "type": "integer",
+            "maximum": 599.0,
+            "minimum": 400.0,
+            "title": "Status"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "code": {
+            "$ref": "#/components/schemas/ErrorCode"
+          },
+          "instance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instance"
+          },
+          "extensions": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Extensions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "title",
+          "status",
+          "detail",
+          "code"
+        ],
+        "title": "ProblemDetail",
+        "description": "Representación RFC 9457 de errores de GeoQuipu."
+      },
+      "QualityFlag": {
+        "type": "string",
+        "enum": [
+          "low_reliability",
+          "suppressed",
+          "cv_referencial",
+          "cv_no_confiable",
+          "no_comparable",
+          "homologada"
+        ],
+        "title": "QualityFlag",
+        "description": "Banderas de calidad y confiabilidad adjuntas a celdas y resultados (CONV-00 §5, SPEC-04)."
+      },
+      "RankedTerritoryItem": {
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Rank"
+          },
+          "geo_id": {
+            "type": "string",
+            "title": "Geo Id"
+          },
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "display_value": {
+            "type": "number",
+            "title": "Display Value"
+          },
+          "ci_low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ci Low"
+          },
+          "ci_high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ci High"
+          },
+          "gap_vs_reference": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gap Vs Reference"
+          },
+          "quality_flags": {
+            "items": {
+              "$ref": "#/components/schemas/QualityFlag"
+            },
+            "type": "array",
+            "title": "Quality Flags"
+          },
+          "trust_level": {
+            "type": "string",
+            "enum": [
+              "alta",
+              "media",
+              "precaucion"
+            ],
+            "title": "Trust Level",
+            "default": "alta"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "rank",
+          "geo_id",
+          "nombre",
+          "display_value"
+        ],
+        "title": "RankedTerritoryItem",
+        "description": "Elemento rankeado con brecha frente a la referencia del ámbito y semáforo."
+      },
+      "SpatialStatsRequest": {
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "moran_global",
+              "lisa_local"
+            ],
+            "title": "Operation"
+          },
+          "params": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Params"
+          },
+          "rows": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rows"
+          },
+          "dataset_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Id"
+          },
+          "metric_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metric Id"
+          },
+          "agg_field": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "pob_censada",
+                  "hogares",
+                  "viviendas_empadronadas",
+                  "hogares_sobre_pob",
+                  "viviendas_sobre_pob"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agg Field"
+          },
+          "geo_level": {
+            "$ref": "#/components/schemas/GeoLevel",
+            "default": "distrito"
+          },
+          "parent_geo_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Geo Id"
+          },
+          "force_job": {
+            "type": "boolean",
+            "title": "Force Job",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "operation"
+        ],
+        "title": "SpatialStatsRequest",
+        "description": "Solicitud de análisis espacial (`POST /api/v1/stats/spatial`)."
+      },
+      "SpatialWeightsProvenance": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "islands_policy": {
+            "type": "string",
+            "title": "Islands Policy"
+          },
+          "n_islands": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "N Islands",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "islands_policy"
+        ],
+        "title": "SpatialWeightsProvenance",
+        "description": "Descripción de la matriz de pesos espaciales empleada en el análisis."
+      },
+      "TerritoryBenchmarkRequest": {
+        "properties": {
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id",
+            "default": "censo_2025"
+          },
+          "metric_id": {
+            "type": "string",
+            "title": "Metric Id"
+          },
+          "focus_geo_id": {
+            "type": "string",
+            "title": "Focus Geo Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "metric_id",
+          "focus_geo_id"
+        ],
+        "title": "TerritoryBenchmarkRequest",
+        "description": "Solicitud de benchmark territorial jerárquico (`POST /api/v1/decision/benchmark`)."
+      },
+      "TerritoryBenchmarkResponse": {
+        "properties": {
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id"
+          },
+          "dataset_kind": {
+            "type": "string",
+            "enum": [
+              "censo",
+              "encuesta"
+            ],
+            "title": "Dataset Kind"
+          },
+          "metric_id": {
+            "type": "string",
+            "title": "Metric Id"
+          },
+          "metric_name": {
+            "type": "string",
+            "title": "Metric Name"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "focus_geo_id": {
+            "type": "string",
+            "title": "Focus Geo Id"
+          },
+          "focus_nombre": {
+            "type": "string",
+            "title": "Focus Nombre"
+          },
+          "requested_geo_level": {
+            "$ref": "#/components/schemas/GeoLevel"
+          },
+          "resolved_geo_level": {
+            "$ref": "#/components/schemas/GeoLevel"
+          },
+          "level_adjusted": {
+            "type": "boolean",
+            "title": "Level Adjusted",
+            "default": false
+          },
+          "focus_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Focus Value"
+          },
+          "ci_low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ci Low"
+          },
+          "ci_high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ci High"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/BenchmarkReference"
+            },
+            "type": "array",
+            "title": "References"
+          },
+          "plain_summary": {
+            "type": "string",
+            "title": "Plain Summary"
+          },
+          "trust": {
+            "$ref": "#/components/schemas/DecisionTrustInfo"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/AnalysisProvenance"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset_id",
+          "dataset_kind",
+          "metric_id",
+          "metric_name",
+          "unit",
+          "focus_geo_id",
+          "focus_nombre",
+          "requested_geo_level",
+          "resolved_geo_level",
+          "references",
+          "plain_summary",
+          "trust",
+          "provenance"
+        ],
+        "title": "TerritoryBenchmarkResponse",
+        "description": "Comparación determinista de un territorio frente a provincia, departamento y país."
+      },
+      "TerritoryEntry": {
+        "properties": {
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id"
+          },
+          "geo_id": {
+            "type": "string",
+            "title": "Geo Id"
+          },
+          "parent_geo_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Geo Id"
+          },
+          "geo_level": {
+            "type": "string",
+            "title": "Geo Level"
+          },
+          "codigo": {
+            "type": "string",
+            "title": "Codigo"
+          },
+          "ubigeo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ubigeo"
+          },
+          "cod_dpto": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cod Dpto"
+          },
+          "cod_prov": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cod Prov"
+          },
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "nombre_busqueda": {
+            "type": "string",
+            "title": "Nombre Busqueda"
+          },
+          "nombre_dpto": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nombre Dpto"
+          },
+          "nombre_prov": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nombre Prov"
+          },
+          "nombre_dist": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nombre Dist"
+          },
+          "area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area"
+          },
+          "region_natural": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region Natural"
+          },
+          "lon": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lon"
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lat"
+          },
+          "bbox": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bbox"
+          },
+          "area_km2": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area Km2"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset_id",
+          "geo_id",
+          "geo_level",
+          "codigo",
+          "nombre",
+          "nombre_busqueda"
+        ],
+        "title": "TerritoryEntry",
+        "description": "Entrada normalizada del diccionario geográfico en memoria."
+      },
+      "TerritoryMatch": {
+        "properties": {
+          "geo_id": {
+            "type": "string",
+            "title": "Geo Id"
+          },
+          "parent_geo_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Geo Id"
+          },
+          "geo_level": {
+            "type": "string",
+            "title": "Geo Level"
+          },
+          "codigo": {
+            "type": "string",
+            "title": "Codigo"
+          },
+          "nombre": {
+            "type": "string",
+            "title": "Nombre"
+          },
+          "nombre_prov": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nombre Prov"
+          },
+          "nombre_dpto": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nombre Dpto"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "geo_id",
+          "geo_level",
+          "codigo",
+          "nombre",
+          "score"
+        ],
+        "title": "TerritoryMatch",
+        "description": "Candidato territorial rankeado por `rapidfuzz`."
+      },
+      "TerritoryOfficialCounts": {
+        "properties": {
+          "pob_censada": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pob Censada"
+          },
+          "hogares": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hogares"
+          },
+          "viviendas_empadronadas": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Viviendas Empadronadas"
+          },
+          "source_mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Mode"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "TerritoryOfficialCounts",
+        "description": "Conteos censales oficiales por unidad territorial."
+      },
+      "TerritoryProfile": {
+        "properties": {
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id"
+          },
+          "territory": {
+            "$ref": "#/components/schemas/TerritoryEntry"
+          },
+          "ancestors": {
+            "items": {
+              "$ref": "#/components/schemas/TerritoryEntry"
+            },
+            "type": "array",
+            "title": "Ancestors"
+          },
+          "children_count": {
+            "type": "integer",
+            "title": "Children Count"
+          },
+          "children_sample": {
+            "items": {
+              "$ref": "#/components/schemas/TerritoryEntry"
+            },
+            "type": "array",
+            "title": "Children Sample"
+          },
+          "official_counts": {
+            "$ref": "#/components/schemas/TerritoryOfficialCounts"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/AnalysisProvenance"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset_id",
+          "territory",
+          "ancestors",
+          "children_count",
+          "children_sample",
+          "official_counts",
+          "provenance"
+        ],
+        "title": "TerritoryProfile",
+        "description": "Ficha completa territorial (`GET /api/v1/territory/{geo_id}`)."
+      },
+      "TerritoryRankRequest": {
+        "properties": {
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id",
+            "default": "censo_2025"
+          },
+          "metric_id": {
+            "type": "string",
+            "title": "Metric Id"
+          },
+          "geo_level": {
+            "$ref": "#/components/schemas/GeoLevel",
+            "default": "distrito"
+          },
+          "parent_geo_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parent Geo Id"
+          },
+          "goal": {
+            "type": "string",
+            "enum": [
+              "highest_need",
+              "best_performing",
+              "highest",
+              "lowest"
+            ],
+            "title": "Goal",
+            "default": "highest_need"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 10
+          },
+          "exclude_unreliable": {
+            "type": "boolean",
+            "title": "Exclude Unreliable",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "metric_id"
+        ],
+        "title": "TerritoryRankRequest",
+        "description": "Solicitud de ranking territorial por confiabilidad (`POST /api/v1/decision/rank`)."
+      },
+      "TerritoryRankResponse": {
+        "properties": {
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id"
+          },
+          "dataset_kind": {
+            "type": "string",
+            "enum": [
+              "censo",
+              "encuesta"
+            ],
+            "title": "Dataset Kind"
+          },
+          "metric_id": {
+            "type": "string",
+            "title": "Metric Id"
+          },
+          "metric_name": {
+            "type": "string",
+            "title": "Metric Name"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "requested_geo_level": {
+            "$ref": "#/components/schemas/GeoLevel"
+          },
+          "resolved_geo_level": {
+            "$ref": "#/components/schemas/GeoLevel"
+          },
+          "level_adjusted": {
+            "type": "boolean",
+            "title": "Level Adjusted",
+            "default": false
+          },
+          "goal": {
+            "type": "string",
+            "title": "Goal"
+          },
+          "sort_direction": {
+            "type": "string",
+            "enum": [
+              "desc",
+              "asc"
+            ],
+            "title": "Sort Direction"
+          },
+          "reference_label": {
+            "type": "string",
+            "title": "Reference Label"
+          },
+          "reference_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Value"
+          },
+          "excluded_unreliable_count": {
+            "type": "integer",
+            "title": "Excluded Unreliable Count",
+            "default": 0
+          },
+          "excluded_suppressed_count": {
+            "type": "integer",
+            "title": "Excluded Suppressed Count",
+            "default": 0
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RankedTerritoryItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "plain_summary": {
+            "type": "string",
+            "title": "Plain Summary"
+          },
+          "trust": {
+            "$ref": "#/components/schemas/DecisionTrustInfo"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/AnalysisProvenance"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset_id",
+          "dataset_kind",
+          "metric_id",
+          "metric_name",
+          "unit",
+          "requested_geo_level",
+          "resolved_geo_level",
+          "goal",
+          "sort_direction",
+          "reference_label",
+          "items",
+          "plain_summary",
+          "trust",
+          "provenance"
+        ],
+        "title": "TerritoryRankResponse",
+        "description": "Respuesta de ranking territorial orientada a decisiones."
+      },
+      "TerritoryResolveResponse": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "dataset_id": {
+            "type": "string",
+            "title": "Dataset Id"
+          },
+          "geo_level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Geo Level"
+          },
+          "ambiguous": {
+            "type": "boolean",
+            "title": "Ambiguous"
+          },
+          "selected_geo_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Geo Id"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/TerritoryMatch"
+            },
+            "type": "array",
+            "title": "Candidates"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "query",
+          "dataset_id",
+          "ambiguous",
+          "candidates"
+        ],
+        "title": "TerritoryResolveResponse",
+        "description": "Resultado de desambiguación territorial sobre `diccionario_geografico`."
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+dataset_id: censo_2017
+version: "2017.1"
+nombre: Censos Nacionales 2017 — XII de Población, VII de Vivienda y III de Comunidades Indígenas
+nombre_corto: Censo 2017
+fecha_referencia: 2017-10-22
+anio: 2017
+operativo: censo_poblacion_vivienda
+fuente_institucion: INEI
+universo: Población empadronada, hogares y viviendas en el territorio nacional (22 de octubre de 2017)
+microdata_status: complete
+niveles_geograficos:
+  - pais
+  - departamento
+  - provincia
+  - distrito
+  - centro_poblado
+  - zona
+  - manzana
+tablas_microdatos:
+  vivienda: viviendas
+  hogar: hogares_flat
+  persona: personas_flat
+tabla_agregados: metric_agregados
+nota_ids:
+  - nota_secreto_estadistico
+  - nota_valores_perdidos
+  - nota_universo_vivienda
+citacion: "INEI (2018). Censos Nacionales 2017: XII de Población, VII de Vivienda y III de Comunidades Indígenas. Lima: Instituto Nacional de Estadística e Informática."

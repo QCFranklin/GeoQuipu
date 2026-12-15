@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "geoquipu-etl"
+version = "0.1.0"
+description = "Pipeline ETL para fuentes INEI, armonización y generación de releases y tiles"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "geoquipu-core",
+    "geoquipu-harmonization",
+    "geoquipu-semantic",
+    "geoquipu-stats-classic",
+    "apache-sedona[db]; sys_platform != 'win32'",
+    "clickhouse-connect",
+    "duckdb",
+    "geopandas",
+    "h3",
+    "pandera[polars]",
+    "polars",
+    "pyarrow",
+    "pyogrio",
+    "pyreadstat",
+    "pyyaml",
+    "shapely",
+    "structlog",
+]
+
+[project.scripts]
+geoquipu-etl = "geoquipu_etl.cli:main"
+
+[tool.uv.sources]
+geoquipu-core = { workspace = true }
+geoquipu-harmonization = { workspace = true }
+geoquipu-semantic = { workspace = true }
+geoquipu-stats-classic = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/geoquipu_etl"]

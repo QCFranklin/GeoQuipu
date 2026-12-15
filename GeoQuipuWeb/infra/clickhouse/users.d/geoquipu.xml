@@ -1,0 +1,32 @@
+<clickhouse>
+    <profiles>
+        <readonly_api>
+            <readonly>1</readonly>
+            <max_memory_usage>2147483648</max_memory_usage>
+            <max_execution_time>15</max_execution_time>
+        </readonly_api>
+        <etl_writer>
+            <readonly>0</readonly>
+            <max_memory_usage>4294967296</max_memory_usage>
+            <max_execution_time>300</max_execution_time>
+        </etl_writer>
+    </profiles>
+    <users>
+        <geoquipu_ro>
+            <password from_env="CLICKHOUSE_RO_PASSWORD" />
+            <networks>
+                <ip>::/0</ip>
+            </networks>
+            <profile>readonly_api</profile>
+            <quota>default</quota>
+        </geoquipu_ro>
+        <geoquipu_etl>
+            <password from_env="CLICKHOUSE_ETL_PASSWORD" />
+            <networks>
+                <ip>::/0</ip>
+            </networks>
+            <profile>etl_writer</profile>
+            <quota>default</quota>
+        </geoquipu_etl>
+    </users>
+</clickhouse>

@@ -1,0 +1,57 @@
+dataset_id: censo_2017
+tablas:
+  viviendas:
+    - column: d_area
+      op: map
+      source: varea
+      mapping:
+        "1": urbano
+        "2": rural
+      default: desconocido
+      dtype: string
+
+    - column: d_es_vivienda_particular
+      op: isin_int
+      source: c2p1
+      values: [1, 2, 3, 4, 5, 6, 7, 8]
+      dtype: bool
+
+    - column: d_es_vivienda_ocupada_presentes
+      op: isin_int
+      source: c2p2
+      values: [1]
+      dtype: bool
+
+  personas:
+    - column: d_sexo
+      op: map
+      source: c5p2
+      mapping:
+        "1": hombre
+        "2": mujer
+      default: desconocido
+      dtype: string
+
+    - column: d_grupo_quinquenal
+      op: age_quinquenal
+      source: c5p41
+      dtype: string
+
+    - column: d_grupo_edad_funcional
+      op: age_functional
+      source: c5p41
+      dtype: string
+
+    - column: d_mayor_15
+      op: gte_int
+      source: c5p41
+      threshold: 15
+      dtype: bool
+
+    - column: d_es_alfabeta_15m
+      op: literacy_15m
+      age_col: c5p41
+      lit_col: c5p12
+      yes_values: [1]
+      no_values: [2]
+      dtype: bool

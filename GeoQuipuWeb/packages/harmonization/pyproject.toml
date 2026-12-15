@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "geoquipu-harmonization"
+version = "0.1.0"
+description = "Crosswalk intercensal UBIGEO, fronteras constantes y reasignación espacial"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "geoquipu-core",
+    "polars",
+    "pyarrow",
+]
+
+[tool.uv.sources]
+geoquipu-core = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/geoquipu_harmonization"]

@@ -1,0 +1,308 @@
+domain: hogar
+version: "1.0.0"
+metrics:
+  - metric_id: hog_propia_con_titulo
+    version: 1
+    nombre: Hogares en vivienda propia con título de propiedad
+    nombre_corto: Propia con título
+    descripcion: Porcentaje de hogares que ocupan una vivienda propia totalmente pagada o por pagar con título de propiedad registrado.
+    domain: hogar
+    entity: hogar
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: higher_is_better
+    nota_ids:
+      - nota_universo_vivienda
+      - nota_censo_2025_rupturas
+    sinonimos:
+      - título de propiedad
+      - casa propia con título
+      - formalización predial
+      - cofopri
+      - escritura pública
+    plain_explanation: "Mide qué porcentaje de hogares vive en casa propia y cuenta con título de propiedad registrado."
+    decision_use_cases:
+      - "Planificar campañas de titulación y formalización predial."
+      - "Evaluar acceso potencial a crédito hipotecario o mejoras financiadas de vivienda."
+    interpretation_warnings:
+      - "No incluye hogares en vivienda propia que aún no tienen título inscrito."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Hogares en viviendas particulares ocupadas con respuesta válida en C2P13 (heredada en hogares_flat).
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "c2p13 = 3"
+          denominator: "c2p13 IN (1, 2, 3, 4, 5)"
+          vars_required: []
+          inherited_vars: ["c2p13"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Hogares en viviendas particulares ocupadas con respuesta válida en S3_P1.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "s3_p1 = 3"
+          denominator: "s3_p1 IN (1, 2, 3, 4, 5, 6)"
+          vars_required: ["s3_p1"]
+
+  - metric_id: hog_alquilada
+    version: 1
+    nombre: Hogares en vivienda alquilada
+    nombre_corto: Vivienda alquilada
+    descripcion: Porcentaje de hogares particulares ocupados cuya forma de tenencia de la vivienda es alquilada.
+    domain: hogar
+    entity: hogar
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: neutral
+    nota_ids:
+      - nota_universo_vivienda
+      - nota_censo_2025_rupturas
+    sinonimos:
+      - alquiler
+      - inquilinos
+      - hogares que alquilan
+      - renta de vivienda
+    plain_explanation: "Mide qué porcentaje de hogares vive en una vivienda alquilada."
+    decision_use_cases:
+      - "Analizar dinamismo de mercado inmobiliario de alquiler o demanda residencial en distritos."
+      - "Entender rotación poblacional en zonas urbanas y universitarias."
+    interpretation_warnings:
+      - "Un porcentaje alto no es positivo ni negativo por sí mismo; depende del contexto urbano y de ingresos."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Hogares en viviendas particulares ocupadas con respuesta válida en C2P13 (heredada en hogares_flat).
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "c2p13 = 1"
+          denominator: "c2p13 IN (1, 2, 3, 4, 5)"
+          vars_required: []
+          inherited_vars: ["c2p13"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Hogares en viviendas particulares ocupadas con respuesta válida en S3_P1.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "s3_p1 = 1"
+          denominator: "s3_p1 IN (1, 2, 3, 4, 5, 6)"
+          vars_required: ["s3_p1"]
+
+  - metric_id: hog_combustible_solido_cocina
+    version: 1
+    nombre: Hogares que cocinan con combustible sólido (leña, carbón, bosta u otros)
+    nombre_corto: Cocina con combustible sólido
+    descripcion: Porcentaje de hogares que preparan alimentos y declaran usar carbón, leña, bosta/estiércol u otros residuos agrícolas como combustible.
+    domain: hogar
+    entity: hogar
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: lower_is_better
+    nota_ids:
+      - nota_universo_vivienda
+      - nota_valores_perdidos
+    sinonimos:
+      - cocinar con leña
+      - carbón
+      - bosta
+      - humo en cocina
+      - combustible contaminante
+    plain_explanation: "Mide qué porcentaje de los hogares que cocinan utiliza leña, carbón, bosta o residuos agrícolas."
+    decision_use_cases:
+      - "Focalizar programas de cocinas mejoradas y vales de gas (FISE)."
+      - "Identificar riesgo de enfermedades respiratorias por humo dentro del hogar."
+    interpretation_warnings:
+      - "Un hogar puede usar leña junto con gas; este indicador capta a todos los que usan algún combustible sólido."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Hogares que sí cocinan en el hogar (C3P18 = 0).
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "(c3p14 = 1 OR c3p15 = 1 OR c3p16 = 1 OR c3p17 = 1)"
+          denominator: "c3p18 = 0"
+          vars_required: ["c3p14", "c3p15", "c3p16", "c3p17", "c3p18"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Hogares que sí cocinan en el hogar (S3_P3_8 = 0).
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "(s3_p3_2 = 1 OR s3_p3_5 = 1 OR s3_p3_6 = 1 OR s3_p3_7 = 1)"
+          denominator: "s3_p3_8 = 0"
+          vars_required: ["s3_p3_2", "s3_p3_5", "s3_p3_6", "s3_p3_7", "s3_p3_8"]
+
+  - metric_id: hog_combustible_limpio_exclusivo
+    version: 1
+    nombre: Hogares que cocinan exclusivamente con energía limpia
+    nombre_corto: Cocina con energía limpia exclusiva
+    descripcion: Porcentaje de hogares que preparan alimentos usando exclusivamente electricidad, gas GLP o gas natural (ODS 7.1.2).
+    domain: hogar
+    entity: hogar
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: higher_is_better
+    nota_ids:
+      - nota_universo_vivienda
+      - nota_valores_perdidos
+    sinonimos:
+      - cocinar con gas
+      - glp
+      - gas natural
+      - energía limpia para cocinar
+      - cocina eléctrica
+    plain_explanation: "Mide qué porcentaje de hogares que cocinan usa únicamente gas (balón o red natural) o electricidad, sin leña ni carbón."
+    decision_use_cases:
+      - "Monitorear transición energética residencial y meta ODS 7.1.2."
+      - "Identificar distritos donde la sustitución de leña por gas aún es parcial."
+    interpretation_warnings:
+      - "Excluye hogares que combinan gas con leña."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Hogares que sí cocinan en el hogar (C3P18 = 0).
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "(c3p11 = 1 OR c3p12 = 1 OR c3p13 = 1) AND COALESCE(c3p14, 0) = 0 AND COALESCE(c3p15, 0) = 0 AND COALESCE(c3p16, 0) = 0 AND COALESCE(c3p17, 0) = 0"
+          denominator: "c3p18 = 0"
+          vars_required: ["c3p11", "c3p12", "c3p13", "c3p14", "c3p15", "c3p16", "c3p17", "c3p18"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Hogares que sí cocinan en el hogar (S3_P3_8 = 0).
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "(s3_p3_1 = 1 OR s3_p3_3 = 1 OR s3_p3_4 = 1) AND COALESCE(s3_p3_2, 0) = 0 AND COALESCE(s3_p3_5, 0) = 0 AND COALESCE(s3_p3_6, 0) = 0 AND COALESCE(s3_p3_7, 0) = 0"
+          denominator: "s3_p3_8 = 0"
+          vars_required: ["s3_p3_1", "s3_p3_2", "s3_p3_3", "s3_p3_4", "s3_p3_5", "s3_p3_6", "s3_p3_7", "s3_p3_8"]
+
+  - metric_id: hog_internet
+    version: 1
+    nombre: Hogares con acceso a Internet
+    nombre_corto: Acceso a Internet
+    descripcion: Porcentaje de hogares particulares que disponen de conexión a Internet (ítem único en 2017; fijo o móvil en 2025).
+    domain: hogar
+    entity: hogar
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: higher_is_better
+    nota_ids:
+      - nota_universo_vivienda
+      - nota_censo_2025_rupturas
+    sinonimos:
+      - wifi
+      - conexión a internet
+      - brecha digital
+      - conectividad
+      - internet en el hogar
+    plain_explanation: "Mide qué porcentaje de hogares tiene acceso a internet en casa."
+    decision_use_cases:
+      - "Evaluar conectividad para educación digital, telemedicina o comercio electrónico local."
+      - "Identificar brechas digitales entre áreas urbanas y rurales."
+    interpretation_warnings:
+      - "En 2017 fue una sola pregunta general y en 2025 separa internet fijo y móvil, por lo que su comparación requiere cautela."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Hogares con respuesta válida en C3P213 (1=Sí, 2=No).
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "c3p213 = 1"
+          denominator: "c3p213 IN (1, 2)"
+          vars_required: ["c3p213"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Hogares con respuesta válida en S3_P4_13 o S3_P4_14.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "(s3_p4_13 = 1 OR s3_p4_14 = 1)"
+          denominator: "(s3_p4_13 IN (1, 2) OR s3_p4_14 IN (1, 2))"
+          vars_required: ["s3_p4_13", "s3_p4_14"]
+
+  - metric_id: hog_computadora_o_tablet
+    version: 1
+    nombre: Hogares con computadora, laptop o tablet
+    nombre_corto: Computadora / laptop / tablet
+    descripcion: Porcentaje de hogares particulares que disponen de al menos una computadora, laptop o tablet en funcionamiento.
+    domain: hogar
+    entity: hogar
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: higher_is_better
+    nota_ids:
+      - nota_universo_vivienda
+      - nota_censo_2025_rupturas
+    sinonimos:
+      - pc
+      - laptop
+      - tablet
+      - equipamiento tecnológico
+      - computadora en casa
+    plain_explanation: "Mide qué porcentaje de hogares dispone de al menos una computadora, laptop o tablet operativa."
+    decision_use_cases:
+      - "Estimar disponibilidad de equipos para estudio remoto, capacitación técnica o servicios digitales."
+      - "Complementar el análisis de conectividad a internet."
+    interpretation_warnings:
+      - "No incluye teléfonos celulares; en 2025 desagrega PC, laptop y tablet en preguntas separadas."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Hogares con respuesta válida en C3P29.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "c3p29 = 1"
+          denominator: "c3p29 IN (1, 2)"
+          vars_required: ["c3p29"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Hogares con respuesta válida en S3_P4_8, S3_P4_9 o S3_P4_10.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "(s3_p4_8 = 1 OR s3_p4_9 = 1 OR s3_p4_10 = 1)"
+          denominator: "(s3_p4_8 IN (1, 2) OR s3_p4_9 IN (1, 2) OR s3_p4_10 IN (1, 2))"
+          vars_required: ["s3_p4_8", "s3_p4_9", "s3_p4_10"]
+
+  - metric_id: hog_jefatura_femenina
+    version: 1
+    nombre: Hogares con jefatura o responsabilidad femenina
+    nombre_corto: Jefatura femenina
+    descripcion: Porcentaje de hogares cuya persona declarada como jefe/jefa (2017) o responsable del hogar (2025) es mujer.
+    domain: hogar
+    entity: hogar
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: neutral
+    nota_ids:
+      - nota_universo_vivienda
+      - nota_censo_2025_rupturas
+    sinonimos:
+      - jefa de hogar
+      - mujer jefa de familia
+      - hogares liderados por mujeres
+    plain_explanation: "Mide qué porcentaje de hogares tiene a una mujer reconocida como jefa o responsable del hogar."
+    decision_use_cases:
+      - "Diseñar programas sociales, de cuidado o emprendimiento dirigidos a hogares con liderazgo femenino."
+    interpretation_warnings:
+      - "En 2025 cambia el término de 'jefe/jefa de hogar' a 'responsable del hogar', lo que puede alterar levemente el registro."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Hogares particulares ocupados con sexo de jefatura válido (sexjef).
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "sexjef = 2"
+          denominator: "sexjef IN (1, 2)"
+          vars_required: ["sexjef"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Hogares particulares ocupados con sexo de responsable válido (sexjef).
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "sexjef = 2"
+          denominator: "sexjef IN (1, 2)"
+          vars_required: ["sexjef"]

@@ -1,0 +1,145 @@
+[project]
+name = "geoquipu"
+version = "0.1.0"
+description = "GeoQuipu — Plataforma de estadística clásica, espacial e IA sobre datos públicos del INEI (Perú)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "geoquipu-core",
+    "geoquipu-etl",
+    "geoquipu-semantic",
+    "geoquipu-harmonization",
+    "geoquipu-stats-classic",
+    "geoquipu-stats-spatial",
+    "geoquipu-api",
+    "inspect-ai",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.100",
+    "import-linter>=2.1",
+    "pyright>=1.1.390",
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.9",
+]
+
+[tool.uv.workspace]
+members = ["packages/*", "apps/api"]
+
+[tool.uv.sources]
+geoquipu-core = { workspace = true }
+geoquipu-etl = { workspace = true }
+geoquipu-semantic = { workspace = true }
+geoquipu-harmonization = { workspace = true }
+geoquipu-stats-classic = { workspace = true }
+geoquipu-stats-spatial = { workspace = true }
+geoquipu-api = { workspace = true }
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = [
+    "packages/core/src",
+    "packages/etl-inei/src",
+    "packages/semantic-layer/src",
+    "packages/harmonization/src",
+    "packages/stats-classic/src",
+    "packages/stats-spatial/src",
+    "apps/api/src",
+    "tests",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+include = [
+    "packages/core/src",
+    "packages/etl-inei/src",
+    "packages/semantic-layer/src",
+    "packages/harmonization/src",
+    "packages/stats-classic/src",
+    "packages/stats-spatial/src",
+    "apps/api/src",
+    "tests",
+]
+strict = ["packages/core/src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.importlinter]
+root_packages = [
+    "geoquipu_core",
+    "geoquipu_etl",
+    "geoquipu_semantic",
+    "geoquipu_harmonization",
+    "geoquipu_stats_classic",
+    "geoquipu_stats_spatial",
+    "geoquipu_api",
+]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Arquitectura en capas de GeoQuipu"
+type = "layers"
+layers = [
+    "geoquipu_api",
+    "geoquipu_semantic | geoquipu_harmonization | geoquipu_stats_classic | geoquipu_stats_spatial",
+    "geoquipu_core",
+]
+
+[[tool.importlinter.contracts]]
+name = "API no importa paquete ETL"
+type = "forbidden"
+source_modules = ["geoquipu_api"]
+forbidden_modules = ["geoquipu_etl"]
+
+[[tool.importlinter.contracts]]
+name = "Paquetes de dominio son independientes de FastAPI y de la app API"
+type = "forbidden"
+source_modules = [
+    "geoquipu_core",
+    "geoquipu_etl",
+    "geoquipu_semantic",
+    "geoquipu_harmonization",
+    "geoquipu_stats_classic",
+    "geoquipu_stats_spatial",
+]
+forbidden_modules = ["fastapi", "geoquipu_api"]
+
+[[tool.importlinter.contracts]]
+name = "Motores estadisticos son funciones puras aisladas"
+type = "independence"
+modules = [
+    "geoquipu_stats_classic",
+    "geoquipu_stats_spatial",
+]
+
+[[tool.importlinter.contracts]]
+name = "Estadistica clasica no importa ETL, semantica ni armonizacion"
+type = "forbidden"
+source_modules = ["geoquipu_stats_classic"]
+forbidden_modules = [
+    "geoquipu_etl",
+    "geoquipu_semantic",
+    "geoquipu_harmonization",
+    "geoquipu_stats_spatial",
+]
+
+[[tool.importlinter.contracts]]
+name = "Estadistica espacial no importa ETL, semantica ni armonizacion"
+type = "forbidden"
+source_modules = ["geoquipu_stats_spatial"]
+forbidden_modules = [
+    "geoquipu_etl",
+    "geoquipu_semantic",
+    "geoquipu_harmonization",
+    "geoquipu_stats_classic",
+]

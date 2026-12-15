@@ -1,0 +1,21 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.9.9
+    hooks:
+      - id: ruff
+        args: [--fix]
+        files: ^GeoQuipuWeb/
+      - id: ruff-format
+        files: ^GeoQuipuWeb/
+  - repo: local
+    hooks:
+      - id: import-linter
+        name: import-linter
+        entry: bash -c 'cd GeoQuipuWeb && uv run lint-imports'
+        language: system
+        pass_filenames: false
+      - id: web-check
+        name: svelte-check
+        entry: bash -c 'cd GeoQuipuWeb && pnpm --filter @geoquipu/web check'
+        language: system
+        pass_filenames: false

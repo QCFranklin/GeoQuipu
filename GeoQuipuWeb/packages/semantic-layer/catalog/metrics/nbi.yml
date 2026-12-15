@@ -1,0 +1,133 @@
+domain: nbi
+version: "1.0.0"
+metrics:
+  - metric_id: viv_sin_desague_ningun_tipo
+    version: 1
+    nombre: Viviendas sin desagüe de ningún tipo (NBI 3)
+    nombre_corto: Sin desagüe (NBI 3)
+    descripcion: Porcentaje de viviendas particulares ocupadas que eliminan excretas en río/acequia/canal (6) o campo abierto/aire libre (7), conforme al umbral oficial NBI 3 del INEI.
+    domain: nbi
+    entity: vivienda
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: lower_is_better
+    nota_ids:
+      - nota_universo_vivienda
+      - nota_valores_perdidos
+      - nota_secreto_estadistico
+    sinonimos:
+      - sin baño
+      - sin desagüe
+      - excretas al aire libre
+      - nbi 3
+      - carencia crítica de saneamiento
+    plain_explanation: "Mide qué porcentaje de viviendas no cuenta con ningún sistema de desagüe y elimina excretas en río, acequia o campo abierto."
+    decision_use_cases:
+      - "Detectar zonas en situación sanitaria crítica para intervención urgente de saneamiento básico."
+      - "Focalizar prevención de enfermedades diarreicas y parasitarias."
+    interpretation_warnings:
+      - "Representa la carencia extrema de saneamiento (NBI 3), más severa que simplemente no estar conectado a red pública."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Viviendas particulares ocupadas con personas presentes con respuesta válida en C2P10.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "c2p10 IN (6, 7)"
+          denominator: "c2p10 IS NOT NULL"
+          vars_required: ["c2p10"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Viviendas particulares ocupadas con personas presentes con respuesta válida en S2_P8.
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "s2_p8 IN (6, 7)"
+          denominator: "s2_p8 IS NOT NULL"
+          vars_required: ["s2_p8"]
+
+  - metric_id: viv_hacinamiento
+    version: 1
+    nombre: Viviendas ocupadas con hacinamiento (> 3.0 personas/habitación, NBI 2)
+    nombre_corto: Hacinamiento (NBI 2)
+    descripcion: Porcentaje de viviendas particulares ocupadas con personas presentes cuya razón entre residentes presentes y total de habitaciones supera 3.0 personas por habitación.
+    domain: nbi
+    entity: vivienda
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: lower_is_better
+    nota_ids:
+      - nota_universo_vivienda
+      - nota_valores_perdidos
+      - nota_secreto_estadistico
+    sinonimos:
+      - casas sobrepobladas
+      - mucha gente por cuarto
+      - nbi 2
+      - hacinamiento crítico
+    plain_explanation: "Mide qué porcentaje de viviendas tiene más de 3 personas viviendo por cada habitación disponible."
+    decision_use_cases:
+      - "Identificar déficit cuantitativo de vivienda y necesidad de ampliación habitacional."
+      - "Evaluar vulnerabilidad ante contagios respiratorios y condiciones de estudio en casa."
+    interpretation_warnings:
+      - "Excluye viviendas sin dato válido de habitaciones (entre 1 y 15)."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Viviendas particulares ocupadas con personas presentes con 1 a 15 habitaciones declaradas (C2P12).
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "(CAST(n_personas AS DOUBLE) / NULLIF(c2p12, 0)) > 3.0"
+          denominator: "c2p12 BETWEEN 1 AND 15"
+          vars_required: ["c2p12"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Viviendas particulares ocupadas con personas presentes con 1 a 15 habitaciones declaradas (S2_P4).
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "(CAST(n_personas AS DOUBLE) / NULLIF(s2_p4, 0)) > 3.0"
+          denominator: "s2_p4 BETWEEN 1 AND 15"
+          vars_required: ["s2_p4"]
+
+  - metric_id: hog_nbi4_inasistencia_escolar
+    version: 1
+    nombre: Hogares con niños de 6 a 12 años que no asisten a la escuela (NBI 4)
+    nombre_corto: Inasistencia escolar 6-12 (NBI 4)
+    descripcion: Porcentaje de hogares particulares ocupados donde reside al menos un niño o niña de 6 a 12 años que no asiste a una institución educativa.
+    domain: nbi
+    entity: hogar
+    type: proportion
+    unit: percent
+    display_multiplier: 100.0
+    polarity: lower_is_better
+    nota_ids:
+      - nota_universo_vivienda
+      - nota_secreto_estadistico
+    sinonimos:
+      - niños que no van al colegio
+      - deserción escolar primaria
+      - nbi 4
+      - niños fuera de la escuela
+    plain_explanation: "Mide qué porcentaje de hogares tiene al menos una niña o niño de 6 a 12 años que no está asistiendo a la escuela."
+    decision_use_cases:
+      - "Detectar brechas de acceso a educación primaria por distrito para campañas de matrícula o transporte escolar."
+    interpretation_warnings:
+      - "El denominador incluye todos los hogares del territorio, no solo los hogares con niños de 6 a 12 años."
+    datasets:
+      censo_2017:
+        disponible: true
+        universo_descripcion: Hogares particulares ocupados con personas presentes (HNROHOG > 0).
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "n_ninos_6_12_no_asisten >= 1"
+          denominator: "hnrohog > 0"
+          vars_required: ["hnrohog"]
+      censo_2025:
+        disponible: true
+        universo_descripcion: Hogares particulares ocupados con personas presentes (HHOGARN > 0).
+        definicion:
+          universe: "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes"
+          numerator: "n_ninos_6_12_no_asisten >= 1"
+          denominator: "hhogarn > 0"
+          vars_required: ["hhogarn"]

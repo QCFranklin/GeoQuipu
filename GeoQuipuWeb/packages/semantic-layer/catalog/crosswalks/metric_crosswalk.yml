@@ -1,0 +1,172 @@
+crosswalk_id: "2017_2025"
+from_dataset: censo_2017
+to_dataset: censo_2025
+version: "1.0.0"
+entries:
+  - metric_id: viv_agua_red_publica
+    comparability: homologada
+    motivo: En 2017 la categoría Vecino (10) existía por separado y en 2025 pasa a Otro (7); además la subcategoría 2 cambia de edificación a lote/terreno.
+    advertencia_usuario: Comparación homologada; la categoría Vecino (2017) y la redacción dentro de edificación/lote presentan variación menor.
+    nota_ids: ["nota_universo_vivienda"]
+
+  - metric_id: viv_agua_dentro_vivienda
+    comparability: homologada
+    motivo: En 2017 se captura directamente en C2P6=1 y en 2025 requiere combinación S2_P5=1 y S2_P5_1_1=1.
+    advertencia_usuario: Comparación homologada debido a la desagregación de procedencia y punto de distribución en el Censo 2025.
+    nota_ids: ["nota_universo_vivienda"]
+
+  - metric_id: viv_agua_todos_dias
+    comparability: exacta
+    motivo: Pregunta equivalente sobre viviendas conectadas a red pública (1=Sí todos los días, 2=No).
+    nota_ids: ["nota_universo_vivienda"]
+
+  - metric_id: viv_saneamiento_red_publica
+    comparability: homologada
+    motivo: La categoría 2 cambia de dentro de la edificación (2017) a dentro del lote o terreno (2025). En desagregaciones detalladas S2_P8 invierte los códigos 3 y 4 respecto a C2P10.
+    advertencia_usuario: Comparación homologada por cambio de fraseo edificación vs. lote en categoría 2 y reordenamiento de códigos 3/4.
+    nota_ids: ["nota_censo_2025_rupturas"]
+
+  - metric_id: viv_sin_desague_ningun_tipo
+    comparability: homologada
+    motivo: En 2025 la categoría 7 amplía ejemplos explícitos (campo abierto, chacra, río, acequia o similar) respecto a 2017.
+    advertencia_usuario: Comparación homologada por ampliación de redacción en la categoría 7 (al aire libre).
+    nota_ids: ["nota_universo_vivienda"]
+
+  - metric_id: viv_electricidad_red_publica
+    comparability: homologada
+    motivo: 2017 pregunta de forma binaria (Sí/No por red pública) y 2025 desagrega fuentes alternativas (panel solar, generador, eólica) dentro de S2_P9.
+    advertencia_usuario: Comparación homologada; en 2025 las fuentes no conectadas a red pública (panel solar, generador) se registran explícitamente fuera de red pública.
+    nota_ids: ["nota_censo_2025_rupturas"]
+
+  - metric_id: viv_piso_tierra
+    comparability: exacta
+    motivo: Mismo esquema de 7 categorías e idéntico código 6 (Tierra).
+    nota_ids: ["nota_universo_vivienda"]
+
+  - metric_id: viv_paredes_ladrillo_cemento
+    comparability: homologada
+    motivo: En 2025 se añade la categoría 10 (Drywall) al dominio de respuestas, manteniendo equivalentes los códigos 1 y 2.
+    advertencia_usuario: Comparación homologada; en 2025 el denominador incluye la nueva categoría Drywall (código 10).
+    nota_ids: ["nota_universo_vivienda"]
+
+  - metric_id: viv_improvisada_o_inadecuada
+    comparability: exacta
+    motivo: Categorías 5, 6 y 7 sobre universo particular 1..8 son directamente equivalentes entre C2P1 y NS1P14P15.
+    nota_ids: ["nota_valores_perdidos"]
+
+  - metric_id: viv_hacinamiento
+    comparability: homologada
+    motivo: Ambas variables de habitaciones topan en 15; requiere armonizar definición de uso ocasional con presentes (S1_P16).
+    advertencia_usuario: Comparación homologada por variación en categorías de condición de ocupación en Censo 2025.
+    nota_ids: ["nota_universo_vivienda"]
+
+  - metric_id: hog_propia_con_titulo
+    comparability: homologada
+    motivo: Traslado de pregunta de entidad Vivienda (C2P13 en 2017) a entidad Hogar (S3_P1 en 2025) y desdoblamiento de Cedida.
+    advertencia_usuario: Comparación homologada; la tenencia cambió de nivel Vivienda (2017) a nivel Hogar (2025).
+    nota_ids: ["nota_censo_2025_rupturas"]
+
+  - metric_id: hog_alquilada
+    comparability: homologada
+    motivo: Mismo código 1 (Alquilada), con traslado de entidad Vivienda (2017) a Hogar (2025).
+    advertencia_usuario: Comparación homologada por cambio de unidad de registro de Vivienda (2017) a Hogar (2025).
+    nota_ids: ["nota_censo_2025_rupturas"]
+
+  - metric_id: hog_combustible_solido_cocina
+    comparability: exacta
+    motivo: Esquema binario multirrespuesta equivalente en entidad Hogar sobre universo que sí cocina.
+    nota_ids: ["nota_universo_vivienda"]
+
+  - metric_id: hog_combustible_limpio_exclusivo
+    comparability: exacta
+    motivo: Indicador ODS 7.1.2 equivalente sobre exclusividad de electricidad, GLP o gas natural en hogares que cocinan.
+    nota_ids: ["nota_universo_vivienda"]
+
+  - metric_id: hog_internet
+    comparability: homologada
+    motivo: 2017 recoge un ítem único (C3P213) y 2025 separa Internet fijo (S3_P4_13) e Internet móvil (S3_P4_14).
+    advertencia_usuario: Comparación homologada; la separación entre Internet fijo y móvil en 2025 tiende a capturar mayor conectividad móvil.
+    nota_ids: ["nota_censo_2025_rupturas"]
+
+  - metric_id: hog_computadora_o_tablet
+    comparability: homologada
+    motivo: Pregunta agrupada en 2017 (C3P29) vs. tres ítems separados en 2025 (PC, laptop, tableta).
+    advertencia_usuario: Comparación homologada por desagregación en tres preguntas independientes en el Censo 2025.
+    nota_ids: ["nota_censo_2025_rupturas"]
+
+  - metric_id: hog_jefatura_femenina
+    comparability: homologada
+    motivo: Cambio conceptual de Jefe/a del hogar (2017) a Persona responsable del hogar (2025).
+    advertencia_usuario: Comparación homologada por cambio de definición censal de jefatura (2017) a responsable del hogar (2025).
+    nota_ids: ["nota_censo_2025_rupturas"]
+
+  - metric_id: hog_nbi4_inasistencia_escolar
+    comparability: exacta
+    motivo: Misma definición NBI 4 (hogar ocupado con al menos un menor de 6 a 12 años que no asiste).
+    nota_ids: ["nota_universo_vivienda"]
+
+  - metric_id: pob_adulta_mayor
+    comparability: exacta
+    motivo: Edad simple equivalente en ambos censos (60 años a más).
+    nota_ids: ["nota_valores_perdidos"]
+
+  - metric_id: pob_razon_dependencia_demografica
+    comparability: exacta
+    motivo: Mismo cociente etario (0-14 y 65+ sobre 15-64) calculado con edad simple.
+    nota_ids: ["nota_valores_perdidos"]
+
+  - metric_id: pob_sin_seguro_salud
+    comparability: exacta
+    motivo: Indicador binario complementario equivalente en ambos censos.
+    nota_ids: ["nota_valores_perdidos"]
+
+  - metric_id: pob_afiliada_sis
+    comparability: exacta
+    motivo: Pregunta multirrespuesta binaria idéntica para afiliación al SIS.
+    nota_ids: ["nota_valores_perdidos"]
+
+  - metric_id: pob_con_dni
+    comparability: homologada
+    motivo: Cambio de pregunta única multicategoría (C5P10A) en 2017 a filtro binario dedicado (S5_P9_DNI_N) en 2025.
+    advertencia_usuario: Comparación homologada por reestructuración del módulo de documentación de identidad en Censo 2025.
+    nota_ids: ["nota_censo_2025_rupturas"]
+
+  - metric_id: pob_analfabetismo_15mas
+    comparability: exacta
+    motivo: Mismo universo etario (15+) y categorías binarias idénticas de lectura/escritura.
+    nota_ids: ["nota_valores_perdidos"]
+
+  - metric_id: pob_educacion_superior_25mas
+    comparability: homologada
+    motivo: En 2025 se desagrega posgrado (maestría/doctorado incompleto y completo en códigos 10..13 vs. 10 en 2017).
+    advertencia_usuario: Comparación homologada; en 2025 el posgrado se desglosa entre niveles incompletos y completos.
+    nota_ids: ["nota_censo_2025_rupturas"]
+
+  - metric_id: pob_asistencia_escolar_6a16
+    comparability: exacta
+    motivo: Mismo fraseo, universo etario (6 a 16 años) y categorías equivalentes.
+    nota_ids: ["nota_valores_perdidos"]
+
+  - metric_id: pob_lengua_materna_originaria
+    comparability: homologada
+    motivo: En 2017 fue respuesta única (C5P11) y en 2025 es multirrespuesta binaria (S5_P16_1..54), captando bilingüismo infantil.
+    advertencia_usuario: Comparación homologada con reserva; la multirrespuesta de 2025 permite declarar simultáneamente castellano y lengua originaria.
+    nota_ids: ["nota_censo_2025_rupturas"]
+
+  - metric_id: pob_autoidentificacion_indigena
+    comparability: homologada
+    motivo: 2025 despliega 53 pueblos indígenas u originarios individuales y recodifica las categorías de otras identidades.
+    advertencia_usuario: Comparación homologada; la lista ampliada de pueblos originarios en 2025 puede incrementar el autorreconocimiento respecto a 2017.
+    nota_ids: ["nota_censo_2025_rupturas"]
+
+  - metric_id: pob_migrante_reciente_5anios
+    comparability: homologada
+    motivo: 2025 separa migración de otro distrito y otro país, y requiere fronteras distritales armonizadas ante los 19 distritos nuevos.
+    advertencia_usuario: Comparación homologada; en escala distrital la creación de 19 distritos altera la referencia de residencia hace 5 años.
+    nota_ids: ["nota_lima_26_27"]
+
+  - metric_id: pob_con_discapacidad
+    comparability: no_comparable
+    motivo: Ruptura total de instrumento entre Censo 2017 (6 preguntas dicotómicas C5P91..96/C5P97) y Censo 2025 (escala ordinal de 4 niveles del Grupo de Washington en 7 dominios).
+    advertencia_usuario: Métrica NO comparable entre 2017 y 2025 debido al cambio estructural al cuestionario ordinal del Grupo de Washington; consúltese cada censo por separado.
+    nota_ids: ["nota_censo_2025_rupturas"]

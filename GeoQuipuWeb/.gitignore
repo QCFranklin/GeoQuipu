@@ -1,0 +1,78 @@
+# ==============================================================================
+# GeoQuipuWeb/.gitignore — Monorepo de la aplicación web GeoQuipu
+# ==============================================================================
+
+# 1. Datos INEI, microdatos, releases, staging y cartografía pesada (nunca versionar)
+data/
+*.pmtiles
+*.fgb
+*.geoparquet
+*.geoarrow
+*.parquet
+*.sav
+*.zsav
+*.dta
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.dic
+*.dicX
+*.ptr
+*.rbf
+*.rx
+*.gal
+# Conservar únicamente los micro-fixtures (< 11 KB) requeridos por pytest en CI
+!tests/fixtures/*.parquet
+!tests/fixtures/*.gal
+
+# 2. Variables de entorno y secretos (protege apps/api/.env)
+.env
+.env.*
+!.env.example
+
+# 3. Entornos virtuales, artefactos y cachés Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.import_linter_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+/-
+
+# 4. Dependencias y compilaciones Node / SvelteKit / Playwright
+node_modules/
+.svelte-kit/
+apps/web/build/
+.vite/
+pnpm-debug.log*
+npm-debug.log*
+playwright-report/
+test-results/
+
+# 5. Logs, evaluaciones y archivos del sistema / Dropbox / IDEs
+*.log
+evals/logs/
+.DS_Store
+Thumbs.db
+desktop.ini
+.dropbox*
+*.swp
+*.swo
+*~
+.idea/
+.vscode/*
+!.vscode/extensions.json

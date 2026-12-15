@@ -1,0 +1,185 @@
+{
+  "$defs": {
+    "GeoLevel": {
+      "description": "Niveles geográficos oficiales de GeoQuipu (CONV-00 §3.2).",
+      "enum": [
+        "pais",
+        "departamento",
+        "provincia",
+        "distrito",
+        "centro_poblado",
+        "zona",
+        "manzana",
+        "h3_r6",
+        "h3_r7",
+        "h3_r8",
+        "h3_r9",
+        "armonizada"
+      ],
+      "title": "GeoLevel",
+      "type": "string"
+    },
+    "SurveyDatasetDesign": {
+      "additionalProperties": false,
+      "description": "Configuración del diseño muestral complejo para operativos tipo encuesta [SPEC-01 §6].",
+      "properties": {
+        "psu_col": {
+          "default": "conglome",
+          "title": "Psu Col",
+          "type": "string"
+        },
+        "strata_col": {
+          "default": "estrato",
+          "title": "Strata Col",
+          "type": "string"
+        },
+        "weight_col": {
+          "default": "factor07",
+          "title": "Weight Col",
+          "type": "string"
+        },
+        "singleton_policy": {
+          "default": "center",
+          "enum": [
+            "center",
+            "scale",
+            "skip",
+            "self_representing"
+          ],
+          "title": "Singleton Policy",
+          "type": "string"
+        },
+        "inferential_levels": {
+          "items": {
+            "$ref": "#/$defs/GeoLevel"
+          },
+          "minItems": 1,
+          "title": "Inferential Levels",
+          "type": "array"
+        }
+      },
+      "title": "SurveyDatasetDesign",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Metadatos oficiales de un operativo censal o encuesta bajo catalog/censuses/.",
+  "properties": {
+    "dataset_id": {
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "nombre": {
+      "minLength": 3,
+      "title": "Nombre",
+      "type": "string"
+    },
+    "nombre_corto": {
+      "minLength": 2,
+      "title": "Nombre Corto",
+      "type": "string"
+    },
+    "fecha_referencia": {
+      "format": "date",
+      "title": "Fecha Referencia",
+      "type": "string"
+    },
+    "anio": {
+      "maximum": 2100,
+      "minimum": 1990,
+      "title": "Anio",
+      "type": "integer"
+    },
+    "operativo": {
+      "minLength": 3,
+      "title": "Operativo",
+      "type": "string"
+    },
+    "dataset_kind": {
+      "default": "censo",
+      "description": "Tipo de operativo estadístico (censo poblacional o encuesta muestral)",
+      "enum": [
+        "censo",
+        "encuesta"
+      ],
+      "title": "Dataset Kind",
+      "type": "string"
+    },
+    "fuente_institucion": {
+      "default": "INEI",
+      "title": "Fuente Institucion",
+      "type": "string"
+    },
+    "universo": {
+      "minLength": 5,
+      "title": "Universo",
+      "type": "string"
+    },
+    "microdata_status": {
+      "default": "pending_offline_bundle",
+      "title": "Microdata Status",
+      "type": "string"
+    },
+    "niveles_geograficos": {
+      "items": {
+        "$ref": "#/$defs/GeoLevel"
+      },
+      "minItems": 1,
+      "title": "Niveles Geograficos",
+      "type": "array"
+    },
+    "tablas_microdatos": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Tablas Microdatos",
+      "type": "object"
+    },
+    "tabla_agregados": {
+      "default": "metric_agregados",
+      "title": "Tabla Agregados",
+      "type": "string"
+    },
+    "nota_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Nota Ids",
+      "type": "array"
+    },
+    "citacion": {
+      "minLength": 5,
+      "title": "Citacion",
+      "type": "string"
+    },
+    "survey_design": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SurveyDatasetDesign"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "dataset_id",
+    "version",
+    "nombre",
+    "nombre_corto",
+    "fecha_referencia",
+    "anio",
+    "operativo",
+    "universo",
+    "niveles_geograficos",
+    "citacion"
+  ],
+  "title": "CensusDatasetSpec",
+  "type": "object"
+}

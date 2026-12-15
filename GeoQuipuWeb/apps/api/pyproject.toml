@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "geoquipu-api"
+version = "0.1.0"
+description = "API REST/Arrow, QuipuBot (PydanticAI), MCP y worker Dramatiq de GeoQuipu"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "geoquipu-core",
+    "geoquipu-harmonization",
+    "geoquipu-semantic",
+    "geoquipu-stats-classic",
+    "geoquipu-stats-spatial",
+    "clickhouse-connect",
+    "dramatiq[redis]",
+    "fastapi",
+    "httpx",
+    "mcp",
+    "opentelemetry-api",
+    "polars",
+    "pyarrow",
+    "pydantic-ai",
+    "rapidfuzz",
+    "structlog",
+    "uvicorn",
+]
+
+[tool.uv.sources]
+geoquipu-core = { workspace = true }
+geoquipu-harmonization = { workspace = true }
+geoquipu-semantic = { workspace = true }
+geoquipu-stats-classic = { workspace = true }
+geoquipu-stats-spatial = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/geoquipu_api"]

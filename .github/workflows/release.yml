@@ -1,0 +1,82 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  verify-release-gate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: GeoQuipuWeb
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: pnpm/action-setup@v4
+        with:
+          version: "9.9.0"
+
+      - name: Verificar catálogo, pruebas Python y compilación web
+        run: |
+          uv sync --frozen --all-packages
+          uv run python -m geoquipu_semantic.cli check
+          uv run ruff check .
+          uv run pyright
+          uv run lint-imports
+          uv run pytest tests/unit
+          pnpm install --frozen-lockfile
+          pnpm --filter @geoquipu/web check
+          pnpm --filter @geoquipu/web test
+          pnpm --filter @geoquipu/web build
+
+  publish-images:
+    runs-on: ubuntu-latest
+    needs: [verify-release-gate]
+    strategy:
+      matrix:
+        include:
+          - service: api
+            dockerfile: GeoQuipuWeb/infra/docker/Dockerfile.api
+          - service: worker
+            dockerfile: GeoQuipuWeb/infra/docker/Dockerfile.worker
+          - service: web
+            dockerfile: GeoQuipuWeb/infra/docker/Dockerfile.web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/geoquipu-${{ matrix.service }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: GeoQuipuWeb
+          file: ${{ matrix.dockerfile }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

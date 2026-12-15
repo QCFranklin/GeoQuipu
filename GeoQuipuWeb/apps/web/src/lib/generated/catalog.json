@@ -1,0 +1,2971 @@
+{
+  "generated_at": "2026-12-11T19:05:07.598936+00:00",
+  "release_id": "dr-dev-r0",
+  "datasets": [
+    {
+      "dataset_id": "censo_2017",
+      "version": "2017.1",
+      "nombre": "Censos Nacionales 2017 — XII de Población, VII de Vivienda y III de Comunidades Indígenas",
+      "nombre_corto": "Censo 2017",
+      "fecha_referencia": "2017-10-22",
+      "anio": 2017,
+      "operativo": "censo_poblacion_vivienda",
+      "dataset_kind": "censo",
+      "fuente_institucion": "INEI",
+      "universo": "Población empadronada, hogares y viviendas en el territorio nacional (22 de octubre de 2017)",
+      "microdata_status": "complete",
+      "niveles_geograficos": [
+        "pais",
+        "departamento",
+        "provincia",
+        "distrito",
+        "centro_poblado",
+        "zona",
+        "manzana"
+      ],
+      "citacion": "INEI (2018). Censos Nacionales 2017: XII de Población, VII de Vivienda y III de Comunidades Indígenas. Lima: Instituto Nacional de Estadística e Informática."
+    },
+    {
+      "dataset_id": "censo_2025",
+      "version": "2025.1",
+      "nombre": "Censos Nacionales 2025 — XIII de Población, VIII de Vivienda y IV de Comunidades Indígenas",
+      "nombre_corto": "Censo 2025",
+      "fecha_referencia": "2025-09-15",
+      "anio": 2025,
+      "operativo": "censo_poblacion_vivienda",
+      "dataset_kind": "censo",
+      "fuente_institucion": "INEI",
+      "universo": "Población censada, hogares y viviendas empadronadas en el territorio nacional (referencia 2025)",
+      "microdata_status": "pending_offline_bundle",
+      "niveles_geograficos": [
+        "pais",
+        "departamento",
+        "provincia",
+        "distrito",
+        "centro_poblado",
+        "zona",
+        "manzana"
+      ],
+      "citacion": "INEI (2025). Censos Nacionales 2025: XIII de Población, VIII de Vivienda y IV de Comunidades Indígenas (Resultados Nacionales). Lima: Instituto Nacional de Estadística e Informática."
+    }
+  ],
+  "metrics": [
+    {
+      "metric_id": "pob_adulta_mayor",
+      "version": 1,
+      "nombre": "Población adulta mayor (60 años y más)",
+      "nombre_corto": "Adulta mayor (60+)",
+      "descripcion": "Porcentaje de población censada de 60 años a más respecto del total de población con edad simple declarada.",
+      "domain": "demografia",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "neutral",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "adultos mayores",
+        "tercera edad",
+        "ancianos",
+        "envejecimiento poblacional",
+        "población 60 años a más"
+      ],
+      "plain_explanation": "Mide qué porcentaje de la población tiene 60 años o más.",
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Edad simple equivalente en ambos censos (60 años a más).",
+      "score": null
+    },
+    {
+      "metric_id": "pob_con_dni",
+      "version": 1,
+      "nombre": "Población que posee DNI",
+      "nombre_corto": "Población con DNI",
+      "descripcion": "Porcentaje de población censada que declara contar con Documento Nacional de Identidad (DNI).",
+      "domain": "demografia",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "documento de identidad",
+        "indocumentados",
+        "cobertura dni",
+        "reniec"
+      ],
+      "plain_explanation": "Mide qué porcentaje de la población declara contar con Documento Nacional de Identidad (DNI).",
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "Cambio de pregunta única multicategoría (C5P10A) en 2017 a filtro binario dedicado (S5_P9_DNI_N) en 2025.",
+      "score": null
+    },
+    {
+      "metric_id": "pob_migrante_reciente_5anios",
+      "version": 1,
+      "nombre": "Población (5 años a más) residente en otro distrito o país hace 5 años",
+      "nombre_corto": "Migrante reciente (5 años)",
+      "descripcion": "Porcentaje de población de 5 años a más que residía en otro distrito o en otro país cinco años antes de la fecha censal.",
+      "domain": "demografia",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "neutral",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "migración reciente",
+        "recién llegados",
+        "población que se mudó",
+        "inmigrantes en el distrito"
+      ],
+      "plain_explanation": "Mide qué porcentaje de residentes de 5 años a más vivía en otro distrito o en otro país hace cinco años.",
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "2025 separa migración de otro distrito y otro país, y requiere fronteras distritales armonizadas ante los 19 distritos nuevos.",
+      "score": null
+    },
+    {
+      "metric_id": "pob_razon_dependencia_demografica",
+      "version": 1,
+      "nombre": "Razón de dependencia demográfica",
+      "nombre_corto": "Dependencia demográfica",
+      "descripcion": "Cociente entre la población en edades teóricamente dependientes (0-14 y 65+ años) y la población en edad activa (15-64 años).",
+      "domain": "demografia",
+      "entity": "persona",
+      "type": "ratio",
+      "unit": "ratio",
+      "display_multiplier": 1.0,
+      "polarity": "neutral",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "carga demográfica",
+        "dependientes vs población activa",
+        "relación niños y mayores sobre trabajadores"
+      ],
+      "plain_explanation": "Indica cuántas personas menores de 15 años o de 65 años a más hay por cada persona en edad activa (15 a 64 años).",
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Mismo cociente etario (0-14 y 65+ sobre 15-64) calculado con edad simple.",
+      "score": null
+    },
+    {
+      "metric_id": "pob_analfabetismo_15mas",
+      "version": 1,
+      "nombre": "Tasa de analfabetismo (15 años a más)",
+      "nombre_corto": "Analfabetismo (15+)",
+      "descripcion": "Porcentaje de población de 15 años a más que declara no saber leer ni escribir.",
+      "domain": "educacion",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "lower_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "analfabetos",
+        "no saber leer ni escribir",
+        "alfabetización",
+        "lectura y escritura"
+      ],
+      "plain_explanation": "Mide qué porcentaje de personas de 15 años a más declara no saber leer ni escribir.",
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Mismo universo etario (15+) y categorías binarias idénticas de lectura/escritura.",
+      "score": null
+    },
+    {
+      "metric_id": "pob_asistencia_escolar_6a16",
+      "version": 1,
+      "nombre": "Tasa de asistencia escolar (6 a 16 años)",
+      "nombre_corto": "Asistencia escolar (6-16)",
+      "descripcion": "Porcentaje de niñas, niños y adolescentes de 6 a 16 años que asisten actualmente a un centro o institución educativa.",
+      "domain": "educacion",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "colegio",
+        "escuela",
+        "estudiantes escolares",
+        "matrícula escolar",
+        "niños en el colegio"
+      ],
+      "plain_explanation": "Mide qué porcentaje de niñas, niños y adolescentes de 6 a 16 años asiste actualmente a una escuela o colegio.",
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Mismo fraseo, universo etario (6 a 16 años) y categorías equivalentes.",
+      "score": null
+    },
+    {
+      "metric_id": "pob_educacion_superior_25mas",
+      "version": 1,
+      "nombre": "Población de 25 años a más con educación superior completa",
+      "nombre_corto": "Superior completa (25+)",
+      "descripcion": "Porcentaje de población de 25 años a más cuyo último nivel aprobado es educación superior no universitaria completa, universitaria completa o posgrado.",
+      "domain": "educacion",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "universitarios",
+        "profesionales",
+        "instituto superior",
+        "posgrado",
+        "capital humano"
+      ],
+      "plain_explanation": "Mide qué porcentaje de adultos de 25 años a más completó estudios superiores en instituto técnico, universidad o posgrado.",
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "En 2025 se desagrega posgrado (maestría/doctorado incompleto y completo en códigos 10..13 vs. 10 en 2017).",
+      "score": null
+    },
+    {
+      "metric_id": "hog_alquilada",
+      "version": 1,
+      "nombre": "Hogares en vivienda alquilada",
+      "nombre_corto": "Vivienda alquilada",
+      "descripcion": "Porcentaje de hogares particulares ocupados cuya forma de tenencia de la vivienda es alquilada.",
+      "domain": "hogar",
+      "entity": "hogar",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "neutral",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "alquiler",
+        "inquilinos",
+        "hogares que alquilan",
+        "renta de vivienda"
+      ],
+      "plain_explanation": "Mide qué porcentaje de hogares vive en una vivienda alquilada.",
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "Mismo código 1 (Alquilada), con traslado de entidad Vivienda (2017) a Hogar (2025).",
+      "score": null
+    },
+    {
+      "metric_id": "hog_combustible_limpio_exclusivo",
+      "version": 1,
+      "nombre": "Hogares que cocinan exclusivamente con energía limpia",
+      "nombre_corto": "Cocina con energía limpia exclusiva",
+      "descripcion": "Porcentaje de hogares que preparan alimentos usando exclusivamente electricidad, gas GLP o gas natural (ODS 7.1.2).",
+      "domain": "hogar",
+      "entity": "hogar",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "cocinar con gas",
+        "glp",
+        "gas natural",
+        "energía limpia para cocinar",
+        "cocina eléctrica"
+      ],
+      "plain_explanation": "Mide qué porcentaje de hogares que cocinan usa únicamente gas (balón o red natural) o electricidad, sin leña ni carbón.",
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Indicador ODS 7.1.2 equivalente sobre exclusividad de electricidad, GLP o gas natural en hogares que cocinan.",
+      "score": null
+    },
+    {
+      "metric_id": "hog_combustible_solido_cocina",
+      "version": 1,
+      "nombre": "Hogares que cocinan con combustible sólido (leña, carbón, bosta u otros)",
+      "nombre_corto": "Cocina con combustible sólido",
+      "descripcion": "Porcentaje de hogares que preparan alimentos y declaran usar carbón, leña, bosta/estiércol u otros residuos agrícolas como combustible.",
+      "domain": "hogar",
+      "entity": "hogar",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "lower_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "cocinar con leña",
+        "carbón",
+        "bosta",
+        "humo en cocina",
+        "combustible contaminante"
+      ],
+      "plain_explanation": "Mide qué porcentaje de los hogares que cocinan utiliza leña, carbón, bosta o residuos agrícolas.",
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Esquema binario multirrespuesta equivalente en entidad Hogar sobre universo que sí cocina.",
+      "score": null
+    },
+    {
+      "metric_id": "hog_computadora_o_tablet",
+      "version": 1,
+      "nombre": "Hogares con computadora, laptop o tablet",
+      "nombre_corto": "Computadora / laptop / tablet",
+      "descripcion": "Porcentaje de hogares particulares que disponen de al menos una computadora, laptop o tablet en funcionamiento.",
+      "domain": "hogar",
+      "entity": "hogar",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "pc",
+        "laptop",
+        "tablet",
+        "equipamiento tecnológico",
+        "computadora en casa"
+      ],
+      "plain_explanation": "Mide qué porcentaje de hogares dispone de al menos una computadora, laptop o tablet operativa.",
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "Pregunta agrupada en 2017 (C3P29) vs. tres ítems separados en 2025 (PC, laptop, tableta).",
+      "score": null
+    },
+    {
+      "metric_id": "hog_internet",
+      "version": 1,
+      "nombre": "Hogares con acceso a Internet",
+      "nombre_corto": "Acceso a Internet",
+      "descripcion": "Porcentaje de hogares particulares que disponen de conexión a Internet (ítem único en 2017; fijo o móvil en 2025).",
+      "domain": "hogar",
+      "entity": "hogar",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "wifi",
+        "conexión a internet",
+        "brecha digital",
+        "conectividad",
+        "internet en el hogar"
+      ],
+      "plain_explanation": "Mide qué porcentaje de hogares tiene acceso a internet en casa.",
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "2017 recoge un ítem único (C3P213) y 2025 separa Internet fijo (S3_P4_13) e Internet móvil (S3_P4_14).",
+      "score": null
+    },
+    {
+      "metric_id": "hog_jefatura_femenina",
+      "version": 1,
+      "nombre": "Hogares con jefatura o responsabilidad femenina",
+      "nombre_corto": "Jefatura femenina",
+      "descripcion": "Porcentaje de hogares cuya persona declarada como jefe/jefa (2017) o responsable del hogar (2025) es mujer.",
+      "domain": "hogar",
+      "entity": "hogar",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "neutral",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "jefa de hogar",
+        "mujer jefa de familia",
+        "hogares liderados por mujeres"
+      ],
+      "plain_explanation": "Mide qué porcentaje de hogares tiene a una mujer reconocida como jefa o responsable del hogar.",
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "Cambio conceptual de Jefe/a del hogar (2017) a Persona responsable del hogar (2025).",
+      "score": null
+    },
+    {
+      "metric_id": "hog_propia_con_titulo",
+      "version": 1,
+      "nombre": "Hogares en vivienda propia con título de propiedad",
+      "nombre_corto": "Propia con título",
+      "descripcion": "Porcentaje de hogares que ocupan una vivienda propia totalmente pagada o por pagar con título de propiedad registrado.",
+      "domain": "hogar",
+      "entity": "hogar",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "título de propiedad",
+        "casa propia con título",
+        "formalización predial",
+        "cofopri",
+        "escritura pública"
+      ],
+      "plain_explanation": "Mide qué porcentaje de hogares vive en casa propia y cuenta con título de propiedad registrado.",
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "Traslado de pregunta de entidad Vivienda (C2P13 en 2017) a entidad Hogar (S3_P1 en 2025) y desdoblamiento de Cedida.",
+      "score": null
+    },
+    {
+      "metric_id": "hog_nbi4_inasistencia_escolar",
+      "version": 1,
+      "nombre": "Hogares con niños de 6 a 12 años que no asisten a la escuela (NBI 4)",
+      "nombre_corto": "Inasistencia escolar 6-12 (NBI 4)",
+      "descripcion": "Porcentaje de hogares particulares ocupados donde reside al menos un niño o niña de 6 a 12 años que no asiste a una institución educativa.",
+      "domain": "nbi",
+      "entity": "hogar",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "lower_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "niños que no van al colegio",
+        "deserción escolar primaria",
+        "nbi 4",
+        "niños fuera de la escuela"
+      ],
+      "plain_explanation": "Mide qué porcentaje de hogares tiene al menos una niña o niño de 6 a 12 años que no está asistiendo a la escuela.",
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Misma definición NBI 4 (hogar ocupado con al menos un menor de 6 a 12 años que no asiste).",
+      "score": null
+    },
+    {
+      "metric_id": "viv_hacinamiento",
+      "version": 1,
+      "nombre": "Viviendas ocupadas con hacinamiento (> 3.0 personas/habitación, NBI 2)",
+      "nombre_corto": "Hacinamiento (NBI 2)",
+      "descripcion": "Porcentaje de viviendas particulares ocupadas con personas presentes cuya razón entre residentes presentes y total de habitaciones supera 3.0 personas por habitación.",
+      "domain": "nbi",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "lower_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "casas sobrepobladas",
+        "mucha gente por cuarto",
+        "nbi 2",
+        "hacinamiento crítico"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas tiene más de 3 personas viviendo por cada habitación disponible.",
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "Ambas variables de habitaciones topan en 15; requiere armonizar definición de uso ocasional con presentes (S1_P16).",
+      "score": null
+    },
+    {
+      "metric_id": "viv_sin_desague_ningun_tipo",
+      "version": 1,
+      "nombre": "Viviendas sin desagüe de ningún tipo (NBI 3)",
+      "nombre_corto": "Sin desagüe (NBI 3)",
+      "descripcion": "Porcentaje de viviendas particulares ocupadas que eliminan excretas en río/acequia/canal (6) o campo abierto/aire libre (7), conforme al umbral oficial NBI 3 del INEI.",
+      "domain": "nbi",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "lower_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "sin baño",
+        "sin desagüe",
+        "excretas al aire libre",
+        "nbi 3",
+        "carencia crítica de saneamiento"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas no cuenta con ningún sistema de desagüe y elimina excretas en río, acequia o campo abierto.",
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "En 2025 la categoría 7 amplía ejemplos explícitos (campo abierto, chacra, río, acequia o similar) respecto a 2017.",
+      "score": null
+    },
+    {
+      "metric_id": "pob_autoidentificacion_indigena",
+      "version": 1,
+      "nombre": "Población (12 años a más) autoidentificada como indígena u originaria",
+      "nombre_corto": "Autoidentificación indígena",
+      "descripcion": "Porcentaje de población de 12 años a más que, por sus costumbres y antepasados, se siente o considera perteneciente a un pueblo indígena u originario (excluye NS/NR del denominador).",
+      "domain": "poblacion",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "neutral",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "pueblos indígenas",
+        "pueblos originarios",
+        "autoidentificación étnica",
+        "comunidades nativas o campesinas"
+      ],
+      "plain_explanation": "Mide qué porcentaje de personas de 12 años a más se identifica como parte de un pueblo indígena u originario por sus costumbres y antepasados.",
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "2025 despliega 53 pueblos indígenas u originarios individuales y recodifica las categorías de otras identidades.",
+      "score": null
+    },
+    {
+      "metric_id": "pob_lengua_materna_originaria",
+      "version": 1,
+      "nombre": "Población (3 años a más) con lengua materna indígena u originaria",
+      "nombre_corto": "Lengua materna originaria",
+      "descripcion": "Porcentaje de población de 3 años a más cuyo idioma o lengua aprendida en la niñez es quechua, aimara u otra lengua indígena u originaria (multirrespuesta en Censo 2025).",
+      "domain": "poblacion",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "neutral",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "quechua",
+        "aimara",
+        "lenguas indígenas",
+        "idioma originario",
+        "educación intercultural bilingüe"
+      ],
+      "plain_explanation": "Mide qué porcentaje de personas de 3 años a más aprendió en su niñez una lengua indígena u originaria (como quechua, aimara o lenguas amazónicas).",
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "En 2017 fue respuesta única (C5P11) y en 2025 es multirrespuesta binaria (S5_P16_1..54), captando bilingüismo infantil.",
+      "score": null
+    },
+    {
+      "metric_id": "pob_afiliada_sis",
+      "version": 1,
+      "nombre": "Población afiliada al Seguro Integral de Salud (SIS)",
+      "nombre_corto": "Afiliada al SIS",
+      "descripcion": "Porcentaje de población censada afiliada al Seguro Integral de Salud (incluye afiliación simultánea con otro seguro).",
+      "domain": "salud",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "seguro integral de salud",
+        "sis",
+        "seguro público gratuito",
+        "cobertura sis"
+      ],
+      "plain_explanation": "Mide qué porcentaje de la población está afiliada al Seguro Integral de Salud (SIS).",
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Pregunta multirrespuesta binaria idéntica para afiliación al SIS.",
+      "score": null
+    },
+    {
+      "metric_id": "pob_con_discapacidad",
+      "version": 1,
+      "nombre": "Población con discapacidad o dificultad funcional severa/total",
+      "nombre_corto": "Con discapacidad",
+      "descripcion": "Porcentaje de población censada con al menos una limitación permanente declarada (2017) o con mucha dificultad/incapacidad en al menos un dominio funcional WG (2025).",
+      "domain": "salud",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "neutral",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "personas con discapacidad",
+        "limitaciones permanentes",
+        "accesibilidad",
+        "conadis"
+      ],
+      "plain_explanation": "Mide qué porcentaje de la población tiene alguna limitación permanente o dificultad severa para ver, oír, caminar, comunicarse o valerse por sí misma.",
+      "comparabilidad": "no_comparable",
+      "crosswalk_motivo": "Ruptura total de instrumento entre Censo 2017 (6 preguntas dicotómicas C5P91..96/C5P97) y Censo 2025 (escala ordinal de 4 niveles del Grupo de Washington en 7 dominios).",
+      "score": null
+    },
+    {
+      "metric_id": "pob_sin_seguro_salud",
+      "version": 1,
+      "nombre": "Población sin ningún seguro de salud",
+      "nombre_corto": "Sin seguro de salud",
+      "descripcion": "Porcentaje de población censada que declara no estar afiliada a ningún seguro de salud (público o privado).",
+      "domain": "salud",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "lower_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "sin seguro médico",
+        "sin cobertura de salud",
+        "desprotegidos en salud",
+        "no tiene sis ni essalud"
+      ],
+      "plain_explanation": "Mide qué porcentaje de la población no cuenta con ningún seguro de salud, ni público (SIS, EsSalud) ni privado.",
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Indicador binario complementario equivalente en ambos censos.",
+      "score": null
+    },
+    {
+      "metric_id": "viv_agua_dentro_vivienda",
+      "version": 1,
+      "nombre": "Viviendas con agua por red pública dentro de la vivienda",
+      "nombre_corto": "Agua dentro de la vivienda",
+      "descripcion": "Porcentaje de viviendas particulares ocupadas con personas presentes conectadas a red pública con punto de agua dentro de la vivienda.",
+      "domain": "vivienda",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "agua dentro de casa",
+        "agua en el domicilio",
+        "caño dentro de la vivienda",
+        "agua intradomiciliaria"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas habitadas tiene el punto de agua por red pública dentro de la propia casa y no en un patio compartido o pilón externo.",
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "En 2017 se captura directamente en C2P6=1 y en 2025 requiere combinación S2_P5=1 y S2_P5_1_1=1.",
+      "score": null
+    },
+    {
+      "metric_id": "viv_agua_red_publica",
+      "version": 1,
+      "nombre": "Viviendas con agua por red pública",
+      "nombre_corto": "Agua por red pública",
+      "descripcion": "Porcentaje de viviendas particulares ocupadas con personas presentes cuyo abastecimiento principal de agua proviene de red pública (dentro o fuera de la vivienda).",
+      "domain": "vivienda",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "agua potable",
+        "agua entubada",
+        "caño",
+        "tubería de agua",
+        "acceso al agua"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas habitadas recibe agua por tubería de red pública, ya sea dentro de la casa o dentro del terreno o edificio.",
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "En 2017 la categoría Vecino (10) existía por separado y en 2025 pasa a Otro (7); además la subcategoría 2 cambia de edificación a lote/terreno.",
+      "score": null
+    },
+    {
+      "metric_id": "viv_agua_todos_dias",
+      "version": 1,
+      "nombre": "Viviendas con red pública y servicio de agua todos los días",
+      "nombre_corto": "Agua todos los días",
+      "descripcion": "Porcentaje de viviendas conectadas a red pública que cuentan con abastecimiento de agua los siete días de la semana.",
+      "domain": "vivienda",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "agua continua",
+        "agua diaria",
+        "agua 7 días",
+        "racionamiento de agua",
+        "cortes de agua"
+      ],
+      "plain_explanation": "Entre las viviendas que sí tienen agua por red pública, mide qué porcentaje recibe el servicio todos los días de la semana.",
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Pregunta equivalente sobre viviendas conectadas a red pública (1=Sí todos los días, 2=No).",
+      "score": null
+    },
+    {
+      "metric_id": "viv_electricidad_red_publica",
+      "version": 1,
+      "nombre": "Viviendas con alumbrado eléctrico por red pública",
+      "nombre_corto": "Electricidad por red pública",
+      "descripcion": "Porcentaje de viviendas particulares ocupadas con personas presentes que disponen de energía eléctrica mediante red pública.",
+      "domain": "vivienda",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "luz",
+        "luz eléctrica",
+        "energía eléctrica",
+        "alumbrado eléctrico",
+        "electrificación"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas habitadas cuenta con electricidad proveniente de la red pública.",
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "2017 pregunta de forma binaria (Sí/No por red pública) y 2025 desagrega fuentes alternativas (panel solar, generador, eólica) dentro de S2_P9.",
+      "score": null
+    },
+    {
+      "metric_id": "viv_improvisada_o_inadecuada",
+      "version": 1,
+      "nombre": "Viviendas particulares improvisadas, chozas o locales no destinados",
+      "nombre_corto": "Vivienda improvisada / inadecuada",
+      "descripcion": "Porcentaje de viviendas particulares clasificadas como choza/cabaña (5), vivienda improvisada (6) o local no destinado para habitación humana (7).",
+      "domain": "vivienda",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "lower_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "vivienda precaria",
+        "chozas",
+        "viviendas improvisadas",
+        "cuartos no destinados"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas corresponde a chozas, cabañas, viviendas improvisadas o locales no pensados para vivir.",
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Categorías 5, 6 y 7 sobre universo particular 1..8 son directamente equivalentes entre C2P1 y NS1P14P15.",
+      "score": null
+    },
+    {
+      "metric_id": "viv_paredes_ladrillo_cemento",
+      "version": 1,
+      "nombre": "Viviendas con paredes de ladrillo, cemento o piedra/cal",
+      "nombre_corto": "Paredes nobles",
+      "descripcion": "Porcentaje de viviendas particulares ocupadas con paredes exteriores predominantes de ladrillo, bloque de concreto o piedra/sillar con cal o cemento.",
+      "domain": "vivienda",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "paredes de ladrillo",
+        "material noble",
+        "construcción sólida",
+        "paredes de cemento"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas habitadas está construido con paredes exteriores de ladrillo, bloque de cemento o piedra con cemento.",
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "En 2025 se añade la categoría 10 (Drywall) al dominio de respuestas, manteniendo equivalentes los códigos 1 y 2.",
+      "score": null
+    },
+    {
+      "metric_id": "viv_piso_tierra",
+      "version": 1,
+      "nombre": "Viviendas con piso predominante de tierra",
+      "nombre_corto": "Piso de tierra",
+      "descripcion": "Porcentaje de viviendas particulares ocupadas cuyo material predominante en los pisos es tierra.",
+      "domain": "vivienda",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "lower_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "casas con piso de tierra",
+        "suelo de tierra",
+        "precariedad de piso",
+        "vivienda precaria"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas habitadas tiene piso de tierra en lugar de cemento, madera, loseta u otro material.",
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Mismo esquema de 7 categorías e idéntico código 6 (Tierra).",
+      "score": null
+    },
+    {
+      "metric_id": "viv_saneamiento_red_publica",
+      "version": 1,
+      "nombre": "Viviendas con servicio higiénico conectado a red pública",
+      "nombre_corto": "Desagüe por red pública",
+      "descripcion": "Porcentaje de viviendas particulares ocupadas con servicio higiénico conectado a red pública de desagüe (dentro de la vivienda o del lote/edificación).",
+      "domain": "vivienda",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "datasets_disponibles": [
+        "censo_2017",
+        "censo_2025"
+      ],
+      "sinonimos": [
+        "desagüe",
+        "alcantarillado",
+        "baño conectado",
+        "saneamiento básico",
+        "red de desagüe"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas habitadas tiene su baño o servicio higiénico conectado a la red pública de alcantarillado.",
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "La categoría 2 cambia de dentro de la edificación (2017) a dentro del lote o terreno (2025). En desagregaciones detalladas S2_P8 invierte los códigos 3 y 4 respecto a C2P10.",
+      "score": null
+    }
+  ],
+  "metric_details": {
+    "pob_adulta_mayor": {
+      "metric_id": "pob_adulta_mayor",
+      "version": 1,
+      "nombre": "Población adulta mayor (60 años y más)",
+      "nombre_corto": "Adulta mayor (60+)",
+      "descripcion": "Porcentaje de población censada de 60 años a más respecto del total de población con edad simple declarada.",
+      "domain": "demografia",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "neutral",
+      "nota_ids": [
+        "nota_valores_perdidos",
+        "nota_secreto_estadistico"
+      ],
+      "notas_markdown": {
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos.",
+        "nota_secreto_estadistico": "# Secreto Estadístico y Confidencialidad Territorial\n\nPara resguardar el secreto estadístico establecido por la Ley del Sistema Estadístico Nacional del Perú (D.L. 604) y prevenir la reidentificación de personas u hogares en unidades subdistritales (centros poblados, zonas o manzanas censales), GeoQuipu suprime cualquier celda cuyo denominador o conteo válido sea inferior a `GEOQUIPU_MIN_CELL` (por defecto `10`).\n\nCuando una celda se marca como `suppressed`:\n- No se muestran tasas, conteos exactos ni intervalos de confianza para esa unidad.\n- Si el denominador se ubica entre `GEOQUIPU_MIN_CELL` y `29` (`< 30`), se agrega además la bandera `low_reliability` como advertencia interpretativa de alta varianza muestral/binomial en área pequeña."
+      },
+      "sinonimos": [
+        "adultos mayores",
+        "tercera edad",
+        "ancianos",
+        "envejecimiento poblacional",
+        "población 60 años a más"
+      ],
+      "plain_explanation": "Mide qué porcentaje de la población tiene 60 años o más.",
+      "decision_use_cases": [
+        "Planificar demanda de servicios geriátricos, centros del adulto mayor y pensiones no contributivas.",
+        "Estimar envejecimiento relativo por distrito o departamento."
+      ],
+      "interpretation_warnings": [
+        "Porcentaje alto puede reflejar migración de jóvenes hacia otras ciudades además de mayor longevidad."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Población censada con edad declarada (C5P41 IS NOT NULL).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c5p41"
+          ],
+          "universe_sql": "c5p41 IS NOT NULL",
+          "numerator_sql": "c5p41 >= 60",
+          "denominator_sql": "c5p41 IS NOT NULL"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Población censada con edad declarada (S5_P3 IS NOT NULL).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s5_p3"
+          ],
+          "universe_sql": "s5_p3 IS NOT NULL",
+          "numerator_sql": "s5_p3 >= 60",
+          "denominator_sql": "s5_p3 IS NOT NULL"
+        }
+      ],
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Edad simple equivalente en ambos censos (60 años a más).",
+      "advertencia_comparabilidad": null
+    },
+    "pob_con_dni": {
+      "metric_id": "pob_con_dni",
+      "version": 1,
+      "nombre": "Población que posee DNI",
+      "nombre_corto": "Población con DNI",
+      "descripcion": "Porcentaje de población censada que declara contar con Documento Nacional de Identidad (DNI).",
+      "domain": "demografia",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "nota_ids": [
+        "nota_valores_perdidos",
+        "nota_censo_2025_rupturas"
+      ],
+      "notas_markdown": {
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos.",
+        "nota_censo_2025_rupturas": "# Rupturas Instrumentales y Cambios de Cuestionario en Censo 2025\n\nEl Censo 2025 (`CPV2025DI`) introduce cambios estructurales frente al Censo 2017 (`CPV2017DI`) que impiden o condicionan la comparación directa:\n1. **Discapacidad (`pob_con_discapacidad`):** paso de 6 preguntas dicotómicas en 2017 a 7 dominios ordinales de 4 niveles del Grupo de Washington en 2025 (`no_comparable`).\n2. **Lengua materna (`pob_lengua_materna_originaria`):** paso de respuesta única (`C5P11`, 2017) a multirrespuesta binaria (`S5_P16_1..54`, 2025), capturando crianza bilingüe (`homologada`).\n3. **Tenencia y servicios (`C2P13→S3_P1`, `S2_P8`, `S2_P9`):** traslado de tenencia de Vivienda a Hogar, inversión de códigos `3↔4` en `S2_P8` (letrina/pozo séptico) y desagregación de energía alternativa (`homologada`).\n4. **Empleo / PEA:** el diccionario público `CPV2025DI` no incluye variables de condición de actividad ni ocupación (`S5_P17..P24`)."
+      },
+      "sinonimos": [
+        "documento de identidad",
+        "indocumentados",
+        "cobertura dni",
+        "reniec"
+      ],
+      "plain_explanation": "Mide qué porcentaje de la población declara contar con Documento Nacional de Identidad (DNI).",
+      "decision_use_cases": [
+        "Focalizar campañas itinerantes de identificación civil para acceso a salud, bonos o matrícula."
+      ],
+      "interpretation_warnings": [
+        "La población restante puede incluir recién nacidos en trámite o ciudadanos extranjeros con otro documento."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Población censada con respuesta válida en C5P10A (1..5).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c5p10a"
+          ],
+          "universe_sql": "c5p10a IS NOT NULL",
+          "numerator_sql": "c5p10a = 5",
+          "denominator_sql": "c5p10a IN (1, 2, 3, 4, 5)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Población censada con respuesta válida en S5_P9_DNI_N (0 o 1).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s5_p9_dni_n"
+          ],
+          "universe_sql": "s5_p9_dni_n IS NOT NULL",
+          "numerator_sql": "s5_p9_dni_n = 1",
+          "denominator_sql": "s5_p9_dni_n IN (0, 1)"
+        }
+      ],
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "Cambio de pregunta única multicategoría (C5P10A) en 2017 a filtro binario dedicado (S5_P9_DNI_N) en 2025.",
+      "advertencia_comparabilidad": "Comparación homologada por reestructuración del módulo de documentación de identidad en Censo 2025."
+    },
+    "pob_migrante_reciente_5anios": {
+      "metric_id": "pob_migrante_reciente_5anios",
+      "version": 1,
+      "nombre": "Población (5 años a más) residente en otro distrito o país hace 5 años",
+      "nombre_corto": "Migrante reciente (5 años)",
+      "descripcion": "Porcentaje de población de 5 años a más que residía en otro distrito o en otro país cinco años antes de la fecha censal.",
+      "domain": "demografia",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "neutral",
+      "nota_ids": [
+        "nota_valores_perdidos",
+        "nota_lima_26_27"
+      ],
+      "notas_markdown": {
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos.",
+        "nota_lima_26_27": "# Codificación Especial de Lima en Censo 2025 (CCDD 26 y 27)\n\nEn los tabulados y cartografía de `censo_2025`, el INEI separa el ámbito departamental `15` (Lima) en dos códigos operativos `CCDD`:\n- `26`: Lima Provincias (Región Lima, provincias `1502`–`1510`).\n- `27`: Lima Metropolitana (provincia `1501` — 43 distritos).\n\nAmbos ámbitos conservan sus códigos `UBIGEO` distritales `15xxxx` intactos. En la armonización intercensal `2017 ↔ 2025` y en las agregaciones departamentales estándar (`dpto:15`), `packages/harmonization` unifica automáticamente `26` y `27` hacia el departamento `15`."
+      },
+      "sinonimos": [
+        "migración reciente",
+        "recién llegados",
+        "población que se mudó",
+        "inmigrantes en el distrito"
+      ],
+      "plain_explanation": "Mide qué porcentaje de residentes de 5 años a más vivía en otro distrito o en otro país hace cinco años.",
+      "decision_use_cases": [
+        "Detectar distritos receptores de nueva población que requieren ampliar colegios, transporte y servicios públicos.",
+        "Analizar crecimiento urbano por atracción residencial o laboral."
+      ],
+      "interpretation_warnings": [
+        "Captura solo a quienes llegaron de otro distrito y permanecen al censo; no refleja movimientos de salida del distrito."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Población de 5 años a más con residencia declarada hace 5 años (C5P6 en 2 o 3).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c5p41",
+            "c5p6"
+          ],
+          "universe_sql": "c5p41 >= 5",
+          "numerator_sql": "c5p6 = 3",
+          "denominator_sql": "c5p6 IN (2, 3)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Población de 5 años a más con residencia declarada hace 5 años (S5_P5 en 1, 2 o 3).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s5_p3",
+            "s5_p5"
+          ],
+          "universe_sql": "s5_p3 >= 5",
+          "numerator_sql": "s5_p5 IN (2, 3)",
+          "denominator_sql": "s5_p5 IN (1, 2, 3)"
+        }
+      ],
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "2025 separa migración de otro distrito y otro país, y requiere fronteras distritales armonizadas ante los 19 distritos nuevos.",
+      "advertencia_comparabilidad": "Comparación homologada; en escala distrital la creación de 19 distritos altera la referencia de residencia hace 5 años."
+    },
+    "pob_razon_dependencia_demografica": {
+      "metric_id": "pob_razon_dependencia_demografica",
+      "version": 1,
+      "nombre": "Razón de dependencia demográfica",
+      "nombre_corto": "Dependencia demográfica",
+      "descripcion": "Cociente entre la población en edades teóricamente dependientes (0-14 y 65+ años) y la población en edad activa (15-64 años).",
+      "domain": "demografia",
+      "entity": "persona",
+      "type": "ratio",
+      "unit": "ratio",
+      "display_multiplier": 1.0,
+      "polarity": "neutral",
+      "nota_ids": [
+        "nota_valores_perdidos",
+        "nota_secreto_estadistico"
+      ],
+      "notas_markdown": {
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos.",
+        "nota_secreto_estadistico": "# Secreto Estadístico y Confidencialidad Territorial\n\nPara resguardar el secreto estadístico establecido por la Ley del Sistema Estadístico Nacional del Perú (D.L. 604) y prevenir la reidentificación de personas u hogares en unidades subdistritales (centros poblados, zonas o manzanas censales), GeoQuipu suprime cualquier celda cuyo denominador o conteo válido sea inferior a `GEOQUIPU_MIN_CELL` (por defecto `10`).\n\nCuando una celda se marca como `suppressed`:\n- No se muestran tasas, conteos exactos ni intervalos de confianza para esa unidad.\n- Si el denominador se ubica entre `GEOQUIPU_MIN_CELL` y `29` (`< 30`), se agrega además la bandera `low_reliability` como advertencia interpretativa de alta varianza muestral/binomial en área pequeña."
+      },
+      "sinonimos": [
+        "carga demográfica",
+        "dependientes vs población activa",
+        "relación niños y mayores sobre trabajadores"
+      ],
+      "plain_explanation": "Indica cuántas personas menores de 15 años o de 65 años a más hay por cada persona en edad activa (15 a 64 años).",
+      "decision_use_cases": [
+        "Evaluar presión demográfica sobre servicios escolares, de cuidado y salud frente a la fuerza laboral potencial."
+      ],
+      "interpretation_warnings": [
+        "Es una razón demográfica por edad, no mide quién trabaja ni quién genera ingresos realmente."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Población censada con edad simple declarada (C5P41 IS NOT NULL).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c5p41"
+          ],
+          "universe_sql": "c5p41 IS NOT NULL",
+          "numerator_sql": "(c5p41 < 15 OR c5p41 >= 65)",
+          "denominator_sql": "c5p41 BETWEEN 15 AND 64"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Población censada con edad simple declarada (S5_P3 IS NOT NULL).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s5_p3"
+          ],
+          "universe_sql": "s5_p3 IS NOT NULL",
+          "numerator_sql": "(s5_p3 < 15 OR s5_p3 >= 65)",
+          "denominator_sql": "s5_p3 BETWEEN 15 AND 64"
+        }
+      ],
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Mismo cociente etario (0-14 y 65+ sobre 15-64) calculado con edad simple.",
+      "advertencia_comparabilidad": null
+    },
+    "pob_analfabetismo_15mas": {
+      "metric_id": "pob_analfabetismo_15mas",
+      "version": 1,
+      "nombre": "Tasa de analfabetismo (15 años a más)",
+      "nombre_corto": "Analfabetismo (15+)",
+      "descripcion": "Porcentaje de población de 15 años a más que declara no saber leer ni escribir.",
+      "domain": "educacion",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "lower_is_better",
+      "nota_ids": [
+        "nota_valores_perdidos",
+        "nota_secreto_estadistico"
+      ],
+      "notas_markdown": {
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos.",
+        "nota_secreto_estadistico": "# Secreto Estadístico y Confidencialidad Territorial\n\nPara resguardar el secreto estadístico establecido por la Ley del Sistema Estadístico Nacional del Perú (D.L. 604) y prevenir la reidentificación de personas u hogares en unidades subdistritales (centros poblados, zonas o manzanas censales), GeoQuipu suprime cualquier celda cuyo denominador o conteo válido sea inferior a `GEOQUIPU_MIN_CELL` (por defecto `10`).\n\nCuando una celda se marca como `suppressed`:\n- No se muestran tasas, conteos exactos ni intervalos de confianza para esa unidad.\n- Si el denominador se ubica entre `GEOQUIPU_MIN_CELL` y `29` (`< 30`), se agrega además la bandera `low_reliability` como advertencia interpretativa de alta varianza muestral/binomial en área pequeña."
+      },
+      "sinonimos": [
+        "analfabetos",
+        "no saber leer ni escribir",
+        "alfabetización",
+        "lectura y escritura"
+      ],
+      "plain_explanation": "Mide qué porcentaje de personas de 15 años a más declara no saber leer ni escribir.",
+      "decision_use_cases": [
+        "Focalizar programas de alfabetización y educación básica alternativa para jóvenes y adultos.",
+        "Estimar barreras para comprender información escrita o trámites digitales."
+      ],
+      "interpretation_warnings": [
+        "En el Censo 2025 se asume automáticamente que saben leer quienes aprobaron secundaria o educación superior."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Población de 15 años a más con respuesta válida en C5P12 (1 o 2).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c5p41",
+            "c5p12"
+          ],
+          "universe_sql": "c5p41 >= 15",
+          "numerator_sql": "c5p12 = 2",
+          "denominator_sql": "c5p12 IN (1, 2)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Población de 15 años a más con indicador oficial recodificado P14LEER (1 o 2; S5_P14 imputada para Secundaria o superior).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s5_p3",
+            "p14leer"
+          ],
+          "universe_sql": "s5_p3 >= 15",
+          "numerator_sql": "p14leer = 2",
+          "denominator_sql": "p14leer IN (1, 2)"
+        }
+      ],
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Mismo universo etario (15+) y categorías binarias idénticas de lectura/escritura.",
+      "advertencia_comparabilidad": null
+    },
+    "pob_asistencia_escolar_6a16": {
+      "metric_id": "pob_asistencia_escolar_6a16",
+      "version": 1,
+      "nombre": "Tasa de asistencia escolar (6 a 16 años)",
+      "nombre_corto": "Asistencia escolar (6-16)",
+      "descripcion": "Porcentaje de niñas, niños y adolescentes de 6 a 16 años que asisten actualmente a un centro o institución educativa.",
+      "domain": "educacion",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "nota_ids": [
+        "nota_valores_perdidos",
+        "nota_secreto_estadistico"
+      ],
+      "notas_markdown": {
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos.",
+        "nota_secreto_estadistico": "# Secreto Estadístico y Confidencialidad Territorial\n\nPara resguardar el secreto estadístico establecido por la Ley del Sistema Estadístico Nacional del Perú (D.L. 604) y prevenir la reidentificación de personas u hogares en unidades subdistritales (centros poblados, zonas o manzanas censales), GeoQuipu suprime cualquier celda cuyo denominador o conteo válido sea inferior a `GEOQUIPU_MIN_CELL` (por defecto `10`).\n\nCuando una celda se marca como `suppressed`:\n- No se muestran tasas, conteos exactos ni intervalos de confianza para esa unidad.\n- Si el denominador se ubica entre `GEOQUIPU_MIN_CELL` y `29` (`< 30`), se agrega además la bandera `low_reliability` como advertencia interpretativa de alta varianza muestral/binomial en área pequeña."
+      },
+      "sinonimos": [
+        "colegio",
+        "escuela",
+        "estudiantes escolares",
+        "matrícula escolar",
+        "niños en el colegio"
+      ],
+      "plain_explanation": "Mide qué porcentaje de niñas, niños y adolescentes de 6 a 16 años asiste actualmente a una escuela o colegio.",
+      "decision_use_cases": [
+        "Identificar distritos con deserción o falta de cobertura en primaria y secundaria.",
+        "Planificar infraestructura escolar y rutas de transporte estudiantil."
+      ],
+      "interpretation_warnings": [
+        "Mide asistencia escolar declarada, no aprendizaje ni si el estudiante está en el grado correspondiente a su edad."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Población de 6 a 16 años con respuesta válida en C5P14 (1 o 2).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c5p41",
+            "c5p14"
+          ],
+          "universe_sql": "c5p41 BETWEEN 6 AND 16",
+          "numerator_sql": "c5p14 = 1",
+          "denominator_sql": "c5p14 IN (1, 2)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Población de 6 a 16 años con respuesta válida en S5_P11 (1 o 2).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s5_p3",
+            "s5_p11"
+          ],
+          "universe_sql": "s5_p3 BETWEEN 6 AND 16",
+          "numerator_sql": "s5_p11 = 1",
+          "denominator_sql": "s5_p11 IN (1, 2)"
+        }
+      ],
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Mismo fraseo, universo etario (6 a 16 años) y categorías equivalentes.",
+      "advertencia_comparabilidad": null
+    },
+    "pob_educacion_superior_25mas": {
+      "metric_id": "pob_educacion_superior_25mas",
+      "version": 1,
+      "nombre": "Población de 25 años a más con educación superior completa",
+      "nombre_corto": "Superior completa (25+)",
+      "descripcion": "Porcentaje de población de 25 años a más cuyo último nivel aprobado es educación superior no universitaria completa, universitaria completa o posgrado.",
+      "domain": "educacion",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "nota_ids": [
+        "nota_valores_perdidos",
+        "nota_censo_2025_rupturas"
+      ],
+      "notas_markdown": {
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos.",
+        "nota_censo_2025_rupturas": "# Rupturas Instrumentales y Cambios de Cuestionario en Censo 2025\n\nEl Censo 2025 (`CPV2025DI`) introduce cambios estructurales frente al Censo 2017 (`CPV2017DI`) que impiden o condicionan la comparación directa:\n1. **Discapacidad (`pob_con_discapacidad`):** paso de 6 preguntas dicotómicas en 2017 a 7 dominios ordinales de 4 niveles del Grupo de Washington en 2025 (`no_comparable`).\n2. **Lengua materna (`pob_lengua_materna_originaria`):** paso de respuesta única (`C5P11`, 2017) a multirrespuesta binaria (`S5_P16_1..54`, 2025), capturando crianza bilingüe (`homologada`).\n3. **Tenencia y servicios (`C2P13→S3_P1`, `S2_P8`, `S2_P9`):** traslado de tenencia de Vivienda a Hogar, inversión de códigos `3↔4` en `S2_P8` (letrina/pozo séptico) y desagregación de energía alternativa (`homologada`).\n4. **Empleo / PEA:** el diccionario público `CPV2025DI` no incluye variables de condición de actividad ni ocupación (`S5_P17..P24`)."
+      },
+      "sinonimos": [
+        "universitarios",
+        "profesionales",
+        "instituto superior",
+        "posgrado",
+        "capital humano"
+      ],
+      "plain_explanation": "Mide qué porcentaje de adultos de 25 años a más completó estudios superiores en instituto técnico, universidad o posgrado.",
+      "decision_use_cases": [
+        "Evaluar disponibilidad de talento profesional y técnico en distritos y regiones.",
+        "Analizar brechas de acceso a educación superior territorial."
+      ],
+      "interpretation_warnings": [
+        "En 2025 las categorías de posgrado están más desagregadas, por lo que la comparación 2017-2025 es homologada."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Población de 25 años a más con nivel educativo declarado en C5P13NIV (1..10).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c5p41",
+            "c5p13niv"
+          ],
+          "universe_sql": "c5p41 >= 25",
+          "numerator_sql": "c5p13niv IN (7, 9, 10)",
+          "denominator_sql": "c5p13niv IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Población de 25 años a más con nivel educativo declarado en S5_P13 (1..13).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s5_p3",
+            "s5_p13"
+          ],
+          "universe_sql": "s5_p3 >= 25",
+          "numerator_sql": "s5_p13 IN (7, 9, 10, 11, 12, 13)",
+          "denominator_sql": "s5_p13 IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13)"
+        }
+      ],
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "En 2025 se desagrega posgrado (maestría/doctorado incompleto y completo en códigos 10..13 vs. 10 en 2017).",
+      "advertencia_comparabilidad": "Comparación homologada; en 2025 el posgrado se desglosa entre niveles incompletos y completos."
+    },
+    "hog_alquilada": {
+      "metric_id": "hog_alquilada",
+      "version": 1,
+      "nombre": "Hogares en vivienda alquilada",
+      "nombre_corto": "Vivienda alquilada",
+      "descripcion": "Porcentaje de hogares particulares ocupados cuya forma de tenencia de la vivienda es alquilada.",
+      "domain": "hogar",
+      "entity": "hogar",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "neutral",
+      "nota_ids": [
+        "nota_universo_vivienda",
+        "nota_censo_2025_rupturas"
+      ],
+      "notas_markdown": {
+        "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+        "nota_censo_2025_rupturas": "# Rupturas Instrumentales y Cambios de Cuestionario en Censo 2025\n\nEl Censo 2025 (`CPV2025DI`) introduce cambios estructurales frente al Censo 2017 (`CPV2017DI`) que impiden o condicionan la comparación directa:\n1. **Discapacidad (`pob_con_discapacidad`):** paso de 6 preguntas dicotómicas en 2017 a 7 dominios ordinales de 4 niveles del Grupo de Washington en 2025 (`no_comparable`).\n2. **Lengua materna (`pob_lengua_materna_originaria`):** paso de respuesta única (`C5P11`, 2017) a multirrespuesta binaria (`S5_P16_1..54`, 2025), capturando crianza bilingüe (`homologada`).\n3. **Tenencia y servicios (`C2P13→S3_P1`, `S2_P8`, `S2_P9`):** traslado de tenencia de Vivienda a Hogar, inversión de códigos `3↔4` en `S2_P8` (letrina/pozo séptico) y desagregación de energía alternativa (`homologada`).\n4. **Empleo / PEA:** el diccionario público `CPV2025DI` no incluye variables de condición de actividad ni ocupación (`S5_P17..P24`)."
+      },
+      "sinonimos": [
+        "alquiler",
+        "inquilinos",
+        "hogares que alquilan",
+        "renta de vivienda"
+      ],
+      "plain_explanation": "Mide qué porcentaje de hogares vive en una vivienda alquilada.",
+      "decision_use_cases": [
+        "Analizar dinamismo de mercado inmobiliario de alquiler o demanda residencial en distritos.",
+        "Entender rotación poblacional en zonas urbanas y universitarias."
+      ],
+      "interpretation_warnings": [
+        "Un porcentaje alto no es positivo ni negativo por sí mismo; depende del contexto urbano y de ingresos."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Hogares en viviendas particulares ocupadas con respuesta válida en C2P13 (heredada en hogares_flat).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "c2p13 = 1",
+          "denominator_sql": "c2p13 IN (1, 2, 3, 4, 5)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Hogares en viviendas particulares ocupadas con respuesta válida en S3_P1.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s3_p1"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "s3_p1 = 1",
+          "denominator_sql": "s3_p1 IN (1, 2, 3, 4, 5, 6)"
+        }
+      ],
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "Mismo código 1 (Alquilada), con traslado de entidad Vivienda (2017) a Hogar (2025).",
+      "advertencia_comparabilidad": "Comparación homologada por cambio de unidad de registro de Vivienda (2017) a Hogar (2025)."
+    },
+    "hog_combustible_limpio_exclusivo": {
+      "metric_id": "hog_combustible_limpio_exclusivo",
+      "version": 1,
+      "nombre": "Hogares que cocinan exclusivamente con energía limpia",
+      "nombre_corto": "Cocina con energía limpia exclusiva",
+      "descripcion": "Porcentaje de hogares que preparan alimentos usando exclusivamente electricidad, gas GLP o gas natural (ODS 7.1.2).",
+      "domain": "hogar",
+      "entity": "hogar",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "nota_ids": [
+        "nota_universo_vivienda",
+        "nota_valores_perdidos"
+      ],
+      "notas_markdown": {
+        "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos."
+      },
+      "sinonimos": [
+        "cocinar con gas",
+        "glp",
+        "gas natural",
+        "energía limpia para cocinar",
+        "cocina eléctrica"
+      ],
+      "plain_explanation": "Mide qué porcentaje de hogares que cocinan usa únicamente gas (balón o red natural) o electricidad, sin leña ni carbón.",
+      "decision_use_cases": [
+        "Monitorear transición energética residencial y meta ODS 7.1.2.",
+        "Identificar distritos donde la sustitución de leña por gas aún es parcial."
+      ],
+      "interpretation_warnings": [
+        "Excluye hogares que combinan gas con leña."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Hogares que sí cocinan en el hogar (C3P18 = 0).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c3p11",
+            "c3p12",
+            "c3p13",
+            "c3p14",
+            "c3p15",
+            "c3p16",
+            "c3p17",
+            "c3p18"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "(c3p11 = 1 OR c3p12 = 1 OR c3p13 = 1) AND COALESCE(c3p14, 0) = 0 AND COALESCE(c3p15, 0) = 0 AND COALESCE(c3p16, 0) = 0 AND COALESCE(c3p17, 0) = 0",
+          "denominator_sql": "c3p18 = 0"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Hogares que sí cocinan en el hogar (S3_P3_8 = 0).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s3_p3_1",
+            "s3_p3_2",
+            "s3_p3_3",
+            "s3_p3_4",
+            "s3_p3_5",
+            "s3_p3_6",
+            "s3_p3_7",
+            "s3_p3_8"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "(s3_p3_1 = 1 OR s3_p3_3 = 1 OR s3_p3_4 = 1) AND COALESCE(s3_p3_2, 0) = 0 AND COALESCE(s3_p3_5, 0) = 0 AND COALESCE(s3_p3_6, 0) = 0 AND COALESCE(s3_p3_7, 0) = 0",
+          "denominator_sql": "s3_p3_8 = 0"
+        }
+      ],
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Indicador ODS 7.1.2 equivalente sobre exclusividad de electricidad, GLP o gas natural en hogares que cocinan.",
+      "advertencia_comparabilidad": null
+    },
+    "hog_combustible_solido_cocina": {
+      "metric_id": "hog_combustible_solido_cocina",
+      "version": 1,
+      "nombre": "Hogares que cocinan con combustible sólido (leña, carbón, bosta u otros)",
+      "nombre_corto": "Cocina con combustible sólido",
+      "descripcion": "Porcentaje de hogares que preparan alimentos y declaran usar carbón, leña, bosta/estiércol u otros residuos agrícolas como combustible.",
+      "domain": "hogar",
+      "entity": "hogar",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "lower_is_better",
+      "nota_ids": [
+        "nota_universo_vivienda",
+        "nota_valores_perdidos"
+      ],
+      "notas_markdown": {
+        "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos."
+      },
+      "sinonimos": [
+        "cocinar con leña",
+        "carbón",
+        "bosta",
+        "humo en cocina",
+        "combustible contaminante"
+      ],
+      "plain_explanation": "Mide qué porcentaje de los hogares que cocinan utiliza leña, carbón, bosta o residuos agrícolas.",
+      "decision_use_cases": [
+        "Focalizar programas de cocinas mejoradas y vales de gas (FISE).",
+        "Identificar riesgo de enfermedades respiratorias por humo dentro del hogar."
+      ],
+      "interpretation_warnings": [
+        "Un hogar puede usar leña junto con gas; este indicador capta a todos los que usan algún combustible sólido."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Hogares que sí cocinan en el hogar (C3P18 = 0).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c3p14",
+            "c3p15",
+            "c3p16",
+            "c3p17",
+            "c3p18"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "(c3p14 = 1 OR c3p15 = 1 OR c3p16 = 1 OR c3p17 = 1)",
+          "denominator_sql": "c3p18 = 0"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Hogares que sí cocinan en el hogar (S3_P3_8 = 0).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s3_p3_2",
+            "s3_p3_5",
+            "s3_p3_6",
+            "s3_p3_7",
+            "s3_p3_8"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "(s3_p3_2 = 1 OR s3_p3_5 = 1 OR s3_p3_6 = 1 OR s3_p3_7 = 1)",
+          "denominator_sql": "s3_p3_8 = 0"
+        }
+      ],
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Esquema binario multirrespuesta equivalente en entidad Hogar sobre universo que sí cocina.",
+      "advertencia_comparabilidad": null
+    },
+    "hog_computadora_o_tablet": {
+      "metric_id": "hog_computadora_o_tablet",
+      "version": 1,
+      "nombre": "Hogares con computadora, laptop o tablet",
+      "nombre_corto": "Computadora / laptop / tablet",
+      "descripcion": "Porcentaje de hogares particulares que disponen de al menos una computadora, laptop o tablet en funcionamiento.",
+      "domain": "hogar",
+      "entity": "hogar",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "nota_ids": [
+        "nota_universo_vivienda",
+        "nota_censo_2025_rupturas"
+      ],
+      "notas_markdown": {
+        "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+        "nota_censo_2025_rupturas": "# Rupturas Instrumentales y Cambios de Cuestionario en Censo 2025\n\nEl Censo 2025 (`CPV2025DI`) introduce cambios estructurales frente al Censo 2017 (`CPV2017DI`) que impiden o condicionan la comparación directa:\n1. **Discapacidad (`pob_con_discapacidad`):** paso de 6 preguntas dicotómicas en 2017 a 7 dominios ordinales de 4 niveles del Grupo de Washington en 2025 (`no_comparable`).\n2. **Lengua materna (`pob_lengua_materna_originaria`):** paso de respuesta única (`C5P11`, 2017) a multirrespuesta binaria (`S5_P16_1..54`, 2025), capturando crianza bilingüe (`homologada`).\n3. **Tenencia y servicios (`C2P13→S3_P1`, `S2_P8`, `S2_P9`):** traslado de tenencia de Vivienda a Hogar, inversión de códigos `3↔4` en `S2_P8` (letrina/pozo séptico) y desagregación de energía alternativa (`homologada`).\n4. **Empleo / PEA:** el diccionario público `CPV2025DI` no incluye variables de condición de actividad ni ocupación (`S5_P17..P24`)."
+      },
+      "sinonimos": [
+        "pc",
+        "laptop",
+        "tablet",
+        "equipamiento tecnológico",
+        "computadora en casa"
+      ],
+      "plain_explanation": "Mide qué porcentaje de hogares dispone de al menos una computadora, laptop o tablet operativa.",
+      "decision_use_cases": [
+        "Estimar disponibilidad de equipos para estudio remoto, capacitación técnica o servicios digitales.",
+        "Complementar el análisis de conectividad a internet."
+      ],
+      "interpretation_warnings": [
+        "No incluye teléfonos celulares; en 2025 desagrega PC, laptop y tablet en preguntas separadas."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Hogares con respuesta válida en C3P29.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c3p29"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "c3p29 = 1",
+          "denominator_sql": "c3p29 IN (1, 2)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Hogares con respuesta válida en S3_P4_8, S3_P4_9 o S3_P4_10.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s3_p4_8",
+            "s3_p4_9",
+            "s3_p4_10"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "(s3_p4_8 = 1 OR s3_p4_9 = 1 OR s3_p4_10 = 1)",
+          "denominator_sql": "(s3_p4_8 IN (1, 2) OR s3_p4_9 IN (1, 2) OR s3_p4_10 IN (1, 2))"
+        }
+      ],
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "Pregunta agrupada en 2017 (C3P29) vs. tres ítems separados en 2025 (PC, laptop, tableta).",
+      "advertencia_comparabilidad": "Comparación homologada por desagregación en tres preguntas independientes en el Censo 2025."
+    },
+    "hog_internet": {
+      "metric_id": "hog_internet",
+      "version": 1,
+      "nombre": "Hogares con acceso a Internet",
+      "nombre_corto": "Acceso a Internet",
+      "descripcion": "Porcentaje de hogares particulares que disponen de conexión a Internet (ítem único en 2017; fijo o móvil en 2025).",
+      "domain": "hogar",
+      "entity": "hogar",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "nota_ids": [
+        "nota_universo_vivienda",
+        "nota_censo_2025_rupturas"
+      ],
+      "notas_markdown": {
+        "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+        "nota_censo_2025_rupturas": "# Rupturas Instrumentales y Cambios de Cuestionario en Censo 2025\n\nEl Censo 2025 (`CPV2025DI`) introduce cambios estructurales frente al Censo 2017 (`CPV2017DI`) que impiden o condicionan la comparación directa:\n1. **Discapacidad (`pob_con_discapacidad`):** paso de 6 preguntas dicotómicas en 2017 a 7 dominios ordinales de 4 niveles del Grupo de Washington en 2025 (`no_comparable`).\n2. **Lengua materna (`pob_lengua_materna_originaria`):** paso de respuesta única (`C5P11`, 2017) a multirrespuesta binaria (`S5_P16_1..54`, 2025), capturando crianza bilingüe (`homologada`).\n3. **Tenencia y servicios (`C2P13→S3_P1`, `S2_P8`, `S2_P9`):** traslado de tenencia de Vivienda a Hogar, inversión de códigos `3↔4` en `S2_P8` (letrina/pozo séptico) y desagregación de energía alternativa (`homologada`).\n4. **Empleo / PEA:** el diccionario público `CPV2025DI` no incluye variables de condición de actividad ni ocupación (`S5_P17..P24`)."
+      },
+      "sinonimos": [
+        "wifi",
+        "conexión a internet",
+        "brecha digital",
+        "conectividad",
+        "internet en el hogar"
+      ],
+      "plain_explanation": "Mide qué porcentaje de hogares tiene acceso a internet en casa.",
+      "decision_use_cases": [
+        "Evaluar conectividad para educación digital, telemedicina o comercio electrónico local.",
+        "Identificar brechas digitales entre áreas urbanas y rurales."
+      ],
+      "interpretation_warnings": [
+        "En 2017 fue una sola pregunta general y en 2025 separa internet fijo y móvil, por lo que su comparación requiere cautela."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Hogares con respuesta válida en C3P213 (1=Sí, 2=No).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c3p213"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "c3p213 = 1",
+          "denominator_sql": "c3p213 IN (1, 2)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Hogares con respuesta válida en S3_P4_13 o S3_P4_14.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s3_p4_13",
+            "s3_p4_14"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "(s3_p4_13 = 1 OR s3_p4_14 = 1)",
+          "denominator_sql": "(s3_p4_13 IN (1, 2) OR s3_p4_14 IN (1, 2))"
+        }
+      ],
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "2017 recoge un ítem único (C3P213) y 2025 separa Internet fijo (S3_P4_13) e Internet móvil (S3_P4_14).",
+      "advertencia_comparabilidad": "Comparación homologada; la separación entre Internet fijo y móvil en 2025 tiende a capturar mayor conectividad móvil."
+    },
+    "hog_jefatura_femenina": {
+      "metric_id": "hog_jefatura_femenina",
+      "version": 1,
+      "nombre": "Hogares con jefatura o responsabilidad femenina",
+      "nombre_corto": "Jefatura femenina",
+      "descripcion": "Porcentaje de hogares cuya persona declarada como jefe/jefa (2017) o responsable del hogar (2025) es mujer.",
+      "domain": "hogar",
+      "entity": "hogar",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "neutral",
+      "nota_ids": [
+        "nota_universo_vivienda",
+        "nota_censo_2025_rupturas"
+      ],
+      "notas_markdown": {
+        "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+        "nota_censo_2025_rupturas": "# Rupturas Instrumentales y Cambios de Cuestionario en Censo 2025\n\nEl Censo 2025 (`CPV2025DI`) introduce cambios estructurales frente al Censo 2017 (`CPV2017DI`) que impiden o condicionan la comparación directa:\n1. **Discapacidad (`pob_con_discapacidad`):** paso de 6 preguntas dicotómicas en 2017 a 7 dominios ordinales de 4 niveles del Grupo de Washington en 2025 (`no_comparable`).\n2. **Lengua materna (`pob_lengua_materna_originaria`):** paso de respuesta única (`C5P11`, 2017) a multirrespuesta binaria (`S5_P16_1..54`, 2025), capturando crianza bilingüe (`homologada`).\n3. **Tenencia y servicios (`C2P13→S3_P1`, `S2_P8`, `S2_P9`):** traslado de tenencia de Vivienda a Hogar, inversión de códigos `3↔4` en `S2_P8` (letrina/pozo séptico) y desagregación de energía alternativa (`homologada`).\n4. **Empleo / PEA:** el diccionario público `CPV2025DI` no incluye variables de condición de actividad ni ocupación (`S5_P17..P24`)."
+      },
+      "sinonimos": [
+        "jefa de hogar",
+        "mujer jefa de familia",
+        "hogares liderados por mujeres"
+      ],
+      "plain_explanation": "Mide qué porcentaje de hogares tiene a una mujer reconocida como jefa o responsable del hogar.",
+      "decision_use_cases": [
+        "Diseñar programas sociales, de cuidado o emprendimiento dirigidos a hogares con liderazgo femenino."
+      ],
+      "interpretation_warnings": [
+        "En 2025 cambia el término de 'jefe/jefa de hogar' a 'responsable del hogar', lo que puede alterar levemente el registro."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Hogares particulares ocupados con sexo de jefatura válido (sexjef).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "sexjef"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "sexjef = 2",
+          "denominator_sql": "sexjef IN (1, 2)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Hogares particulares ocupados con sexo de responsable válido (sexjef).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "sexjef"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "sexjef = 2",
+          "denominator_sql": "sexjef IN (1, 2)"
+        }
+      ],
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "Cambio conceptual de Jefe/a del hogar (2017) a Persona responsable del hogar (2025).",
+      "advertencia_comparabilidad": "Comparación homologada por cambio de definición censal de jefatura (2017) a responsable del hogar (2025)."
+    },
+    "hog_propia_con_titulo": {
+      "metric_id": "hog_propia_con_titulo",
+      "version": 1,
+      "nombre": "Hogares en vivienda propia con título de propiedad",
+      "nombre_corto": "Propia con título",
+      "descripcion": "Porcentaje de hogares que ocupan una vivienda propia totalmente pagada o por pagar con título de propiedad registrado.",
+      "domain": "hogar",
+      "entity": "hogar",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "nota_ids": [
+        "nota_universo_vivienda",
+        "nota_censo_2025_rupturas"
+      ],
+      "notas_markdown": {
+        "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+        "nota_censo_2025_rupturas": "# Rupturas Instrumentales y Cambios de Cuestionario en Censo 2025\n\nEl Censo 2025 (`CPV2025DI`) introduce cambios estructurales frente al Censo 2017 (`CPV2017DI`) que impiden o condicionan la comparación directa:\n1. **Discapacidad (`pob_con_discapacidad`):** paso de 6 preguntas dicotómicas en 2017 a 7 dominios ordinales de 4 niveles del Grupo de Washington en 2025 (`no_comparable`).\n2. **Lengua materna (`pob_lengua_materna_originaria`):** paso de respuesta única (`C5P11`, 2017) a multirrespuesta binaria (`S5_P16_1..54`, 2025), capturando crianza bilingüe (`homologada`).\n3. **Tenencia y servicios (`C2P13→S3_P1`, `S2_P8`, `S2_P9`):** traslado de tenencia de Vivienda a Hogar, inversión de códigos `3↔4` en `S2_P8` (letrina/pozo séptico) y desagregación de energía alternativa (`homologada`).\n4. **Empleo / PEA:** el diccionario público `CPV2025DI` no incluye variables de condición de actividad ni ocupación (`S5_P17..P24`)."
+      },
+      "sinonimos": [
+        "título de propiedad",
+        "casa propia con título",
+        "formalización predial",
+        "cofopri",
+        "escritura pública"
+      ],
+      "plain_explanation": "Mide qué porcentaje de hogares vive en casa propia y cuenta con título de propiedad registrado.",
+      "decision_use_cases": [
+        "Planificar campañas de titulación y formalización predial.",
+        "Evaluar acceso potencial a crédito hipotecario o mejoras financiadas de vivienda."
+      ],
+      "interpretation_warnings": [
+        "No incluye hogares en vivienda propia que aún no tienen título inscrito."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Hogares en viviendas particulares ocupadas con respuesta válida en C2P13 (heredada en hogares_flat).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "c2p13 = 3",
+          "denominator_sql": "c2p13 IN (1, 2, 3, 4, 5)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Hogares en viviendas particulares ocupadas con respuesta válida en S3_P1.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s3_p1"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "s3_p1 = 3",
+          "denominator_sql": "s3_p1 IN (1, 2, 3, 4, 5, 6)"
+        }
+      ],
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "Traslado de pregunta de entidad Vivienda (C2P13 en 2017) a entidad Hogar (S3_P1 en 2025) y desdoblamiento de Cedida.",
+      "advertencia_comparabilidad": "Comparación homologada; la tenencia cambió de nivel Vivienda (2017) a nivel Hogar (2025)."
+    },
+    "hog_nbi4_inasistencia_escolar": {
+      "metric_id": "hog_nbi4_inasistencia_escolar",
+      "version": 1,
+      "nombre": "Hogares con niños de 6 a 12 años que no asisten a la escuela (NBI 4)",
+      "nombre_corto": "Inasistencia escolar 6-12 (NBI 4)",
+      "descripcion": "Porcentaje de hogares particulares ocupados donde reside al menos un niño o niña de 6 a 12 años que no asiste a una institución educativa.",
+      "domain": "nbi",
+      "entity": "hogar",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "lower_is_better",
+      "nota_ids": [
+        "nota_universo_vivienda",
+        "nota_secreto_estadistico"
+      ],
+      "notas_markdown": {
+        "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+        "nota_secreto_estadistico": "# Secreto Estadístico y Confidencialidad Territorial\n\nPara resguardar el secreto estadístico establecido por la Ley del Sistema Estadístico Nacional del Perú (D.L. 604) y prevenir la reidentificación de personas u hogares en unidades subdistritales (centros poblados, zonas o manzanas censales), GeoQuipu suprime cualquier celda cuyo denominador o conteo válido sea inferior a `GEOQUIPU_MIN_CELL` (por defecto `10`).\n\nCuando una celda se marca como `suppressed`:\n- No se muestran tasas, conteos exactos ni intervalos de confianza para esa unidad.\n- Si el denominador se ubica entre `GEOQUIPU_MIN_CELL` y `29` (`< 30`), se agrega además la bandera `low_reliability` como advertencia interpretativa de alta varianza muestral/binomial en área pequeña."
+      },
+      "sinonimos": [
+        "niños que no van al colegio",
+        "deserción escolar primaria",
+        "nbi 4",
+        "niños fuera de la escuela"
+      ],
+      "plain_explanation": "Mide qué porcentaje de hogares tiene al menos una niña o niño de 6 a 12 años que no está asistiendo a la escuela.",
+      "decision_use_cases": [
+        "Detectar brechas de acceso a educación primaria por distrito para campañas de matrícula o transporte escolar."
+      ],
+      "interpretation_warnings": [
+        "El denominador incluye todos los hogares del territorio, no solo los hogares con niños de 6 a 12 años."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Hogares particulares ocupados con personas presentes (HNROHOG > 0).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "hnrohog"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "n_ninos_6_12_no_asisten >= 1",
+          "denominator_sql": "hnrohog > 0"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Hogares particulares ocupados con personas presentes (HHOGARN > 0).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "hhogarn"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "n_ninos_6_12_no_asisten >= 1",
+          "denominator_sql": "hhogarn > 0"
+        }
+      ],
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Misma definición NBI 4 (hogar ocupado con al menos un menor de 6 a 12 años que no asiste).",
+      "advertencia_comparabilidad": null
+    },
+    "viv_hacinamiento": {
+      "metric_id": "viv_hacinamiento",
+      "version": 1,
+      "nombre": "Viviendas ocupadas con hacinamiento (> 3.0 personas/habitación, NBI 2)",
+      "nombre_corto": "Hacinamiento (NBI 2)",
+      "descripcion": "Porcentaje de viviendas particulares ocupadas con personas presentes cuya razón entre residentes presentes y total de habitaciones supera 3.0 personas por habitación.",
+      "domain": "nbi",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "lower_is_better",
+      "nota_ids": [
+        "nota_universo_vivienda",
+        "nota_valores_perdidos",
+        "nota_secreto_estadistico"
+      ],
+      "notas_markdown": {
+        "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos.",
+        "nota_secreto_estadistico": "# Secreto Estadístico y Confidencialidad Territorial\n\nPara resguardar el secreto estadístico establecido por la Ley del Sistema Estadístico Nacional del Perú (D.L. 604) y prevenir la reidentificación de personas u hogares en unidades subdistritales (centros poblados, zonas o manzanas censales), GeoQuipu suprime cualquier celda cuyo denominador o conteo válido sea inferior a `GEOQUIPU_MIN_CELL` (por defecto `10`).\n\nCuando una celda se marca como `suppressed`:\n- No se muestran tasas, conteos exactos ni intervalos de confianza para esa unidad.\n- Si el denominador se ubica entre `GEOQUIPU_MIN_CELL` y `29` (`< 30`), se agrega además la bandera `low_reliability` como advertencia interpretativa de alta varianza muestral/binomial en área pequeña."
+      },
+      "sinonimos": [
+        "casas sobrepobladas",
+        "mucha gente por cuarto",
+        "nbi 2",
+        "hacinamiento crítico"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas tiene más de 3 personas viviendo por cada habitación disponible.",
+      "decision_use_cases": [
+        "Identificar déficit cuantitativo de vivienda y necesidad de ampliación habitacional.",
+        "Evaluar vulnerabilidad ante contagios respiratorios y condiciones de estudio en casa."
+      ],
+      "interpretation_warnings": [
+        "Excluye viviendas sin dato válido de habitaciones (entre 1 y 15)."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares ocupadas con personas presentes con 1 a 15 habitaciones declaradas (C2P12).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c2p12"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "(CAST(n_personas AS DOUBLE) / NULLIF(c2p12, 0)) > 3.0",
+          "denominator_sql": "c2p12 BETWEEN 1 AND 15"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares ocupadas con personas presentes con 1 a 15 habitaciones declaradas (S2_P4).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s2_p4"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "(CAST(n_personas AS DOUBLE) / NULLIF(s2_p4, 0)) > 3.0",
+          "denominator_sql": "s2_p4 BETWEEN 1 AND 15"
+        }
+      ],
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "Ambas variables de habitaciones topan en 15; requiere armonizar definición de uso ocasional con presentes (S1_P16).",
+      "advertencia_comparabilidad": "Comparación homologada por variación en categorías de condición de ocupación en Censo 2025."
+    },
+    "viv_sin_desague_ningun_tipo": {
+      "metric_id": "viv_sin_desague_ningun_tipo",
+      "version": 1,
+      "nombre": "Viviendas sin desagüe de ningún tipo (NBI 3)",
+      "nombre_corto": "Sin desagüe (NBI 3)",
+      "descripcion": "Porcentaje de viviendas particulares ocupadas que eliminan excretas en río/acequia/canal (6) o campo abierto/aire libre (7), conforme al umbral oficial NBI 3 del INEI.",
+      "domain": "nbi",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "lower_is_better",
+      "nota_ids": [
+        "nota_universo_vivienda",
+        "nota_valores_perdidos",
+        "nota_secreto_estadistico"
+      ],
+      "notas_markdown": {
+        "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos.",
+        "nota_secreto_estadistico": "# Secreto Estadístico y Confidencialidad Territorial\n\nPara resguardar el secreto estadístico establecido por la Ley del Sistema Estadístico Nacional del Perú (D.L. 604) y prevenir la reidentificación de personas u hogares en unidades subdistritales (centros poblados, zonas o manzanas censales), GeoQuipu suprime cualquier celda cuyo denominador o conteo válido sea inferior a `GEOQUIPU_MIN_CELL` (por defecto `10`).\n\nCuando una celda se marca como `suppressed`:\n- No se muestran tasas, conteos exactos ni intervalos de confianza para esa unidad.\n- Si el denominador se ubica entre `GEOQUIPU_MIN_CELL` y `29` (`< 30`), se agrega además la bandera `low_reliability` como advertencia interpretativa de alta varianza muestral/binomial en área pequeña."
+      },
+      "sinonimos": [
+        "sin baño",
+        "sin desagüe",
+        "excretas al aire libre",
+        "nbi 3",
+        "carencia crítica de saneamiento"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas no cuenta con ningún sistema de desagüe y elimina excretas en río, acequia o campo abierto.",
+      "decision_use_cases": [
+        "Detectar zonas en situación sanitaria crítica para intervención urgente de saneamiento básico.",
+        "Focalizar prevención de enfermedades diarreicas y parasitarias."
+      ],
+      "interpretation_warnings": [
+        "Representa la carencia extrema de saneamiento (NBI 3), más severa que simplemente no estar conectado a red pública."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares ocupadas con personas presentes con respuesta válida en C2P10.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c2p10"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "c2p10 IN (6, 7)",
+          "denominator_sql": "c2p10 IS NOT NULL"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares ocupadas con personas presentes con respuesta válida en S2_P8.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s2_p8"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "s2_p8 IN (6, 7)",
+          "denominator_sql": "s2_p8 IS NOT NULL"
+        }
+      ],
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "En 2025 la categoría 7 amplía ejemplos explícitos (campo abierto, chacra, río, acequia o similar) respecto a 2017.",
+      "advertencia_comparabilidad": "Comparación homologada por ampliación de redacción en la categoría 7 (al aire libre)."
+    },
+    "pob_autoidentificacion_indigena": {
+      "metric_id": "pob_autoidentificacion_indigena",
+      "version": 1,
+      "nombre": "Población (12 años a más) autoidentificada como indígena u originaria",
+      "nombre_corto": "Autoidentificación indígena",
+      "descripcion": "Porcentaje de población de 12 años a más que, por sus costumbres y antepasados, se siente o considera perteneciente a un pueblo indígena u originario (excluye NS/NR del denominador).",
+      "domain": "poblacion",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "neutral",
+      "nota_ids": [
+        "nota_valores_perdidos",
+        "nota_censo_2025_rupturas"
+      ],
+      "notas_markdown": {
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos.",
+        "nota_censo_2025_rupturas": "# Rupturas Instrumentales y Cambios de Cuestionario en Censo 2025\n\nEl Censo 2025 (`CPV2025DI`) introduce cambios estructurales frente al Censo 2017 (`CPV2017DI`) que impiden o condicionan la comparación directa:\n1. **Discapacidad (`pob_con_discapacidad`):** paso de 6 preguntas dicotómicas en 2017 a 7 dominios ordinales de 4 niveles del Grupo de Washington en 2025 (`no_comparable`).\n2. **Lengua materna (`pob_lengua_materna_originaria`):** paso de respuesta única (`C5P11`, 2017) a multirrespuesta binaria (`S5_P16_1..54`, 2025), capturando crianza bilingüe (`homologada`).\n3. **Tenencia y servicios (`C2P13→S3_P1`, `S2_P8`, `S2_P9`):** traslado de tenencia de Vivienda a Hogar, inversión de códigos `3↔4` en `S2_P8` (letrina/pozo séptico) y desagregación de energía alternativa (`homologada`).\n4. **Empleo / PEA:** el diccionario público `CPV2025DI` no incluye variables de condición de actividad ni ocupación (`S5_P17..P24`)."
+      },
+      "sinonimos": [
+        "pueblos indígenas",
+        "pueblos originarios",
+        "autoidentificación étnica",
+        "comunidades nativas o campesinas"
+      ],
+      "plain_explanation": "Mide qué porcentaje de personas de 12 años a más se identifica como parte de un pueblo indígena u originario por sus costumbres y antepasados.",
+      "decision_use_cases": [
+        "Diseñar políticas con pertinencia cultural y consulta territorial."
+      ],
+      "interpretation_warnings": [
+        "El Censo 2025 amplía la lista detallada de pueblos originarios respecto a 2017; refleja autoidentificación declarada y excluye NS/NR."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Población de 12 años a más con autoidentificación declarada en C5P25 (excluye 9=NS/NR).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c5p41",
+            "c5p25"
+          ],
+          "universe_sql": "c5p41 >= 12",
+          "numerator_sql": "c5p25 IN (1, 2, 3, 4)",
+          "denominator_sql": "c5p25 IN (1, 2, 3, 4, 5, 6, 7, 8, 10, 11)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Población de 12 años a más con autoidentificación declarada en S5_P10 (1..63, excluye 64=NS/NR).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s5_p3",
+            "s5_p10"
+          ],
+          "universe_sql": "s5_p3 >= 12",
+          "numerator_sql": "(s5_p10 BETWEEN 1 AND 4 OR s5_p10 BETWEEN 11 AND 63)",
+          "denominator_sql": "s5_p10 BETWEEN 1 AND 63"
+        }
+      ],
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "2025 despliega 53 pueblos indígenas u originarios individuales y recodifica las categorías de otras identidades.",
+      "advertencia_comparabilidad": "Comparación homologada; la lista ampliada de pueblos originarios en 2025 puede incrementar el autorreconocimiento respecto a 2017."
+    },
+    "pob_lengua_materna_originaria": {
+      "metric_id": "pob_lengua_materna_originaria",
+      "version": 1,
+      "nombre": "Población (3 años a más) con lengua materna indígena u originaria",
+      "nombre_corto": "Lengua materna originaria",
+      "descripcion": "Porcentaje de población de 3 años a más cuyo idioma o lengua aprendida en la niñez es quechua, aimara u otra lengua indígena u originaria (multirrespuesta en Censo 2025).",
+      "domain": "poblacion",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "neutral",
+      "nota_ids": [
+        "nota_valores_perdidos",
+        "nota_censo_2025_rupturas"
+      ],
+      "notas_markdown": {
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos.",
+        "nota_censo_2025_rupturas": "# Rupturas Instrumentales y Cambios de Cuestionario en Censo 2025\n\nEl Censo 2025 (`CPV2025DI`) introduce cambios estructurales frente al Censo 2017 (`CPV2017DI`) que impiden o condicionan la comparación directa:\n1. **Discapacidad (`pob_con_discapacidad`):** paso de 6 preguntas dicotómicas en 2017 a 7 dominios ordinales de 4 niveles del Grupo de Washington en 2025 (`no_comparable`).\n2. **Lengua materna (`pob_lengua_materna_originaria`):** paso de respuesta única (`C5P11`, 2017) a multirrespuesta binaria (`S5_P16_1..54`, 2025), capturando crianza bilingüe (`homologada`).\n3. **Tenencia y servicios (`C2P13→S3_P1`, `S2_P8`, `S2_P9`):** traslado de tenencia de Vivienda a Hogar, inversión de códigos `3↔4` en `S2_P8` (letrina/pozo séptico) y desagregación de energía alternativa (`homologada`).\n4. **Empleo / PEA:** el diccionario público `CPV2025DI` no incluye variables de condición de actividad ni ocupación (`S5_P17..P24`)."
+      },
+      "sinonimos": [
+        "quechua",
+        "aimara",
+        "lenguas indígenas",
+        "idioma originario",
+        "educación intercultural bilingüe"
+      ],
+      "plain_explanation": "Mide qué porcentaje de personas de 3 años a más aprendió en su niñez una lengua indígena u originaria (como quechua, aimara o lenguas amazónicas).",
+      "decision_use_cases": [
+        "Planificar servicios públicos bilingües, intérpretes en salud/justicia y educación intercultural (EIB)."
+      ],
+      "interpretation_warnings": [
+        "El Censo 2025 permite marcar más de una lengua aprendida en la niñez, a diferencia de 2017."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Población de 3 años a más con respuesta válida en C5P11 (excluye 14=no escucha y 46=NS/NR).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c5p41",
+            "c5p11"
+          ],
+          "universe_sql": "c5p41 >= 3",
+          "numerator_sql": "(c5p11 BETWEEN 1 AND 9 OR c5p11 BETWEEN 15 AND 45)",
+          "denominator_sql": "(c5p11 BETWEEN 1 AND 13 OR c5p11 BETWEEN 15 AND 45)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Población de 3 años a más con al menos una lengua válida declarada en S5_P16_1..9 o S5_P16_11..53.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s5_p3",
+            "s5_p16_1",
+            "s5_p16_2",
+            "s5_p16_3",
+            "s5_p16_4",
+            "s5_p16_5",
+            "s5_p16_6",
+            "s5_p16_7",
+            "s5_p16_8",
+            "s5_p16_9",
+            "s5_p16_11",
+            "s5_p16_12",
+            "s5_p16_13",
+            "s5_p16_14",
+            "s5_p16_15",
+            "s5_p16_16",
+            "s5_p16_17",
+            "s5_p16_18",
+            "s5_p16_19",
+            "s5_p16_20",
+            "s5_p16_21",
+            "s5_p16_22",
+            "s5_p16_23",
+            "s5_p16_24",
+            "s5_p16_25",
+            "s5_p16_26",
+            "s5_p16_27",
+            "s5_p16_28",
+            "s5_p16_29",
+            "s5_p16_30",
+            "s5_p16_31",
+            "s5_p16_32",
+            "s5_p16_33",
+            "s5_p16_34",
+            "s5_p16_35",
+            "s5_p16_36",
+            "s5_p16_37",
+            "s5_p16_38",
+            "s5_p16_39",
+            "s5_p16_40",
+            "s5_p16_41",
+            "s5_p16_42",
+            "s5_p16_43",
+            "s5_p16_44",
+            "s5_p16_45",
+            "s5_p16_46",
+            "s5_p16_47",
+            "s5_p16_48",
+            "s5_p16_49",
+            "s5_p16_50",
+            "s5_p16_51",
+            "s5_p16_52",
+            "s5_p16_53"
+          ],
+          "universe_sql": "s5_p3 >= 3",
+          "numerator_sql": "(s5_p16_1 = 1 OR s5_p16_2 = 1 OR s5_p16_3 = 1 OR s5_p16_4 = 1 OR s5_p16_5 = 1 OR s5_p16_6 = 1 OR s5_p16_11 = 1 OR s5_p16_12 = 1 OR s5_p16_13 = 1 OR s5_p16_14 = 1 OR s5_p16_15 = 1 OR s5_p16_16 = 1 OR s5_p16_17 = 1 OR s5_p16_18 = 1 OR s5_p16_19 = 1 OR s5_p16_20 = 1 OR s5_p16_21 = 1 OR s5_p16_22 = 1 OR s5_p16_23 = 1 OR s5_p16_24 = 1 OR s5_p16_25 = 1 OR s5_p16_26 = 1 OR s5_p16_27 = 1 OR s5_p16_28 = 1 OR s5_p16_29 = 1 OR s5_p16_30 = 1 OR s5_p16_31 = 1 OR s5_p16_32 = 1 OR s5_p16_33 = 1 OR s5_p16_34 = 1 OR s5_p16_35 = 1 OR s5_p16_36 = 1 OR s5_p16_37 = 1 OR s5_p16_38 = 1 OR s5_p16_39 = 1 OR s5_p16_40 = 1 OR s5_p16_41 = 1 OR s5_p16_42 = 1 OR s5_p16_43 = 1 OR s5_p16_44 = 1 OR s5_p16_45 = 1 OR s5_p16_46 = 1 OR s5_p16_47 = 1 OR s5_p16_48 = 1 OR s5_p16_49 = 1 OR s5_p16_50 = 1 OR s5_p16_51 = 1 OR s5_p16_52 = 1 OR s5_p16_53 = 1)",
+          "denominator_sql": "(s5_p16_1 = 1 OR s5_p16_2 = 1 OR s5_p16_3 = 1 OR s5_p16_4 = 1 OR s5_p16_5 = 1 OR s5_p16_6 = 1 OR s5_p16_7 = 1 OR s5_p16_8 = 1 OR s5_p16_9 = 1 OR s5_p16_11 = 1 OR s5_p16_12 = 1 OR s5_p16_13 = 1 OR s5_p16_14 = 1 OR s5_p16_15 = 1 OR s5_p16_16 = 1 OR s5_p16_17 = 1 OR s5_p16_18 = 1 OR s5_p16_19 = 1 OR s5_p16_20 = 1 OR s5_p16_21 = 1 OR s5_p16_22 = 1 OR s5_p16_23 = 1 OR s5_p16_24 = 1 OR s5_p16_25 = 1 OR s5_p16_26 = 1 OR s5_p16_27 = 1 OR s5_p16_28 = 1 OR s5_p16_29 = 1 OR s5_p16_30 = 1 OR s5_p16_31 = 1 OR s5_p16_32 = 1 OR s5_p16_33 = 1 OR s5_p16_34 = 1 OR s5_p16_35 = 1 OR s5_p16_36 = 1 OR s5_p16_37 = 1 OR s5_p16_38 = 1 OR s5_p16_39 = 1 OR s5_p16_40 = 1 OR s5_p16_41 = 1 OR s5_p16_42 = 1 OR s5_p16_43 = 1 OR s5_p16_44 = 1 OR s5_p16_45 = 1 OR s5_p16_46 = 1 OR s5_p16_47 = 1 OR s5_p16_48 = 1 OR s5_p16_49 = 1 OR s5_p16_50 = 1 OR s5_p16_51 = 1 OR s5_p16_52 = 1 OR s5_p16_53 = 1)"
+        }
+      ],
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "En 2017 fue respuesta única (C5P11) y en 2025 es multirrespuesta binaria (S5_P16_1..54), captando bilingüismo infantil.",
+      "advertencia_comparabilidad": "Comparación homologada con reserva; la multirrespuesta de 2025 permite declarar simultáneamente castellano y lengua originaria."
+    },
+    "pob_afiliada_sis": {
+      "metric_id": "pob_afiliada_sis",
+      "version": 1,
+      "nombre": "Población afiliada al Seguro Integral de Salud (SIS)",
+      "nombre_corto": "Afiliada al SIS",
+      "descripcion": "Porcentaje de población censada afiliada al Seguro Integral de Salud (incluye afiliación simultánea con otro seguro).",
+      "domain": "salud",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "nota_ids": [
+        "nota_valores_perdidos",
+        "nota_secreto_estadistico"
+      ],
+      "notas_markdown": {
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos.",
+        "nota_secreto_estadistico": "# Secreto Estadístico y Confidencialidad Territorial\n\nPara resguardar el secreto estadístico establecido por la Ley del Sistema Estadístico Nacional del Perú (D.L. 604) y prevenir la reidentificación de personas u hogares en unidades subdistritales (centros poblados, zonas o manzanas censales), GeoQuipu suprime cualquier celda cuyo denominador o conteo válido sea inferior a `GEOQUIPU_MIN_CELL` (por defecto `10`).\n\nCuando una celda se marca como `suppressed`:\n- No se muestran tasas, conteos exactos ni intervalos de confianza para esa unidad.\n- Si el denominador se ubica entre `GEOQUIPU_MIN_CELL` y `29` (`< 30`), se agrega además la bandera `low_reliability` como advertencia interpretativa de alta varianza muestral/binomial en área pequeña."
+      },
+      "sinonimos": [
+        "seguro integral de salud",
+        "sis",
+        "seguro público gratuito",
+        "cobertura sis"
+      ],
+      "plain_explanation": "Mide qué porcentaje de la población está afiliada al Seguro Integral de Salud (SIS).",
+      "decision_use_cases": [
+        "Dimensionar demanda de establecimientos del MINSA y gobiernos regionales financiados por el SIS.",
+        "Monitorear alcance del aseguramiento público territorial."
+      ],
+      "interpretation_warnings": [
+        "Una persona puede declarar más de un seguro; este indicador cuenta a todos los afiliados al SIS."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Población censada con indicador binario C5P81 válido (0 o 1).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c5p81"
+          ],
+          "universe_sql": "c5p81 IS NOT NULL",
+          "numerator_sql": "c5p81 = 1",
+          "denominator_sql": "c5p81 IN (0, 1)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Población censada con indicador binario S5_P7_1 válido (0 o 1).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s5_p7_1"
+          ],
+          "universe_sql": "s5_p7_1 IS NOT NULL",
+          "numerator_sql": "s5_p7_1 = 1",
+          "denominator_sql": "s5_p7_1 IN (0, 1)"
+        }
+      ],
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Pregunta multirrespuesta binaria idéntica para afiliación al SIS.",
+      "advertencia_comparabilidad": null
+    },
+    "pob_con_discapacidad": {
+      "metric_id": "pob_con_discapacidad",
+      "version": 1,
+      "nombre": "Población con discapacidad o dificultad funcional severa/total",
+      "nombre_corto": "Con discapacidad",
+      "descripcion": "Porcentaje de población censada con al menos una limitación permanente declarada (2017) o con mucha dificultad/incapacidad en al menos un dominio funcional WG (2025).",
+      "domain": "salud",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "neutral",
+      "nota_ids": [
+        "nota_valores_perdidos",
+        "nota_censo_2025_rupturas"
+      ],
+      "notas_markdown": {
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos.",
+        "nota_censo_2025_rupturas": "# Rupturas Instrumentales y Cambios de Cuestionario en Censo 2025\n\nEl Censo 2025 (`CPV2025DI`) introduce cambios estructurales frente al Censo 2017 (`CPV2017DI`) que impiden o condicionan la comparación directa:\n1. **Discapacidad (`pob_con_discapacidad`):** paso de 6 preguntas dicotómicas en 2017 a 7 dominios ordinales de 4 niveles del Grupo de Washington en 2025 (`no_comparable`).\n2. **Lengua materna (`pob_lengua_materna_originaria`):** paso de respuesta única (`C5P11`, 2017) a multirrespuesta binaria (`S5_P16_1..54`, 2025), capturando crianza bilingüe (`homologada`).\n3. **Tenencia y servicios (`C2P13→S3_P1`, `S2_P8`, `S2_P9`):** traslado de tenencia de Vivienda a Hogar, inversión de códigos `3↔4` en `S2_P8` (letrina/pozo séptico) y desagregación de energía alternativa (`homologada`).\n4. **Empleo / PEA:** el diccionario público `CPV2025DI` no incluye variables de condición de actividad ni ocupación (`S5_P17..P24`)."
+      },
+      "sinonimos": [
+        "personas con discapacidad",
+        "limitaciones permanentes",
+        "accesibilidad",
+        "conadis"
+      ],
+      "plain_explanation": "Mide qué porcentaje de la población tiene alguna limitación permanente o dificultad severa para ver, oír, caminar, comunicarse o valerse por sí misma.",
+      "decision_use_cases": [
+        "Planificar accesibilidad urbana, educación inclusiva y oficinas municipales de atención (OMAPED)."
+      ],
+      "interpretation_warnings": [
+        "NO es comparable entre 2017 y 2025 porque cambió la metodología de medición (pregunta general en 2017 vs. escala funcional Washington Group en 2025)."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Población censada con indicador resumen C5P97 válido (0=tiene discapacidad, 1=ninguna).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c5p97"
+          ],
+          "universe_sql": "c5p97 IS NOT NULL",
+          "numerator_sql": "c5p97 = 0",
+          "denominator_sql": "c5p97 IN (0, 1)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Población censada con respuesta válida en los 7 dominios WG (S5_P8_1..7 en 1..4).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s5_p8_1",
+            "s5_p8_2",
+            "s5_p8_3",
+            "s5_p8_4",
+            "s5_p8_5",
+            "s5_p8_6",
+            "s5_p8_7"
+          ],
+          "universe_sql": "s5_p8_1 IN (1, 2, 3, 4) AND s5_p8_2 IN (1, 2, 3, 4) AND s5_p8_3 IN (1, 2, 3, 4) AND s5_p8_4 IN (1, 2, 3, 4) AND s5_p8_5 IN (1, 2, 3, 4) AND s5_p8_6 IN (1, 2, 3, 4) AND s5_p8_7 IN (1, 2, 3, 4)",
+          "numerator_sql": "(s5_p8_1 >= 3 OR s5_p8_2 >= 3 OR s5_p8_3 >= 3 OR s5_p8_4 >= 3 OR s5_p8_5 >= 3 OR s5_p8_6 >= 3 OR s5_p8_7 >= 3)",
+          "denominator_sql": "s5_p8_1 IN (1, 2, 3, 4) AND s5_p8_2 IN (1, 2, 3, 4) AND s5_p8_3 IN (1, 2, 3, 4) AND s5_p8_4 IN (1, 2, 3, 4) AND s5_p8_5 IN (1, 2, 3, 4) AND s5_p8_6 IN (1, 2, 3, 4) AND s5_p8_7 IN (1, 2, 3, 4)"
+        }
+      ],
+      "comparabilidad": "no_comparable",
+      "crosswalk_motivo": "Ruptura total de instrumento entre Censo 2017 (6 preguntas dicotómicas C5P91..96/C5P97) y Censo 2025 (escala ordinal de 4 niveles del Grupo de Washington en 7 dominios).",
+      "advertencia_comparabilidad": "Métrica NO comparable entre 2017 y 2025 debido al cambio estructural al cuestionario ordinal del Grupo de Washington; consúltese cada censo por separado."
+    },
+    "pob_sin_seguro_salud": {
+      "metric_id": "pob_sin_seguro_salud",
+      "version": 1,
+      "nombre": "Población sin ningún seguro de salud",
+      "nombre_corto": "Sin seguro de salud",
+      "descripcion": "Porcentaje de población censada que declara no estar afiliada a ningún seguro de salud (público o privado).",
+      "domain": "salud",
+      "entity": "persona",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "lower_is_better",
+      "nota_ids": [
+        "nota_valores_perdidos",
+        "nota_secreto_estadistico"
+      ],
+      "notas_markdown": {
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos.",
+        "nota_secreto_estadistico": "# Secreto Estadístico y Confidencialidad Territorial\n\nPara resguardar el secreto estadístico establecido por la Ley del Sistema Estadístico Nacional del Perú (D.L. 604) y prevenir la reidentificación de personas u hogares en unidades subdistritales (centros poblados, zonas o manzanas censales), GeoQuipu suprime cualquier celda cuyo denominador o conteo válido sea inferior a `GEOQUIPU_MIN_CELL` (por defecto `10`).\n\nCuando una celda se marca como `suppressed`:\n- No se muestran tasas, conteos exactos ni intervalos de confianza para esa unidad.\n- Si el denominador se ubica entre `GEOQUIPU_MIN_CELL` y `29` (`< 30`), se agrega además la bandera `low_reliability` como advertencia interpretativa de alta varianza muestral/binomial en área pequeña."
+      },
+      "sinonimos": [
+        "sin seguro médico",
+        "sin cobertura de salud",
+        "desprotegidos en salud",
+        "no tiene sis ni essalud"
+      ],
+      "plain_explanation": "Mide qué porcentaje de la población no cuenta con ningún seguro de salud, ni público (SIS, EsSalud) ni privado.",
+      "decision_use_cases": [
+        "Priorizar campañas de afiliación al Seguro Integral de Salud (SIS) y cobertura universal.",
+        "Estimar vulnerabilidad financiera de familias ante emergencias médicas."
+      ],
+      "interpretation_warnings": [
+        "Tener seguro no implica automáticamente cercanía física de una posta u hospital con personal suficiente."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Población censada con indicador binario C5P86 válido (0 o 1).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c5p86"
+          ],
+          "universe_sql": "c5p86 IS NOT NULL",
+          "numerator_sql": "c5p86 = 1",
+          "denominator_sql": "c5p86 IN (0, 1)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Población censada con indicador binario S5_P7_6 válido (0 o 1).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s5_p7_6"
+          ],
+          "universe_sql": "s5_p7_6 IS NOT NULL",
+          "numerator_sql": "s5_p7_6 = 1",
+          "denominator_sql": "s5_p7_6 IN (0, 1)"
+        }
+      ],
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Indicador binario complementario equivalente en ambos censos.",
+      "advertencia_comparabilidad": null
+    },
+    "viv_agua_dentro_vivienda": {
+      "metric_id": "viv_agua_dentro_vivienda",
+      "version": 1,
+      "nombre": "Viviendas con agua por red pública dentro de la vivienda",
+      "nombre_corto": "Agua dentro de la vivienda",
+      "descripcion": "Porcentaje de viviendas particulares ocupadas con personas presentes conectadas a red pública con punto de agua dentro de la vivienda.",
+      "domain": "vivienda",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "nota_ids": [
+        "nota_universo_vivienda",
+        "nota_valores_perdidos"
+      ],
+      "notas_markdown": {
+        "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos."
+      },
+      "sinonimos": [
+        "agua dentro de casa",
+        "agua en el domicilio",
+        "caño dentro de la vivienda",
+        "agua intradomiciliaria"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas habitadas tiene el punto de agua por red pública dentro de la propia casa y no en un patio compartido o pilón externo.",
+      "decision_use_cases": [
+        "Diferenciar zonas con red pública básica de zonas con instalación domiciliaria completa.",
+        "Focalizar programas de mejoramiento de vivienda y conexiones intradomiciliarias."
+      ],
+      "interpretation_warnings": [
+        "Excluye viviendas que comparten caño fuera de la vivienda aunque estén en el mismo lote."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares ocupadas con personas presentes con respuesta válida en C2P6.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c2p6"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "c2p6 = 1",
+          "denominator_sql": "c2p6 IS NOT NULL"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares ocupadas con personas presentes con respuesta válida en S2_P5.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s2_p5",
+            "s2_p5_1_1"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "s2_p5 = 1 AND s2_p5_1_1 = 1",
+          "denominator_sql": "s2_p5 IS NOT NULL"
+        }
+      ],
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "En 2017 se captura directamente en C2P6=1 y en 2025 requiere combinación S2_P5=1 y S2_P5_1_1=1.",
+      "advertencia_comparabilidad": "Comparación homologada debido a la desagregación de procedencia y punto de distribución en el Censo 2025."
+    },
+    "viv_agua_red_publica": {
+      "metric_id": "viv_agua_red_publica",
+      "version": 1,
+      "nombre": "Viviendas con agua por red pública",
+      "nombre_corto": "Agua por red pública",
+      "descripcion": "Porcentaje de viviendas particulares ocupadas con personas presentes cuyo abastecimiento principal de agua proviene de red pública (dentro o fuera de la vivienda).",
+      "domain": "vivienda",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "nota_ids": [
+        "nota_universo_vivienda",
+        "nota_valores_perdidos",
+        "nota_secreto_estadistico"
+      ],
+      "notas_markdown": {
+        "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos.",
+        "nota_secreto_estadistico": "# Secreto Estadístico y Confidencialidad Territorial\n\nPara resguardar el secreto estadístico establecido por la Ley del Sistema Estadístico Nacional del Perú (D.L. 604) y prevenir la reidentificación de personas u hogares en unidades subdistritales (centros poblados, zonas o manzanas censales), GeoQuipu suprime cualquier celda cuyo denominador o conteo válido sea inferior a `GEOQUIPU_MIN_CELL` (por defecto `10`).\n\nCuando una celda se marca como `suppressed`:\n- No se muestran tasas, conteos exactos ni intervalos de confianza para esa unidad.\n- Si el denominador se ubica entre `GEOQUIPU_MIN_CELL` y `29` (`< 30`), se agrega además la bandera `low_reliability` como advertencia interpretativa de alta varianza muestral/binomial en área pequeña."
+      },
+      "sinonimos": [
+        "agua potable",
+        "agua entubada",
+        "caño",
+        "tubería de agua",
+        "acceso al agua"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas habitadas recibe agua por tubería de red pública, ya sea dentro de la casa o dentro del terreno o edificio.",
+      "decision_use_cases": [
+        "Priorizar proyectos de agua potable e inversión municipal en distritos con mayor brecha.",
+        "Evaluar riesgo sanitario básico en barrios y zonas rurales."
+      ],
+      "interpretation_warnings": [
+        "Tener conexión a red pública no garantiza que el agua llegue todos los días ni que sea potable."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares ocupadas con personas presentes con respuesta válida en C2P6.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c2p6"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "c2p6 IN (1, 2)",
+          "denominator_sql": "c2p6 IS NOT NULL"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares ocupadas con personas presentes con respuesta válida en S2_P5.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s2_p5"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "s2_p5 = 1",
+          "denominator_sql": "s2_p5 IS NOT NULL"
+        }
+      ],
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "En 2017 la categoría Vecino (10) existía por separado y en 2025 pasa a Otro (7); además la subcategoría 2 cambia de edificación a lote/terreno.",
+      "advertencia_comparabilidad": "Comparación homologada; la categoría Vecino (2017) y la redacción dentro de edificación/lote presentan variación menor."
+    },
+    "viv_agua_todos_dias": {
+      "metric_id": "viv_agua_todos_dias",
+      "version": 1,
+      "nombre": "Viviendas con red pública y servicio de agua todos los días",
+      "nombre_corto": "Agua todos los días",
+      "descripcion": "Porcentaje de viviendas conectadas a red pública que cuentan con abastecimiento de agua los siete días de la semana.",
+      "domain": "vivienda",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "nota_ids": [
+        "nota_universo_vivienda",
+        "nota_valores_perdidos"
+      ],
+      "notas_markdown": {
+        "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos."
+      },
+      "sinonimos": [
+        "agua continua",
+        "agua diaria",
+        "agua 7 días",
+        "racionamiento de agua",
+        "cortes de agua"
+      ],
+      "plain_explanation": "Entre las viviendas que sí tienen agua por red pública, mide qué porcentaje recibe el servicio todos los días de la semana.",
+      "decision_use_cases": [
+        "Detectar distritos que figuran con conexión pero sufren racionamiento frecuente.",
+        "Planificar mejoras de reservorios y continuidad de empresas prestadoras de agua."
+      ],
+      "interpretation_warnings": [
+        "Solo incluye viviendas ya conectadas a red pública; no refleja a quienes dependen de camión cisterna o río."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares con agua por red pública que respondieron C2P7.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c2p6",
+            "c2p7"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "c2p6 IN (1, 2) AND c2p7 = 1",
+          "denominator_sql": "c2p6 IN (1, 2) AND c2p7 IN (1, 2)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares con agua por red pública que respondieron S2_P7.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s2_p5",
+            "s2_p7"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "s2_p5 = 1 AND s2_p7 = 1",
+          "denominator_sql": "s2_p5 = 1 AND s2_p7 IN (1, 2)"
+        }
+      ],
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Pregunta equivalente sobre viviendas conectadas a red pública (1=Sí todos los días, 2=No).",
+      "advertencia_comparabilidad": null
+    },
+    "viv_electricidad_red_publica": {
+      "metric_id": "viv_electricidad_red_publica",
+      "version": 1,
+      "nombre": "Viviendas con alumbrado eléctrico por red pública",
+      "nombre_corto": "Electricidad por red pública",
+      "descripcion": "Porcentaje de viviendas particulares ocupadas con personas presentes que disponen de energía eléctrica mediante red pública.",
+      "domain": "vivienda",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "nota_ids": [
+        "nota_universo_vivienda",
+        "nota_censo_2025_rupturas"
+      ],
+      "notas_markdown": {
+        "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+        "nota_censo_2025_rupturas": "# Rupturas Instrumentales y Cambios de Cuestionario en Censo 2025\n\nEl Censo 2025 (`CPV2025DI`) introduce cambios estructurales frente al Censo 2017 (`CPV2017DI`) que impiden o condicionan la comparación directa:\n1. **Discapacidad (`pob_con_discapacidad`):** paso de 6 preguntas dicotómicas en 2017 a 7 dominios ordinales de 4 niveles del Grupo de Washington en 2025 (`no_comparable`).\n2. **Lengua materna (`pob_lengua_materna_originaria`):** paso de respuesta única (`C5P11`, 2017) a multirrespuesta binaria (`S5_P16_1..54`, 2025), capturando crianza bilingüe (`homologada`).\n3. **Tenencia y servicios (`C2P13→S3_P1`, `S2_P8`, `S2_P9`):** traslado de tenencia de Vivienda a Hogar, inversión de códigos `3↔4` en `S2_P8` (letrina/pozo séptico) y desagregación de energía alternativa (`homologada`).\n4. **Empleo / PEA:** el diccionario público `CPV2025DI` no incluye variables de condición de actividad ni ocupación (`S5_P17..P24`)."
+      },
+      "sinonimos": [
+        "luz",
+        "luz eléctrica",
+        "energía eléctrica",
+        "alumbrado eléctrico",
+        "electrificación"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas habitadas cuenta con electricidad proveniente de la red pública.",
+      "decision_use_cases": [
+        "Localizar distritos con déficit de electrificación para expansión de red o proyectos solares.",
+        "Evaluar infraestructura mínima para negocios, postas médicas y colegios."
+      ],
+      "interpretation_warnings": [
+        "En 2025 los paneles solares o generadores propios se registran aparte y no suman como red pública."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares ocupadas con respuesta válida en C2P11 (1=Sí, 2=No).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c2p11"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "c2p11 = 1",
+          "denominator_sql": "c2p11 IN (1, 2)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares ocupadas con respuesta válida en S2_P9 (1..6).",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s2_p9"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "s2_p9 = 1",
+          "denominator_sql": "s2_p9 IN (1, 2, 3, 4, 5, 6)"
+        }
+      ],
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "2017 pregunta de forma binaria (Sí/No por red pública) y 2025 desagrega fuentes alternativas (panel solar, generador, eólica) dentro de S2_P9.",
+      "advertencia_comparabilidad": "Comparación homologada; en 2025 las fuentes no conectadas a red pública (panel solar, generador) se registran explícitamente fuera de red pública."
+    },
+    "viv_improvisada_o_inadecuada": {
+      "metric_id": "viv_improvisada_o_inadecuada",
+      "version": 1,
+      "nombre": "Viviendas particulares improvisadas, chozas o locales no destinados",
+      "nombre_corto": "Vivienda improvisada / inadecuada",
+      "descripcion": "Porcentaje de viviendas particulares clasificadas como choza/cabaña (5), vivienda improvisada (6) o local no destinado para habitación humana (7).",
+      "domain": "vivienda",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "lower_is_better",
+      "nota_ids": [
+        "nota_secreto_estadistico",
+        "nota_valores_perdidos"
+      ],
+      "notas_markdown": {
+        "nota_secreto_estadistico": "# Secreto Estadístico y Confidencialidad Territorial\n\nPara resguardar el secreto estadístico establecido por la Ley del Sistema Estadístico Nacional del Perú (D.L. 604) y prevenir la reidentificación de personas u hogares en unidades subdistritales (centros poblados, zonas o manzanas censales), GeoQuipu suprime cualquier celda cuyo denominador o conteo válido sea inferior a `GEOQUIPU_MIN_CELL` (por defecto `10`).\n\nCuando una celda se marca como `suppressed`:\n- No se muestran tasas, conteos exactos ni intervalos de confianza para esa unidad.\n- Si el denominador se ubica entre `GEOQUIPU_MIN_CELL` y `29` (`< 30`), se agrega además la bandera `low_reliability` como advertencia interpretativa de alta varianza muestral/binomial en área pequeña.",
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos."
+      },
+      "sinonimos": [
+        "vivienda precaria",
+        "chozas",
+        "viviendas improvisadas",
+        "cuartos no destinados"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas corresponde a chozas, cabañas, viviendas improvisadas o locales no pensados para vivir.",
+      "decision_use_cases": [
+        "Detectar asentamientos en situación crítica para intervención habitacional urgente.",
+        "Dimensionar déficit cualitativo severo de vivienda."
+      ],
+      "interpretation_warnings": [
+        "Incluye todas las viviendas particulares registradas, incluso si no había personas presentes en el momento del censo."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Todas las viviendas particulares (C2P1 en 1..8), excluyendo colectivas.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c2p1"
+          ],
+          "universe_sql": "d_es_vivienda_particular",
+          "numerator_sql": "c2p1 IN (5, 6, 7)",
+          "denominator_sql": "c2p1 IN (1, 2, 3, 4, 5, 6, 7, 8)"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Todas las viviendas particulares (NS1P14P15 en 1..8), excluyendo colectivas y en calle.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "ns1p14p15"
+          ],
+          "universe_sql": "d_es_vivienda_particular",
+          "numerator_sql": "ns1p14p15 IN (5, 6, 7)",
+          "denominator_sql": "ns1p14p15 IN (1, 2, 3, 4, 5, 6, 7, 8)"
+        }
+      ],
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Categorías 5, 6 y 7 sobre universo particular 1..8 son directamente equivalentes entre C2P1 y NS1P14P15.",
+      "advertencia_comparabilidad": null
+    },
+    "viv_paredes_ladrillo_cemento": {
+      "metric_id": "viv_paredes_ladrillo_cemento",
+      "version": 1,
+      "nombre": "Viviendas con paredes de ladrillo, cemento o piedra/cal",
+      "nombre_corto": "Paredes nobles",
+      "descripcion": "Porcentaje de viviendas particulares ocupadas con paredes exteriores predominantes de ladrillo, bloque de concreto o piedra/sillar con cal o cemento.",
+      "domain": "vivienda",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "nota_ids": [
+        "nota_universo_vivienda",
+        "nota_valores_perdidos"
+      ],
+      "notas_markdown": {
+        "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos."
+      },
+      "sinonimos": [
+        "paredes de ladrillo",
+        "material noble",
+        "construcción sólida",
+        "paredes de cemento"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas habitadas está construido con paredes exteriores de ladrillo, bloque de cemento o piedra con cemento.",
+      "decision_use_cases": [
+        "Evaluar consolidación urbana frente a zonas con predominio de adobe, quincha o madera.",
+        "Apoyar estudios de vulnerabilidad sísmica o climática junto con normas locales."
+      ],
+      "interpretation_warnings": [
+        "En zonas andinas o amazónicas el uso de adobe o madera responde también a tradición y clima, no solo a pobreza."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares ocupadas con respuesta válida en C2P3.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c2p3"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "c2p3 IN (1, 2)",
+          "denominator_sql": "c2p3 IS NOT NULL"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares ocupadas con respuesta válida en S2_P1.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s2_p1"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "s2_p1 IN (1, 2)",
+          "denominator_sql": "s2_p1 IS NOT NULL"
+        }
+      ],
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "En 2025 se añade la categoría 10 (Drywall) al dominio de respuestas, manteniendo equivalentes los códigos 1 y 2.",
+      "advertencia_comparabilidad": "Comparación homologada; en 2025 el denominador incluye la nueva categoría Drywall (código 10)."
+    },
+    "viv_piso_tierra": {
+      "metric_id": "viv_piso_tierra",
+      "version": 1,
+      "nombre": "Viviendas con piso predominante de tierra",
+      "nombre_corto": "Piso de tierra",
+      "descripcion": "Porcentaje de viviendas particulares ocupadas cuyo material predominante en los pisos es tierra.",
+      "domain": "vivienda",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "lower_is_better",
+      "nota_ids": [
+        "nota_universo_vivienda",
+        "nota_valores_perdidos"
+      ],
+      "notas_markdown": {
+        "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos."
+      },
+      "sinonimos": [
+        "casas con piso de tierra",
+        "suelo de tierra",
+        "precariedad de piso",
+        "vivienda precaria"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas habitadas tiene piso de tierra en lugar de cemento, madera, loseta u otro material.",
+      "decision_use_cases": [
+        "Focalizar programas de mejoramiento de pisos saludables y prevención de enfermedades infantiles.",
+        "Estimar vulnerabilidad material de la vivienda a nivel distrital."
+      ],
+      "interpretation_warnings": [
+        "Valores más altos indican mayor carencia material."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares ocupadas con respuesta válida en C2P5.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c2p5"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "c2p5 = 6",
+          "denominator_sql": "c2p5 IS NOT NULL"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares ocupadas con respuesta válida en S2_P3.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s2_p3"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "s2_p3 = 6",
+          "denominator_sql": "s2_p3 IS NOT NULL"
+        }
+      ],
+      "comparabilidad": "exacta",
+      "crosswalk_motivo": "Mismo esquema de 7 categorías e idéntico código 6 (Tierra).",
+      "advertencia_comparabilidad": null
+    },
+    "viv_saneamiento_red_publica": {
+      "metric_id": "viv_saneamiento_red_publica",
+      "version": 1,
+      "nombre": "Viviendas con servicio higiénico conectado a red pública",
+      "nombre_corto": "Desagüe por red pública",
+      "descripcion": "Porcentaje de viviendas particulares ocupadas con servicio higiénico conectado a red pública de desagüe (dentro de la vivienda o del lote/edificación).",
+      "domain": "vivienda",
+      "entity": "vivienda",
+      "type": "proportion",
+      "unit": "percent",
+      "display_multiplier": 100.0,
+      "polarity": "higher_is_better",
+      "nota_ids": [
+        "nota_universo_vivienda",
+        "nota_valores_perdidos",
+        "nota_censo_2025_rupturas"
+      ],
+      "notas_markdown": {
+        "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+        "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos.",
+        "nota_censo_2025_rupturas": "# Rupturas Instrumentales y Cambios de Cuestionario en Censo 2025\n\nEl Censo 2025 (`CPV2025DI`) introduce cambios estructurales frente al Censo 2017 (`CPV2017DI`) que impiden o condicionan la comparación directa:\n1. **Discapacidad (`pob_con_discapacidad`):** paso de 6 preguntas dicotómicas en 2017 a 7 dominios ordinales de 4 niveles del Grupo de Washington en 2025 (`no_comparable`).\n2. **Lengua materna (`pob_lengua_materna_originaria`):** paso de respuesta única (`C5P11`, 2017) a multirrespuesta binaria (`S5_P16_1..54`, 2025), capturando crianza bilingüe (`homologada`).\n3. **Tenencia y servicios (`C2P13→S3_P1`, `S2_P8`, `S2_P9`):** traslado de tenencia de Vivienda a Hogar, inversión de códigos `3↔4` en `S2_P8` (letrina/pozo séptico) y desagregación de energía alternativa (`homologada`).\n4. **Empleo / PEA:** el diccionario público `CPV2025DI` no incluye variables de condición de actividad ni ocupación (`S5_P17..P24`)."
+      },
+      "sinonimos": [
+        "desagüe",
+        "alcantarillado",
+        "baño conectado",
+        "saneamiento básico",
+        "red de desagüe"
+      ],
+      "plain_explanation": "Mide qué porcentaje de viviendas habitadas tiene su baño o servicio higiénico conectado a la red pública de alcantarillado.",
+      "decision_use_cases": [
+        "Identificar brechas de saneamiento para inversión en redes de alcantarillado y salud pública.",
+        "Evaluar condiciones sanitarias urbanas y periurbanas."
+      ],
+      "interpretation_warnings": [
+        "Viviendas con pozo séptico o letrina cuentan como no conectadas a red pública aunque tengan solución sanitaria."
+      ],
+      "datasets": [
+        {
+          "dataset_id": "censo_2017",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares ocupadas con personas presentes con respuesta válida en C2P10.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "c2p10"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "c2p10 IN (1, 2)",
+          "denominator_sql": "c2p10 IS NOT NULL"
+        },
+        {
+          "dataset_id": "censo_2025",
+          "disponible": true,
+          "universo_descripcion": "Viviendas particulares ocupadas con personas presentes con respuesta válida en S2_P8.",
+          "motivo_no_disponible": null,
+          "niveles_habilitados": null,
+          "vars_required": [
+            "s2_p8"
+          ],
+          "universe_sql": "d_es_vivienda_particular AND d_es_vivienda_ocupada_presentes",
+          "numerator_sql": "s2_p8 IN (1, 2)",
+          "denominator_sql": "s2_p8 IS NOT NULL"
+        }
+      ],
+      "comparabilidad": "homologada",
+      "crosswalk_motivo": "La categoría 2 cambia de dentro de la edificación (2017) a dentro del lote o terreno (2025). En desagregaciones detalladas S2_P8 invierte los códigos 3 y 4 respecto a C2P10.",
+      "advertencia_comparabilidad": "Comparación homologada por cambio de fraseo edificación vs. lote en categoría 2 y reordenamiento de códigos 3/4."
+    }
+  },
+  "notes": {
+    "nota_censo_2025_rupturas": "# Rupturas Instrumentales y Cambios de Cuestionario en Censo 2025\n\nEl Censo 2025 (`CPV2025DI`) introduce cambios estructurales frente al Censo 2017 (`CPV2017DI`) que impiden o condicionan la comparación directa:\n1. **Discapacidad (`pob_con_discapacidad`):** paso de 6 preguntas dicotómicas en 2017 a 7 dominios ordinales de 4 niveles del Grupo de Washington en 2025 (`no_comparable`).\n2. **Lengua materna (`pob_lengua_materna_originaria`):** paso de respuesta única (`C5P11`, 2017) a multirrespuesta binaria (`S5_P16_1..54`, 2025), capturando crianza bilingüe (`homologada`).\n3. **Tenencia y servicios (`C2P13→S3_P1`, `S2_P8`, `S2_P9`):** traslado de tenencia de Vivienda a Hogar, inversión de códigos `3↔4` en `S2_P8` (letrina/pozo séptico) y desagregación de energía alternativa (`homologada`).\n4. **Empleo / PEA:** el diccionario público `CPV2025DI` no incluye variables de condición de actividad ni ocupación (`S5_P17..P24`).",
+    "nota_lima_26_27": "# Codificación Especial de Lima en Censo 2025 (CCDD 26 y 27)\n\nEn los tabulados y cartografía de `censo_2025`, el INEI separa el ámbito departamental `15` (Lima) en dos códigos operativos `CCDD`:\n- `26`: Lima Provincias (Región Lima, provincias `1502`–`1510`).\n- `27`: Lima Metropolitana (provincia `1501` — 43 distritos).\n\nAmbos ámbitos conservan sus códigos `UBIGEO` distritales `15xxxx` intactos. En la armonización intercensal `2017 ↔ 2025` y en las agregaciones departamentales estándar (`dpto:15`), `packages/harmonization` unifica automáticamente `26` y `27` hacia el departamento `15`.",
+    "nota_secreto_estadistico": "# Secreto Estadístico y Confidencialidad Territorial\n\nPara resguardar el secreto estadístico establecido por la Ley del Sistema Estadístico Nacional del Perú (D.L. 604) y prevenir la reidentificación de personas u hogares en unidades subdistritales (centros poblados, zonas o manzanas censales), GeoQuipu suprime cualquier celda cuyo denominador o conteo válido sea inferior a `GEOQUIPU_MIN_CELL` (por defecto `10`).\n\nCuando una celda se marca como `suppressed`:\n- No se muestran tasas, conteos exactos ni intervalos de confianza para esa unidad.\n- Si el denominador se ubica entre `GEOQUIPU_MIN_CELL` y `29` (`< 30`), se agrega además la bandera `low_reliability` como advertencia interpretativa de alta varianza muestral/binomial en área pequeña.",
+    "nota_universo_vivienda": "# Universo Base de Viviendas Particulares Ocupadas\n\nLas características constructivas y de acceso a servicios básicos (`C2P3`–`C2P13` en el Censo 2017; `S2_P1`–`S2_P9` en el Censo 2025) aplican exclusivamente a viviendas particulares ocupadas con personas presentes (`d_es_vivienda_particular = true` y `d_es_vivienda_ocupada_presentes = true`).\n\nLas viviendas colectivas, desocupadas, en construcción o personas en situación de calle quedan fuera de este universo salvo en métricas específicas de clasificación habitacional sobre todas las viviendas particulares (`viv_improvisada_o_inadecuada`).",
+    "nota_valores_perdidos": "# Tratamiento de Valores Perdidos, No Aplica y NS/NR\n\nEn las bases censales del INEI (`CPV2017DI` y `CPV2025DI`):\n- Los registros fuera del universo de pregunta (p. ej., menores de edad en preguntas educativas/laborales o viviendas desocupadas en servicios básicos) se codifican como `NULL` y **quedan excluidos tanto del numerador como del denominador**.\n- Las respuestas explícitas *No sabe / No responde* (`NS/NR`) se excluyen del denominador en indicadores sobre población declarante (p. ej., autoidentificación étnica o lengua materna) y quedan documentadas en la procedencia (`n_excluded_or_missing`).\n- Ninguna tasa se promedia entre territorios; las agregaciones superiores siempre suman primero `num` y `den` brutos."
+  }
+}
