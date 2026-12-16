@@ -1,30 +1,49 @@
 cff-version: 1.2.0
-message: "Si utilizas GeoQuipu, QuipuBot o GeoQuipu-Bench en tu investigación, cita este artefacto."
-title: "GeoQuipu: Plataforma de Geoestadística Oficial del INEI y Asistente Verificable para Toma de Decisiones"
+message: "Si utilizas GeoQuipu, QuipuBot o GeoQuipu-Bench en tu investigación, por favor cita este trabajo."
+title: "GeoQuipu: Plataforma interactiva y asistente conversacional para el análisis verificable de datos censales 2017-2025 en el Perú"
 type: software
 authors:
-  - name: "Equipo de Desarrollo e Investigación GeoQuipu"
+  - given-names: "Franklin"
+    family-names: "Queccara Condori"
+    email: "franklin.queccara@est.unap.edu.pe"
+    affiliation: "Escuela Profesional de Ingeniería Estadística e Informática, Universidad Nacional del Altiplano, Puno, Perú"
+    orcid: "https://orcid.org/0009-0000-9369-6112"
+  - given-names: "Fred"
+    family-names: "Torres Cruz"
+    affiliation: "Escuela Profesional de Ingeniería Estadística e Informática, Universidad Nacional del Altiplano, Puno, Perú"
+    orcid: "https://orcid.org/0000-0003-0834-6834"
 abstract: >-
-  GeoQuipu es una plataforma abierta de consulta geoestadística e inteligencia artificial
-  verificable sobre censos nacionales (2017 y 2025) y la Encuesta Nacional de Hogares
-  (ENAHO) del INEI en el Perú. Integra una capa semántica certificada, compilación AST
-  en SQLGlot, motores estadísticos clásicos y espaciales con intervalos de confianza e
-  inferencia de diseño muestral complejo, cartografía vectorial PMTiles y el asistente
-  QuipuBot con guardas numéricas, de entidad, representatividad y rigor epistémico.
+  GeoQuipu es una plataforma web abierta integrada con el asistente conversacional QuipuBot
+  para consultar, visualizar y comparar en español cotidiano los Censos Nacionales del Perú
+  de 2017 y 2025 publicados por el Instituto Nacional de Estadística e Informática (INEI).
+  Articula almacenamiento columnar en ClickHouse y Polars, cartografía vectorial con SvelteKit,
+  MapLibre GL JS y PMTiles, un catálogo formal de 30 indicadores censales con sinónimos locales,
+  una malla territorial armonizada a fronteras constantes de 1,896 correspondencias distritales,
+  intervalos de confianza de Wilson, indicadores espaciales (Moran y LISA con FDR), 11 funciones
+  conversacionales tipadas con auditoría determinista posterior y el conjunto de evaluación
+  reproducible GeoQuipu-Bench (224 consultas).
 keywords:
-  - geostatistics
+  - conversational assistants
+  - data verification
+  - geographic information systems
   - official statistics
+  - open government data
+  - population censuses
   - INEI
   - Peru
-  - natural language interface
-  - verifiable AI
-  - complex survey design
-  - ENAHO
 license: Apache-2.0
-version: "0.2.0"
-date-released: "2026-12-11"
-repository-code: "https://github.com/geoquipu/GeoQuipu"
-references:
-  - type: article
-    title: "GeoQuipu-Bench: Evaluating Groundedness, Representativity Honesty, and Decision Utility on Official Peruvian Microdata"
-    year: 2026
+version: "0.1.0"
+date-released: "2026-12-15"
+repository-code: "https://github.com/QCFranklin/GeoQuipu"
+url: "http://162.243.230.251"
+preferred-citation:
+  type: article
+  title: "GeoQuipu como plataforma interactiva y asistente conversacional para el análisis verificable de datos censales 2017-2025 en el Perú"
+  authors:
+    - given-names: "Franklin"
+      family-names: "Queccara Condori"
+      orcid: "https://orcid.org/0009-0000-9369-6112"
+    - given-names: "Fred"
+      family-names: "Torres Cruz"
+      orcid: "https://orcid.org/0000-0003-0834-6834"
+  year: 2026
