@@ -1,7 +1,7 @@
 # GeoQuipu
 
-**Plataforma interactiva y asistente conversacional para el análisis verificable de datos censales 2017–2025 en el Perú**  
-*Interactive platform and conversational assistant for verifiable analysis of 2017–2025 census data in Peru*
+**Plataforma web y asistente verificable para censos 2017–2025 en Perú**  
+*Web Platform and Verifiable Assistant for Peru's 2017–2025 Censuses*
 
 [![License: Apache-2.0](https://img.shields.io/badge/Code-Apache%202.0-0F766E)](LICENSE)
 [![Catalog & Benchmark: CC-BY-4.0](https://img.shields.io/badge/Catalog%20%26%20Benchmark-CC%20BY%204.0-1E3A5F)](LICENSE)
@@ -92,4 +92,4 @@ uv run python scripts/reproduce_paper.py
 
 Consulta [CITATION.cff](CITATION.cff) o emplea la siguiente referencia:
 
-> Queccara Condori, F., & Torres Cruz, F. (2026). *GeoQuipu como plataforma interactiva y asistente conversacional para el análisis verificable de datos censales 2017–2025 en el Perú* [Software]. Universidad Nacional del Altiplano. https://github.com/QCFranklin/GeoQuipu
+> Queccara Condori, F., & Torres Cruz, F. (2026). *GeoQuipu: plataforma web y asistente verificable para censos 2017–2025 en Perú* [Software]. Universidad Nacional del Altiplano. https://github.com/QCFranklin/GeoQuipu

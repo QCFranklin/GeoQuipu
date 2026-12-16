@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Si utilizas GeoQuipu, QuipuBot o GeoQuipu-Bench en tu investigación, por favor cita este trabajo."
-title: "GeoQuipu: Plataforma interactiva y asistente conversacional para el análisis verificable de datos censales 2017-2025 en el Perú"
+title: "GeoQuipu: plataforma web y asistente verificable para censos 2017-2025 en Perú"
 type: software
 authors:
   - given-names: "Franklin"
@@ -24,14 +24,12 @@ abstract: >-
   conversacionales tipadas con auditoría determinista posterior y el conjunto de evaluación
   reproducible GeoQuipu-Bench (224 consultas).
 keywords:
-  - conversational assistants
-  - data verification
-  - geographic information systems
-  - official statistics
-  - open government data
-  - population censuses
-  - INEI
-  - Peru
+  - cartography
+  - censuses
+  - chatbots
+  - geoinformatics
+  - statistics
+  - verification
 license: Apache-2.0
 version: "0.1.0"
 date-released: "2026-12-15"
@@ -39,7 +37,7 @@ repository-code: "https://github.com/QCFranklin/GeoQuipu"
 url: "http://162.243.230.251"
 preferred-citation:
   type: article
-  title: "GeoQuipu como plataforma interactiva y asistente conversacional para el análisis verificable de datos censales 2017-2025 en el Perú"
+  title: "GeoQuipu: plataforma web y asistente verificable para censos 2017-2025 en Perú"
   authors:
     - given-names: "Franklin"
       family-names: "Queccara Condori"
