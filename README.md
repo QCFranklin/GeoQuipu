@@ -92,4 +92,4 @@ uv run python scripts/reproduce_paper.py
 
 Consulta [CITATION.cff](CITATION.cff) o emplea la siguiente referencia:
 
-> Queccara Condori, F., & Torres Cruz, F. (2026). *GeoQuipu: plataforma web y asistente verificable para censos 2017–2025 en Perú* [Software]. Universidad Nacional del Altiplano. https://github.com/QCFranklin/GeoQuipu
+> Queccara Condori, F., & Torres Cruz, F. (2026). *GeoQuipu plataforma y asistente conversacional para censos 2017–2025 en Perú* [Software]. Universidad Nacional del Altiplano. https://github.com/QCFranklin/GeoQuipu

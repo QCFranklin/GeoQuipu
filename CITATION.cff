@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Si utilizas GeoQuipu, QuipuBot o GeoQuipu-Bench en tu investigación, por favor cita este trabajo."
-title: "GeoQuipu: plataforma web y asistente verificable para censos 2017-2025 en Perú"
+title: "GeoQuipu plataforma y asistente conversacional para censos 2017-2025 en Perú"
 type: software
 authors:
   - given-names: "Franklin"
@@ -37,7 +37,7 @@ repository-code: "https://github.com/QCFranklin/GeoQuipu"
 url: "http://162.243.230.251"
 preferred-citation:
   type: article
-  title: "GeoQuipu: plataforma web y asistente verificable para censos 2017-2025 en Perú"
+  title: "GeoQuipu plataforma y asistente conversacional para censos 2017-2025 en Perú"
   authors:
     - given-names: "Franklin"
       family-names: "Queccara Condori"
